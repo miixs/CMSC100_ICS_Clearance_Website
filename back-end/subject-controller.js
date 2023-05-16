@@ -1,20 +1,34 @@
 import mongoose from 'mongoose';
 
-await mongoose.connect('mongodb://127.0.0.1:27017/Accounts')
+await mongoose.connect('mongodb://127.0.0.1:27017/Clearance')
 
 const Student = mongoose.model('Student', {
 	firstName: String,
 	middleName: String,
 	lastName: String,
-	stdntNumber: String,
+	stdNum: String,
 	upMail: String,
 	password: String
 });
 
+const Request = mongoose.model('Request', {
+	name:String,
+	stdNum:String,
+	email:String,
+	githubLink:String,
+	advApproved:Boolean,
+	cloApproved:Boolean,
+	remark:String
+})
 
 
 const getStudents = async (req, res) => {
 	const students = await Student.find({});
+	res.send(students)
+}
+
+const getRequests = async (req, res) => {
+	const students = await Request.find({});
 	res.send(students)
 }
 
@@ -62,4 +76,4 @@ const deleteStudent = async (req, res) => {
 }
 
 
-export { getStudents, greetByPOST, getStudentByCode, addStudent, deleteStudent };
+export { getStudents, greetByPOST, getStudentByCode, addStudent, deleteStudent, getRequests };

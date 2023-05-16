@@ -3,8 +3,9 @@
         "firstName":"Aljon",
         "middleName":"Antenor",
         "lastName":"Novelo",
-        "stdntNumber":"2021-05111",
+        "stdNum":"2021-05111",
         "upMail":"aanovelo@up.edu.ph",
+        "adviser":"Rizza Mercado",
         "password":"12345678"
     }
 ]

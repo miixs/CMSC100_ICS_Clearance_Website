@@ -1,4 +1,4 @@
-import { getStudents } from './subject-controller.js';
+import { getStudents, getRequests } from './subject-controller.js';
 
 export default function router(app) {
 
@@ -12,6 +12,7 @@ export default function router(app) {
   })
   
 	app.get("/get-students", getStudents);
+  app.get("/get-requests", getRequests);
   // app.post("/greet-by-post", greetByPOST);
   // app.get("/get-subject-by-code", getSubjectByCode);
   // app.post("/add-subject", addSubject);
