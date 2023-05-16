@@ -1,0 +1,11 @@
+.application{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.approver-info{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
