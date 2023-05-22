@@ -6,7 +6,6 @@ import {
   createRequest,
 } from "./controllers/subject-controller.js";
 import {
-  addApprover,
   deleteApprover,
   updateApprover,
   findApproverByName,

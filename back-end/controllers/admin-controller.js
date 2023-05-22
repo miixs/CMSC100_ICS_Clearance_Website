@@ -35,11 +35,11 @@ const updateApprover = async (req, res) => {
   res.send({ success: true, request: updatedRequest });
 };
 
-// GET find-approver-by-name
-const findApproverByName = async (req, res) => {
-  const myRequest = await Approver.findOne({ name: req.query.name });
-  res.send(myRequest);
-};
+// // GET find-approver-by-name
+// const findApproverByName = async (req, res) => {
+//   const myRequest = await Approver.findOne({ name: req.query.name });
+//   res.send(myRequest);
+// };
 
 // POST delete-approver
 const deleteApprover = async (req, res) => {
