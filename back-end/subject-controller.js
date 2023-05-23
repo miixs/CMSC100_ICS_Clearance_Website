@@ -35,29 +35,27 @@ const getRequests = async (req, res) => {
 
 // POST create-request
 const createRequest = async (req, res) => {
-	const { name, stdNum, email, githubLink, advApproved,cloApproved,remark } = req.body;
+	const { name, stdNum, email, githubLink } = req.body;
+	const newRequest = new Request({ name, stdNum, email, githubLink, advApproved: false, cloApproved: false, remark: "" });
   
-	const newRequest = new Request({ name, stdNum, email, githubLink, advApproved: false, cloApproved: false, remark: ""
-	});
-  
-	const result = await newRequest.save()
-
-	if (result._id) {
-		res.send({ success: true })
-	} else {
-		res.send({ success: false })
-	}
+	const result = await newRequest.save();
+	res.send(result);
   };
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
 	const { stdNum, advApproved, cloApproved } = req.body;
+
 	const request = await Request.findOne({ stdNum });
-	
+	if (!request) {
+		return res.send({ success: false });
+	}
+
 	request.advApproved = advApproved;
 	request.cloApproved = cloApproved;
-	
-	await request.save();
+
+	const updatedRequest = await request.save();
+	res.send({ success: true, request: updatedRequest });
 }
 
 // GET request by using student number
