@@ -1,0 +1,111 @@
+nav {
+  background-color: lightgray;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  align-content: space-between;
+}
+
+nav ul li {
+  padding: 8px;
+}
+
+
+
+.flex-container {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.flex-container-1 {
+  display: flex;
+
+  flex: 1;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-container-2 {
+  display: flex;
+
+  flex: 5;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.flex-item-1 {
+  display: flex;
+  padding-left: 50px;
+  padding-right: 50px;
+  margin: 20px;
+  background-color: cyan;
+
+  flex-direction: column;
+  align-items: center;
+}
+
+.column1 {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.column5,
+.column7 {
+  text-align: left;
+}
+
+.column6,
+.column8 {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+
+  justify-content: space-evenly;
+  align-items: center;
+
+}
+
+.adv {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+/*pano to gagawing nasa left si title, nasa right si logo*/
+#form-title {
+  justify-content: left;
+}
+
+#univlogo {
+  justify-content: right;
+}
+
+#note {
+  align-items: center;
+}
+
+/*pano macecenter si button SHIT*/
+#submit-form {
+  justify-self: center;
+}
