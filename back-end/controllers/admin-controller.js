@@ -54,8 +54,7 @@ const deleteApprover = async (req, res) => {
   }
 };
 
-export default {
-  addApprover,
+export {addApprover,
   deleteApprover,
   updateApprover,
   findApproverByName,
