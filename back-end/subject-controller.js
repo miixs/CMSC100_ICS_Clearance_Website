@@ -21,15 +21,49 @@ const Request = mongoose.model('Request', {
 	remark:String
 })
 
-
+// get all students
 const getStudents = async (req, res) => {
 	const students = await Student.find({});
 	res.send(students)
 }
 
+// get all requests
 const getRequests = async (req, res) => {
 	const students = await Request.find({});
 	res.send(students)
+}
+
+// POST create-request
+const createRequest = async (req, res) => {
+	const { name, stdNum, email, githubLink, advApproved,cloApproved,remark } = req.body;
+  
+	const newRequest = new Request({ name, stdNum, email, githubLink, advApproved: false, cloApproved: false, remark: ""
+	});
+  
+	const result = await newRequest.save()
+
+	if (result._id) {
+		res.send({ success: true })
+	} else {
+		res.send({ success: false })
+	}
+  };
+
+// POST update-request (update status)
+const updateRequestStatus = async (req, res) => {
+	const { stdNum, advApproved, cloApproved } = req.body;
+	const request = await Request.findOne({ stdNum });
+	
+	request.advApproved = advApproved;
+	request.cloApproved = cloApproved;
+	
+	await request.save();
+}
+
+// GET request by using student number
+const getRequestByStdNum = async (req, res) => {
+	const myRequest = await Request.findOne({ stdNum: req.query.stdNum });
+	res.send(myRequest);
 }
 
 const greetByPOST = async (req, res) => {
@@ -76,4 +110,4 @@ const deleteStudent = async (req, res) => {
 }
 
 
-export { getStudents, greetByPOST, getStudentByCode, addStudent, deleteStudent, getRequests };
+export { getStudents, addStudent, deleteStudent, getRequests, updateRequestStatus, getRequestByStdNum, createRequest };
