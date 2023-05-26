@@ -18,28 +18,33 @@ export default function Sidebar() {
         {/* <hr/> */}
         <div className='center'>
             <ul className='menu'>
-                <li className='menu-list'>  
                 <Link to = {'/user-dashboard'} className='menu-link'>
+                <li className='menu-list'>  
+                
                     <GridViewOutlined className='icon-menu'/>
                     <span>Dashboard</span>
-                </Link>  
+               
                 </li>
+                </Link>  
                 <li className='menu-list'>
                     <MailOutlineRounded className='icon-menu'/>
                     <span>Messages</span>
                 </li>
-                <li className='menu-list' >
                 <Link to = {'/user-clearance-form'} className='menu-link'>
+                <li className='menu-list' >
+                
                     <ArticleOutlined className='icon-menu'/>
                     <span>Clearance Form</span>
-                </Link>
+                
                 </li>
-                <li className='menu-list'>
+                </Link>
                 <Link to = {'/user-summary'} className='menu-link'>
+                <li className='menu-list'>
+                
                     <DescriptionOutlined className='icon-menu'/>
                     <span>Status</span>
-                </Link>
                 </li>
+                </Link>
             </ul>
         </div>
         
