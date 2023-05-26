@@ -1,0 +1,210 @@
+
+.main-page-container{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-container{
+    position: relative;
+    max-width: 720px;
+    width: 100%;
+    border-radius: 10px;
+    justify-content: center;
+    -webkit-box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+    box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+    margin: 10px 0px;
+    
+
+    
+}
+
+
+.welcome-container-wrapper{
+   padding: 80px;
+   
+}
+
+.welcome-container span{
+    
+    font-size: 36px;
+    font-weight: 600;
+    color: #0084B4;
+}
+
+.main-logo{
+    position: absolute;
+    top: -140px;
+    right: 0;
+    left: 0;
+    margin: auto;
+    
+    
+}
+
+
+
+
+.signin-button-container{
+    padding-top: 30px;
+}
+
+.welcome-container .sign-in{
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border: none; 
+   
+    font-weight:500;
+    font-size: 16px;
+}
+
+.signin-link{
+    color:  white;
+    text-decoration: none;
+}
+
+.sign-container{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+        
+}
+
+.auth-form-container{
+    position: relative;
+    max-width: 430px;
+    width: 100%;
+    border-radius: 10px;
+    -webkit-box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+    box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+    margin: 10px 0px;
+}
+
+.auth-form-container-wrapper{
+    padding: 30px;
+}
+
+.title{
+    color: #0084B4;
+    font-size: 27px;
+    font-weight: 600;   
+}
+
+ .input-field{
+    
+    position: relative;
+    height: 50px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.input-field input{
+    position: absolute;
+    height: 100%;
+    width: 80%;
+    padding: 0 35px;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid #ccc;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.input-field input:is(:focus, :valid){
+    border-bottom-color: #00ACED;
+}
+
+.input-field i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.input-field input:is(:focus, :valid) ~ i{
+   color: #00ACED;
+}
+.input-field i icon{
+    left: 0;
+}
+
+.input-field i.showHidePw{
+    right: 0 ;
+}
+
+.forgot-password {
+    padding-top: 10px;
+    text-align: right;
+    /* display: flex;
+    justify-content: space-between; */
+}
+
+.forgot{
+    color: #1dcaff
+}
+
+.submit-button{
+    padding-top: 10px;
+}
+
+.register-button{
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.submit{
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border: none; 
+    color: white;
+    font-weight:500;
+    font-size: 16px;
+}
+
+.register{
+    justify-content: space-between;
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border: none; 
+    color: white;
+    font-weight:500;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.not-registered{
+    padding-top: 20px;
+}
+
+.not-registered span{
+    font-size: 14px;
+    color: #787B99;
+}
+
+.signup-link{
+    text-decoration: none;
+    padding-left: 5px;
+    color: #1dcaff
+}
+
+.signup-link :hover{
+   background-color: black;
+    
+}
