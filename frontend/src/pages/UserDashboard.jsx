@@ -1,33 +1,23 @@
 import React from 'react'
-import { useState, useEffect } from "react";
-import { useNavigate, useLoaderData } from 'react-router-dom';
-import Cookies from "universal-cookie";
+
+import Sidebar from '../components/sidebar/Sidebar';
+import Navbar from '../components/navbar/Navbar';
+import Dashboard from '../components/dashboard/Dashboard';
 
 export default function UserDashboard() {
-    const username = localStorage.getItem("username")
-    const [isLoggedIn, setIsLoggedIn] = useState(useLoaderData())
-    const navigate = useNavigate()
-
-    useEffect(() => {
-        if (!isLoggedIn) {
-          navigate("/")
-        }
-      }, [isLoggedIn, navigate])
-    
-      function logout() {
-        const cookies = new Cookies();
-        cookies.remove("authToken");
-    
-        localStorage.removeItem("username");
-    
-        setIsLoggedIn(false)
-      }
-    
 
     return (
         <>
-            <div>UserDashboard, {username}</div>
-            <button onClick={logout}>Log Out</button>
+            {/* <div>UserDashboard, {username}</div> */}
+            <div className='home-user'>
+              <Sidebar />
+              <div className="homeContainer">
+                <Navbar/>
+                <Dashboard/>
+              </div>
+            </div>
+
+            
         </>
         
     )

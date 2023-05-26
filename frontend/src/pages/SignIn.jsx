@@ -3,6 +3,7 @@ import './pages.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react';
 
+
 import Cookies from 'universal-cookie';
 
 export default function SignIn() {
@@ -66,6 +67,7 @@ export default function SignIn() {
                 </div>
                 <div class = "input-field">
                   <input type="password" id= "l-password"placeholder = 'Enter your password'required/>
+                  
                   <i class = "uil uil-lock icon" ></i>
                   <i class = "uil uil-eye-slash showHidePw"></i>
                 </div>

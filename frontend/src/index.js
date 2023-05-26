@@ -6,6 +6,8 @@ import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
 import MainPage from './pages/MainPage';
 import UserDashboard from './pages/UserDashboard';
+import UserForms from './pages/UserForms';
+import UserSummary from './pages/UserSummary';
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
@@ -45,7 +47,9 @@ const router = createBrowserRouter([
   { path: '/', element: <MainPage/>},
   { path: '/sign-in', element: <SignIn />, loader: checkIfLoggedInOnHome},
   { path: '/signup', element: <SignUp />},
-  { path: '/user-dashboard', element: <UserDashboard/>, loader: checkIfLoggedInOnDash}
+  { path: '/user-dashboard', element: <UserDashboard />, loader: checkIfLoggedInOnDash},
+  {path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash},
+  {path: '/user-summary',element: <UserSummary/>,loader: checkIfLoggedInOnDash}
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

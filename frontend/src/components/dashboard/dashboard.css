@@ -1,0 +1,46 @@
+.dashboard{
+    /* height: 100vh; */
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    text-align: start;
+    padding-top: 200px;
+
+    .dashboard-container{
+        position: relative;
+        max-width: 720px;
+        width: 100%;
+        border-radius: 10px;
+        justify-content: center;
+        -webkit-box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+        box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+        margin: 10px 0px;
+    }
+
+    .wrapper{
+        padding: 25px;
+    }
+
+    .greeting span{
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .greeting .name{
+        font-size: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .description-container {
+        padding-top: 20px;
+
+        .description{
+            font-weight: 350;
+            font-size: 16px;
+        }
+
+    }
+
+   
+}
