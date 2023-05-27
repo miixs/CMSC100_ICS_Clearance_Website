@@ -27,6 +27,9 @@ export default function Navbar() {
   return (
     <div className='navbar'>
         <div className='navbar-wrapper'>
+            <div class="text-logo">
+                <span>CAS</span>
+            </div>
             <div className='items'>
                 <div className='item'>
                     <AccountCircleOutlined className='icon'/>

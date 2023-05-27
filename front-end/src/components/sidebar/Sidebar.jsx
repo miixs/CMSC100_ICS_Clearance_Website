@@ -11,7 +11,7 @@ export default function Sidebar() {
             
             <span className='logo'>
                  Institute of 
-                <div className='logo-half'>Computer Science <span>CAS</span></div>
+                <div className='logo-half'>Computer Science <span></span></div>
             </span>
             </div>
         </div>
