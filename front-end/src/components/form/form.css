@@ -1,0 +1,131 @@
+.clearance-form{
+    /* height: 100vh; */
+    /* display: flex; */
+    justify-content: start;
+    align-items: start;
+    text-align: start;
+    padding: 70px;
+    
+
+    .clearance-form-container{
+        
+        position: relative;
+        max-width: 1900px;
+        width: 100%;
+        justify-content: center;
+        
+    }
+
+    .clearance-title span{
+        font-size: 25px;
+        font-weight:600;
+    }
+
+    .clearance-title p{
+        padding-top: 20px;
+    }
+
+
+    .form-container{
+      
+        position: relative;
+        max-width: 1900px;
+        width: 100%;
+        justify-content: center;
+
+        .form-title span{
+            padding-bottom: 10px;
+            font-size: 25px;
+            font-weight:600;
+            
+        }
+        
+        .application-container{
+           
+            position: relative;
+            max-width: 1900px;
+            width: 100%;
+            border-radius: 10px;
+            justify-content: center;
+            -webkit-box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+            box-shadow: 0px 0px 16px -8px rgba(0,0,0,0.68);
+            margin: 10px 0px;
+        
+            .application-wrapper{
+                padding: 10px;
+                
+
+                .application-top{
+                   
+                    display: flex;
+                    justify-content: space-around;
+                }
+
+                .application-input-field{
+                    width: 100%;
+                    margin: 30px;
+                    
+                
+                   
+                }
+
+                .application-input-field input{
+                    background-color: #F2F2F2;
+                    height: 100%;
+                    width: 80%;
+                    padding: 0 ;
+                    border: none;
+                    outline: none;
+                    border-bottom: 2px solid #ccc;
+                    font-size: 16px;
+                    transition: all 0.2s ease;
+                }
+
+                .application-center{
+                    display: flex;
+                    justify-content: space-around;
+                }
+
+               
+
+                .application-bottom{
+                    padding-left: 30px;
+                   display: flex;
+                   justify-content: start;
+                   align-items: center;
+
+
+                   .application-input-field-radio{
+                    padding-left: 30px;
+                   }
+
+            
+                    
+                }
+
+                .application-bottom span{
+                    font-size: 16px;
+                    font-weight: 550;
+                } 
+                  
+            }
+
+
+        
+        }
+        
+    }
+
+
+}
+
+.clearance-form hr{
+    display: block;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    height: 5px;
+    
+    background-color: black;
+    border-style: inset;
+
+}
