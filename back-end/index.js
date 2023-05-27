@@ -8,7 +8,7 @@ import setUpRoutes from "./routes.js";
 
 // connect to Mongo DB
 await mongoose.connect(
-  "mongodb://127.0.0.1:27017/AUTH", 
+  "mongodb://127.0.0.1:27017/Clearance", 
   {useNewUrlParser: true, useUnifiedTopology: true}, 
  
 );
