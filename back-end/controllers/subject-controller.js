@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
+//await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Student = mongoose.model("Student", {
   firstName: String,

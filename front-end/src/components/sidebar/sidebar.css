@@ -1,0 +1,76 @@
+.sidebar{
+    flex: 1;
+    /* border: 0.5px solid rgb(230,227,227); */
+    min-height: 100vh;
+ 
+
+    .top{
+        
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        padding-left: 10px;
+        
+        
+        .ics-logo{
+            height: 70px;
+        }
+        .top-container{
+            display: flex;
+            
+        }
+        .logo{
+            font-size: 16px;
+            color:#0084B4;
+            .logo-half{
+                
+                font-weight: 600;
+                font-size: 20px;
+
+                
+            }
+            .logo-half span{
+                padding-left: 10px;
+                color: #787B99
+            }
+        }
+    }
+
+    .center{
+        padding-left: 10px;
+
+        .menu{
+            list-style: none;
+            margin: 0;
+            padding-left: 15px;
+
+            .menu-list{
+                display: flex;
+                align-items: center;
+                padding-top: 30px;
+                cursor: pointer;
+                color:#787B99;
+
+                &:hover{
+                    color: #00ACED 
+                }
+                
+            }
+
+            .menu-list span{
+                padding-left: 10px;
+                font-size: 16px;
+                font-weight: 400;
+            }
+        }
+    }
+
+}
+
+.menu-link{
+    text-decoration: none;
+    color: #787B99
+    
+}
+
