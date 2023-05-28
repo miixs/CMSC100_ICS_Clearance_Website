@@ -4,8 +4,9 @@ import { IconButton } from '@mui/material';
 import './functions.css';
 
 export default function Functions() {
+    const [sortBy, setSortBy] = useState("Date");
     const [search, setSearch] = useState("");
-    const [searchBy, setSearchBy] = useState("");
+    const [searchBy, setSearchBy] = useState("Search by");
     const [isOpen, setIsOpen] = useState(false);
 
 
@@ -29,11 +30,19 @@ export default function Functions() {
         console.log(search);
     };
 
-    const handleClick = () => {
+    const handleSearchByClick = () => {
         if (searchBy === 'Name') {
             setSearchBy('Student number');
         } else {
             setSearchBy('Name');
+        }
+    };
+
+    const handleSortByClick = () => {
+        if (sortBy === 'Date') {
+            setSortBy('Name');
+        } else {
+            setSortBy('Date');
         }
     };
 
@@ -44,8 +53,8 @@ export default function Functions() {
                     <h1>Sort by: </h1>
                 </div>
                 <div className='sort-buttons'>
-                    <button className="sort-button" onClick={sortByDate}>Date</button>
-                    <button className="sort-button" onClick={sortByName}>Name</button>
+                    <button onClick={handleSortByClick}>{sortBy}</button>
+
                 </div>
 
             </div>
@@ -55,7 +64,7 @@ export default function Functions() {
                 <IconButton onClick={handleSubmit}>
                     <FaSearch />
                 </IconButton>
-                <button onClick={handleClick}>{searchBy}</button>
+                <button onClick={handleSearchByClick}>{searchBy}</button>
 
             </div>
 
