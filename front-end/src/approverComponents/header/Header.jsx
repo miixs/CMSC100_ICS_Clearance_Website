@@ -5,7 +5,7 @@ export default function Navbar() {
 
     return (
         <div className='header'>
-            <h>Student Requests</h>
+            <h1>Student Requests</h1>
         </div>
     )
 }

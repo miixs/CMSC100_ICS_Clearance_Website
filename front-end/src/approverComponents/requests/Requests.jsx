@@ -20,7 +20,7 @@ export default function Requests() {
             <ul>
                 {
                     requests.map((request, index) =>
-                        <div className="list-tile">
+                        <div key={index} className="list-tile">
                             <div className="leading">
                                 <FaUserAlt color="#006989" size="30px" />
                             </div>

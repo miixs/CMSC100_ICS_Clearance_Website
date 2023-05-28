@@ -1,14 +1,25 @@
-import React, { useState } from 'react'
-import './functions.css'
-
+import React, { useState } from 'react';
+import { FaSearch } from 'react-icons/fa';
+import { IconButton } from '@mui/material';
+import './functions.css';
 
 export default function Functions() {
+    const [search, setSearch] = useState("");
+
     const sortByDate = () => {
 
     };
 
     const sortByName = () => {
 
+    };
+
+    const getSearchInput = (e) => {
+        setSearch(e.target.value);
+    };
+
+    const handleSubmit = () => {
+        console.log(search);
     };
 
     return (
@@ -25,12 +36,15 @@ export default function Functions() {
             </div>
 
             <div className="search-requests">
-                <h1>sort</h1>
+                <input type="text" onChange={getSearchInput}></input>
+                <IconButton onClick={handleSubmit}>
+                    <FaSearch />
+                </IconButton>
             </div>
 
             <div className="filter-requests">
                 <h1>sort</h1>
             </div>
-        </div>
+        </div >
     )
 }
