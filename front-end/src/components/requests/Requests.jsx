@@ -8,7 +8,7 @@ import './requests.css';
 export default function Requests() {
     const [requests, setRequests] = useState([]);
     const [sortBy, setSortBy] = useState("Name");
-    const [search, setSearch] = useState("");
+    const [search, setSearch] = useState(new RegExp(""));
     const [searchBy, setSearchBy] = useState("Name");
 
     useEffect(() => {
@@ -24,7 +24,7 @@ export default function Requests() {
     }, [sortBy])
 
     const getSearchInput = (e) => {
-        setSearch(new RegExp(e.target.value.toLowerCase()));
+        setSearch(new RegExp(e.target.value));
     };
 
     const handleSortByClick = () => {
@@ -36,7 +36,7 @@ export default function Requests() {
     };
 
     const handleSort = (requests) => {
-        (sortBy == 'Date') ? sortByDate(requests) : sortByName(requests);
+        (sortBy === 'Date') ? sortByDate(requests) : sortByName(requests);
     };
 
     const sortByDate = (requests) => {
@@ -90,7 +90,7 @@ export default function Requests() {
                 <ul>
                     {
                         requests.map((request, index) =>
-                            (searchBy == "Student number") ?
+                            (searchBy === "Student number") ?
                                 (search.test(request.stdNum)?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
@@ -105,7 +105,7 @@ export default function Requests() {
                                         </div>
                                     </div> :
                                     <div></div>) :
-                                (search.test(request.name.toLowerCase())?
+                                (search.test(request.name)?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
                                             <FaUserAlt color="#006989" size="30px" />
