@@ -24,7 +24,7 @@ export default function Requests() {
     }, [sortBy])
 
     const getSearchInput = (e) => {
-        setSearch(e.target.value);
+        setSearch(new RegExp(e.target.value.toLowerCase()));
     };
 
     const handleSortByClick = () => {
@@ -91,7 +91,7 @@ export default function Requests() {
                     {
                         requests.map((request, index) =>
                             (searchBy == "Student number") ?
-                                ((request.stdNum == search || search == "") ?
+                                (search.test(request.stdNum)?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
                                             <FaUserAlt color="#006989" size="30px" />
@@ -105,7 +105,7 @@ export default function Requests() {
                                         </div>
                                     </div> :
                                     <div></div>) :
-                                ((request.name.toLowerCase() == search.toLowerCase() || search == "") ?
+                                (search.test(request.name.toLowerCase())?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
                                             <FaUserAlt color="#006989" size="30px" />

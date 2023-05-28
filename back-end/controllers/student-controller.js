@@ -2,14 +2,7 @@ import mongoose from "mongoose";
 
 await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
-const Student = mongoose.model("Student", {
-  firstName: String,
-  middleName: String,
-  lastName: String,
-  stdNum: String,
-  upMail: String,
-  password: String,
-});
+const Student = mongoose.model("Student");
 
 const Request = mongoose.model("Request", {
   name: String,
@@ -86,21 +79,6 @@ const getStudentByCode = async (req, res) => {
   res.send(student);
 };
 
-// save new student
-const addStudent = async (req, res) => {
-  const { code, title, desc, units, sem_offered } = req.body;
-
-  const newStudent = new Student({ code, title, desc, units, sem_offered });
-
-  const result = await newStudent.save();
-
-  if (result._id) {
-    res.send({ success: true });
-  } else {
-    res.send({ success: false });
-  }
-};
-
 // delete
 const deleteStudent = async (req, res) => {
   const { code } = req.body;
@@ -116,7 +94,6 @@ const deleteStudent = async (req, res) => {
 
 export {
   getStudents,
-  addStudent,
   deleteStudent,
   getRequests,
   updateRequestStatus,

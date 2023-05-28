@@ -31,7 +31,8 @@ export default function SignUp() {
           lname: document.getElementById("s-lname").value,
           snumber: document.getElementById("s-snumber").value,
           email: document.getElementById("s-email").value,
-          password: document.getElementById("s-password").value
+          password: document.getElementById("s-password").value,
+          type: "student",
         })
       })
       .then(response => response.json())
