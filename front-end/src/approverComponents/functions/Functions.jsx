@@ -69,7 +69,7 @@ export default function Functions() {
             </div>
 
             <div className="filter-requests">
-                <h1>sort</h1>
+                <h1>Filter</h1>
             </div>
         </div >
     )
