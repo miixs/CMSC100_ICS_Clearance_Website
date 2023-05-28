@@ -31,7 +31,10 @@ export default function Form() {
   //   setShowButtons(false);
   //   setShowSecondInput(true);
     
-  // }
+  // }  
+  const username = localStorage.getItem("username")
+  const mname = localStorage.getItem("middle")
+
 
 
   return (
@@ -50,13 +53,12 @@ export default function Form() {
         <span>Application</span>
         <div className ='application-container'>
           <div className='application-wrapper'>
-
             <div className='application-top'>
               <div class="application-input-field">
-                <input type="text"  value={'Juan'} />
+                <input type="text"  value={username} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={'Santos'} />
+                <input type="text" value={mname} />
               </div>
               <div class="application-input-field">
                 <input type="text" value={'Dela Cruz'} />
@@ -66,7 +68,7 @@ export default function Form() {
             
             <div className='application-center'>
               <div class="application-input-field">
-                  <input type="text"  value={'2022-12345'} />
+                  <input type="text"  value={'2021-12345'} />
               </div>
               <div class="application-input-field">
                 <input type="text" value={'jsdelacruz@up.edu.ph'} />
