@@ -30,8 +30,8 @@ const getStudents = async (req, res) => {
 
 // GET get-request
 const getRequests = async (req, res) => {
-  const students = await Request.find({});
-  res.send(students);
+  const requests = await Request.find({});
+  res.send(requests);
 };
 
 // POST create-request
