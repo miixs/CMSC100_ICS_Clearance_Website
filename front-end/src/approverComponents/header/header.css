@@ -1,0 +1,16 @@
+.header {
+    display: flex;
+    height: 120px;
+    background-color: rgb(14, 174, 182);
+
+    border-top: 1px solid rgb(7, 127, 133);
+    border-bottom: 1px solid rgb(7, 127, 133);
+    border-radius: 10px;
+
+
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #e5e6ef;
+
+}

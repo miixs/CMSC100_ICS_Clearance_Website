@@ -1,0 +1,12 @@
+.functions {
+    height: 200px;
+    border-bottom: 0.5px solid rgb(231, 228, 228);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    color: #787B99;
+}
