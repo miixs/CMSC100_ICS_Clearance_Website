@@ -2,10 +2,7 @@ import mongoose from "mongoose";
 
 // await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
-const Approver = mongoose.model("Approver", {
-  name: String,
-  clearanceOfficer: Boolean,
-});
+const Approver = mongoose.model("Approver");
 
 // GET approvers
 const getApprovers = async (req, res) => {
@@ -13,23 +10,13 @@ const getApprovers = async (req, res) => {
   res.send(approvers);
 };
 
-// POST add-approver
-const addApprover = async (req, res) => {
-  const { name, clearanceOfficer } = req.body;
-  const newApprover = new Approver({
-    name,
-    clearanceOfficer,
-  });
-
-  const result = await newApprover.save();
-  res.send(result);
-};
-
 // POST update-approver
 const updateApprover = async (req, res) => {
   const newApprover = new Approver({
-    name: req.body.name,
-    clearanceOfficer: req.body.clearanceOfficer,
+    fname: req.body.fname,
+    mname: req.body.mname,
+    lname: req.body.lname,
+    cOfficer: req.body.cOfficer,
   });
   const result = await newApprover.save();
   res.send({ success: true, request: updatedRequest });
@@ -37,7 +24,7 @@ const updateApprover = async (req, res) => {
 
 // // GET find-approver-by-name
 const findApproverByName = async (req, res) => {
-  const myRequest = await Approver.findOne({ name: req.query.name });
+  const myRequest = await Approver.findOne({ fname: req.query.fname });
   res.send(myRequest);
 };
 
@@ -55,7 +42,6 @@ const deleteApprover = async (req, res) => {
 };
 
 export {
-  addApprover,
   deleteApprover,
   updateApprover,
   findApproverByName,

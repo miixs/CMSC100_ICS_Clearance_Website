@@ -1,28 +1,93 @@
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 
-
-// get user model registered in Mongoose
+// get models registered in Mongoose
 const User = mongoose.model("User");
+const Student = mongoose.model("Student");
+const Approver = mongoose.model("Approver");
+const Admin = mongoose.model("Admin");
 
 const signUp = async (req, res) => {
-  const newuser = new User({
-    fname: req.body.fname,
-    mname: req.body.mname,
-    lname: req.body.lname,
-    snumber: req.body.snumber,
-    email: req.body.email,
-    password: req.body.password
-  });
 
-
-  const result = await newuser.save();
-
-  if (result._id) {
-    res.send({ success: true })
-  } else {
-    res.send({ success: false })
+  // checking for same email already existing in database
+  const duplicate = await User.findOne({ email: req.body.email });
+  if (duplicate) {
+    return res.send({ success: false, err: "exisiting" });
   }
+
+  let newUserInfo;
+    
+  switch (req.body.type) {
+
+    case "student":
+      newUserInfo = new Student({
+        fname: req.body.fname,
+        mname: req.body.mname,
+        lname: req.body.lname,
+        snumber: req.body.snumber,
+        email: req.body.email,
+      });
+      break;
+
+    case "approver":
+      try {
+        // try to verify the token
+        const tokenPayload = jwt.verify(req.cookies.authToken, 'THIS_IS_A_SECRET_STRING');
+    
+        // check if the _id in the payload is an existing user id
+        const user = await User.findById(tokenPayload._id)
+    
+        if (user.type === "admin") {
+          // SUCCESS Scenario - User has privilege
+
+          newUserInfo = new Approver({
+            fname: req.body.fname,
+            mname: req.body.mname,
+            lname: req.body.lname,
+            email: req.body.email,
+            cOfficer: req.body.cOfficer,
+          });
+          break;
+        }
+
+          // FAIL Scenario 2 - Token is valid but user id not found or has no privilege
+          return res.send({ success: false, err: "no-privilege" });
+
+      } catch {
+        // FAIL Scenario 3 - Error in validating token / Token is not valid
+        return res.send({ success: false, err: "no-privilege" });
+      }
+
+    default:
+      return res.send({ success: false, err: "type-not-specified" });
+  }
+
+  // save object from switch case to database
+  const savedInfo = await newUserInfo.save();
+
+  // checking if saving failed
+  if (!savedInfo) {
+    return res.send({ success: false, err: "saving-fail" });
+  }
+
+  // saving login credentials of user in users collection
+  const newUser = new User({
+    email: req.body.email,
+    password: req.body.password,
+    type: req.body.type,
+    moreInfo: savedInfo._id,
+  });
+  const result = await newUser.save();
+
+
+  // checking if saving failed
+  if (!result) {
+    await Student.deleteOne({ _id: savedStudent._id })
+    return res.send({ success: false, err: "saving-fail" });
+  }
+
+  // else
+  res.send({ success: true });
 }
 
 const login = async (req, res) => {
@@ -38,7 +103,7 @@ const login = async (req, res) => {
   }
 
   // Check if password is correct using the Schema method defined in User Schema
-  user.comparePassword(password, (err, isMatch) => {
+  user.comparePassword(password, async (err, isMatch) => {
     if (err || !isMatch) {
       // Scenario 2: FAIL - Wrong password
       return res.send({ success: false });
@@ -51,8 +116,21 @@ const login = async (req, res) => {
 
     const token = jwt.sign(tokenPayload, "THIS_IS_A_SECRET_STRING");
 
+    // get moreInfo about user
+    let moreInfo = undefined;
+    switch(user.type) {
+      case "student":
+        moreInfo = await Student.findOne({ _id: user.moreInfo });
+        break;
+      case "approver":
+        moreInfo = await Approver.findOne({ _id: user.moreInfo });
+        break;
+      case "admin":
+        moreInfo = await Admin.findOne({ _id: user.moreInfo });
+    }
+
     // return the token to the client
-    return res.send({ success: true, token, firstName: user.fname, middle: user.mname });
+    return res.send({ success: true, token, username: user.fname });
 
 
   })
