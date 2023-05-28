@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
+// await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Approver = mongoose.model("Approver", {
   name: String,
@@ -35,7 +35,7 @@ const updateApprover = async (req, res) => {
   res.send({ success: true, request: updatedRequest });
 };
 
-// GET find-approver-by-name
+// // GET find-approver-by-name
 const findApproverByName = async (req, res) => {
   const myRequest = await Approver.findOne({ name: req.query.name });
   res.send(myRequest);
@@ -54,7 +54,8 @@ const deleteApprover = async (req, res) => {
   }
 };
 
-export {addApprover,
+export {
+  addApprover,
   deleteApprover,
   updateApprover,
   findApproverByName,
