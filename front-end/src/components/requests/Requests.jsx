@@ -2,13 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaUserAlt } from 'react-icons/fa';
 import { CgNotes } from 'react-icons/cg';
+import { IconButton } from "@mui/material";
 import './requests.css';
 
 export default function Requests() {
     const [requests, setRequests] = useState([]);
     const [sortBy, setSortBy] = useState("Name");
     const [search, setSearch] = useState("");
-    const [searchBy, setSearchBy] = useState("Student number");
+    const [searchBy, setSearchBy] = useState("Name");
 
     useEffect(() => {
         fetch('http://localhost:3001/get-requests')
@@ -100,7 +101,7 @@ export default function Requests() {
                                             <div className="subtitle">{request.date}</div>
                                         </div>
                                         <div className="trailing">
-                                            {<CgNotes color="#006989" size="30px" />}
+                                            {<Link to={`/view-requests/${request.stdNum}`}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                         </div>
                                     </div> :
                                     <div></div>) :
@@ -114,7 +115,7 @@ export default function Requests() {
                                             <div className="subtitle">{request.date}</div>
                                         </div>
                                         <div className="trailing">
-                                            {<CgNotes color="#006989" size="30px" />}
+                                            {<Link to={`/view-requests/${request.name}`}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                         </div>
                                     </div> : <div></div>)
                         )
