@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-//await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
+await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Student = mongoose.model("Student", {
   firstName: String,
@@ -30,8 +30,8 @@ const getStudents = async (req, res) => {
 
 // GET get-request
 const getRequests = async (req, res) => {
-  const students = await Request.find({});
-  res.send(students);
+  const requests = await Request.find({});
+  res.send(requests);
 };
 
 // POST create-request

@@ -1,29 +1,31 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import {createBrowserRouter, RouterProvider, redirect} from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, redirect } from 'react-router-dom'
 
 import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
 import MainPage from './pages/MainPage';
 import UserDashboard from './pages/UserDashboard';
+import ApproverDashboard from './pages/ApproverDashboard';
 import UserForms from './pages/UserForms';
 import UserSummary from './pages/UserSummary';
+import StudentRequests from './pages/StudentRequests';
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
   const res = await fetch("http://localhost:3001/checkifloggedin",
     {
       method: "POST",
-      credentials: "include" 
+      credentials: "include"
     });
 
   const payload = await res.json();
-  
-    if (payload.isLoggedIn) {
-      return redirect("/user-dashboard")
-    } else {
-      return 0
-    }
+
+  if (payload.isLoggedIn) {
+    return redirect("/user-dashboard")
+  } else {
+    return 0
+  }
 }
 
 // Send a POST request to API to check if the user is logged in. Redirect the user back to / if not logged in
@@ -31,31 +33,34 @@ const checkIfLoggedInOnDash = async () => {
   const res = await fetch("http://localhost:3001/checkifloggedin",
     {
       method: "POST",
-      credentials: "include" 
+      credentials: "include"
     });
 
 
   const payload = await res.json();
-    if (payload.isLoggedIn) {
-      return true
-    } else {
-      return redirect("/sign-in")
-    }
+  if (payload.isLoggedIn) {
+    return true
+  } else {
+    return redirect("/sign-in")
+  }
 }
 
 const router = createBrowserRouter([
-  { path: '/', element: <MainPage/>},
-  { path: '/sign-in', element: <SignIn />, loader: checkIfLoggedInOnHome},
-  { path: '/signup', element: <SignUp />},
-  { path: '/user-dashboard', element: <UserDashboard />, loader: checkIfLoggedInOnDash},
-  {path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash},
-  {path: '/user-summary',element: <UserSummary/>,loader: checkIfLoggedInOnDash}
+  { path: '/', element: <MainPage /> },
+  { path: '/sign-in', element: <SignIn />, loader: checkIfLoggedInOnHome },
+  { path: '/signup', element: <SignUp /> },
+  { path: '/user-dashboard', element: <UserDashboard />, loader: checkIfLoggedInOnDash },
+  { path: '/approver-dashboard', element: <ApproverDashboard />, loader: checkIfLoggedInOnDash },
+  { path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash },
+  { path: '/user-summary', element: <UserSummary />, loader: checkIfLoggedInOnDash },
+  { path: '/view-requests', element: <StudentRequests />, loader: checkIfLoggedInOnDash }
+
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <RouterProvider router={router}/>
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 
