@@ -41,14 +41,12 @@ export default function Requests() {
     };
 
     const sortByDate = (requests) => {
-        console.log('date', requests);
         const sortedList = [...requests].sort((a, b) => a.date.localeCompare(b.date));
         setRequests(sortedList);
 
     };
 
     const sortByName = (requests) => {
-        console.log('name', requests);
         const sortedList = [...requests].sort((a, b) => a.name.localeCompare(b.name));
         setRequests(sortedList);
     };
@@ -59,10 +57,6 @@ export default function Requests() {
         } else {
             setSearchBy('Name');
         }
-    };
-
-    const handleSearch = () => {
-        console.log(search);
     };
 
     return (
@@ -84,12 +78,8 @@ export default function Requests() {
                 </div>
 
                 <div className="search-requests">
-                    <input type="text" onChange={getSearchInput}></input>
-                    <IconButton onClick={handleSearch}>
-                        <FaSearch />
-                    </IconButton>
+                    <input type="text" name="stdNum" id="stdNum" onChange={getSearchInput}></input>
                     <button onClick={handleSearchByClick}>{searchBy}</button>
-
                 </div>
 
                 <div className="filter-requests">
@@ -101,18 +91,19 @@ export default function Requests() {
                 <ul>
                     {
                         requests.map((request, index) =>
-                            <div key={index} className="list-tile">
-                                <div className="leading">
-                                    <FaUserAlt color="#006989" size="30px" />
-                                </div>
-                                <div className="content">
-                                    <div className="title">{request.name}</div>
-                                    <div className="subtitle">{request.date}</div>
-                                </div>
-                                <div className="trailing">
-                                    {<CgNotes color="#006989" size="30px" />}
-                                </div>
-                            </div>
+                            (request.stdNum == search || search == "") ?
+                                <div key={index} className="list-tile">
+                                    <div className="leading">
+                                        <FaUserAlt color="#006989" size="30px" />
+                                    </div>
+                                    <div className="content">
+                                        <div className="title">{request.name}</div>
+                                        <div className="subtitle">{request.date}</div>
+                                    </div>
+                                    <div className="trailing">
+                                        {<CgNotes color="#006989" size="30px" />}
+                                    </div>
+                                </div> : <div></div>
                         )
                     }
                 </ul>
