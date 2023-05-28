@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaUserAlt } from 'react-icons/fa';
-import { FaSearch } from 'react-icons/fa';
 import { CgNotes } from 'react-icons/cg';
-import { IconButton } from '@mui/material';
 import './requests.css';
 
 export default function Requests() {
     const [requests, setRequests] = useState([]);
     const [sortBy, setSortBy] = useState("Name");
     const [search, setSearch] = useState("");
-    const [searchBy, setSearchBy] = useState("Search by");
+    const [searchBy, setSearchBy] = useState("Student number");
 
     useEffect(() => {
         fetch('http://localhost:3001/get-requests')
@@ -91,19 +89,34 @@ export default function Requests() {
                 <ul>
                     {
                         requests.map((request, index) =>
-                            (request.stdNum == search || search == "") ?
-                                <div key={index} className="list-tile">
-                                    <div className="leading">
-                                        <FaUserAlt color="#006989" size="30px" />
-                                    </div>
-                                    <div className="content">
-                                        <div className="title">{request.name}</div>
-                                        <div className="subtitle">{request.date}</div>
-                                    </div>
-                                    <div className="trailing">
-                                        {<CgNotes color="#006989" size="30px" />}
-                                    </div>
-                                </div> : <div></div>
+                            (searchBy == "Student number") ?
+                                ((request.stdNum == search || search == "") ?
+                                    <div key={index} className="list-tile">
+                                        <div className="leading">
+                                            <FaUserAlt color="#006989" size="30px" />
+                                        </div>
+                                        <div className="content">
+                                            <div className="title">{request.name}</div>
+                                            <div className="subtitle">{request.date}</div>
+                                        </div>
+                                        <div className="trailing">
+                                            {<CgNotes color="#006989" size="30px" />}
+                                        </div>
+                                    </div> :
+                                    <div></div>) :
+                                ((request.name.toLowerCase() == search.toLowerCase() || search == "") ?
+                                    <div key={index} className="list-tile">
+                                        <div className="leading">
+                                            <FaUserAlt color="#006989" size="30px" />
+                                        </div>
+                                        <div className="content">
+                                            <div className="title">{request.name}</div>
+                                            <div className="subtitle">{request.date}</div>
+                                        </div>
+                                        <div className="trailing">
+                                            {<CgNotes color="#006989" size="30px" />}
+                                        </div>
+                                    </div> : <div></div>)
                         )
                     }
                 </ul>
