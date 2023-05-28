@@ -2,13 +2,14 @@ import React from 'react'
 import './dashboard.css'
 
 export default function Dashboard() {
-    const username = localStorage.getItem("username")
+    const fname = localStorage.getItem("fname")
+    const lname = localStorage.getItem("lname")
     return (
         <div className="dashboard">
             <div className='dashboard-container'>
                 <div className='wrapper'>
                     <div className='greeting'>
-                        <span>Good day, </span><span className='name'>{username}!</span>
+                        <span>Good day, </span><span className='name'>{fname} {lname}!</span>
                     </div>
                     <div className='description-container'>
                         <span className="description">

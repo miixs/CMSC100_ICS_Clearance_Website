@@ -130,7 +130,7 @@ const login = async (req, res) => {
     }
 
     // return the token to the client
-    return res.send({ success: true, token, username: user.fname });
+    return res.send({ success: true, token, fname: (moreInfo? moreInfo.fname : ""), mname: (moreInfo? moreInfo.mname : ""), lname: (moreInfo? moreInfo.lname : ""), snumber: (moreInfo? moreInfo.snumber : ""), email: (moreInfo? moreInfo.email : "")});
 
 
   })

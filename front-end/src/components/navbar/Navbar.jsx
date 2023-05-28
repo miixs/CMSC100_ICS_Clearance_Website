@@ -6,7 +6,8 @@ import './navbar.css'
 import { AccountCircleOutlined, LogoutOutlined } from '@mui/icons-material'
 
 export default function Navbar() {
-    const username = localStorage.getItem("firstName")
+    const fname = localStorage.getItem("fname")
+    
     const [isLoggedIn, setIsLoggedIn] = useState(useLoaderData())
     const navigate = useNavigate()
 
@@ -20,7 +21,7 @@ export default function Navbar() {
         const cookies = new Cookies();
         cookies.remove("authToken");
 
-        localStorage.removeItem("firstName");
+        localStorage.removeItem("username");
 
         setIsLoggedIn(false)
     }
@@ -33,7 +34,7 @@ export default function Navbar() {
                 <div className='items'>
                     <div className='item'>
                         <AccountCircleOutlined className='icon' />
-                        <span>{username}</span>
+                        <span>{fname}</span>
                     </div>
                     <div className='item'>
                         <button onClick={logout}>
