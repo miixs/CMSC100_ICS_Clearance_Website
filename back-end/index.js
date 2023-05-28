@@ -4,6 +4,9 @@ import mongoose from "mongoose";
 
 // import UserSchema from "./models/user.js";
 import "./models/user.js";
+import "./models/student.js"
+import "./models/approver.js"
+import "./models/admin.js"
 import setUpRoutes from "./routes.js";
 
 // connect to Mongo DB

@@ -2,12 +2,10 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 
 const UserSchema = new mongoose.Schema({
-    fname: {type: String, required: true},
-    mname: {type: String, required: true},
-    lname: {type: String, required: true},
-    snumber: {type: String, required: true},
     email: {type: String, required: true},
-    password: {type: String, required: true}
+    password: {type: String, required: true},
+    type: {type: String, required: true},
+    moreInfo: {type: String, required: true},
 });
 
 UserSchema.pre("save", function(next) {

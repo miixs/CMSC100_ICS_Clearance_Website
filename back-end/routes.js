@@ -1,5 +1,5 @@
-import {getStudents, getRequests, updateRequestStatus, getRequestByStdNum, createRequest} from "./controllers/subject-controller.js";
-import {addApprover,deleteApprover, updateApprover, findApproverByName, getApprovers} from "./controllers/admin-controller.js";
+import {getStudents, getRequests, updateRequestStatus, getRequestByStdNum, createRequest} from "./controllers/student-controller.js";
+import {deleteApprover, updateApprover, findApproverByName, getApprovers} from "./controllers/admin-controller.js";
 import { signUp, login, checkIfLoggedIn } from "./controllers/auth-controller.js";
 
 const setUpRoutes = (app) => {
@@ -9,7 +9,6 @@ const setUpRoutes = (app) => {
   app.get("/get-my-request", getRequestByStdNum);
   app.post("/update-request", updateRequestStatus);
   app.post("/create-request", createRequest);
-  app.post("/add-approver", addApprover);
   app.post("/delete-approver", deleteApprover);
   app.post("/update-approver", updateApprover);
   app.get("find-approver-by-name", findApproverByName);
