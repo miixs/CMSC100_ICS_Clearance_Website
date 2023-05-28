@@ -5,13 +5,16 @@ await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 const Student = mongoose.model("Student");
 
 const Request = mongoose.model("Request", {
-  name: String,
-  stdNum: String,
+  fname: String,
+  mname: String,
+  lname: String,
+  snumber: String,
   email: String,
   githubLink: String,
   advApproved: Boolean,
   cloApproved: Boolean,
   remark: String,
+  status: String
 });
 
 
@@ -29,15 +32,18 @@ const getRequests = async (req, res) => {
 
 // POST create-request
 const createRequest = async (req, res) => {
-  const { name, stdNum, email, githubLink } = req.body;
+  const { fname, mname, lname, snumber, email, githubLink } = req.body;
   const newRequest = new Request({
-    name,
-    stdNum,
+    fname,
+    mname,
+    lname,
+    snumber,
     email,
     githubLink,
     advApproved: false,
     cloApproved: false,
     remark: "",
+    status: "Open"
   });
 
   const result = await newRequest.save();

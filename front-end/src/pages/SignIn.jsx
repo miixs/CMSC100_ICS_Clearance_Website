@@ -48,7 +48,12 @@ export default function SignIn() {
               sameSite: false
             });
 
-          localStorage.setItem("username", body.username);
+          localStorage.setItem("fname", body.fname);
+          localStorage.setItem("mname", body.mname);
+          localStorage.setItem("lname", body.lname);
+          localStorage.setItem("snumber", body.snumber);
+          localStorage.setItem("email", body.email);
+
         }
         else { alert("Log in failed") }
       })

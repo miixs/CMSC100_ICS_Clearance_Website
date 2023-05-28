@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './form.css'
+import { useState } from 'react'
 // import {useState} from 'react';
 
 export default function Form() {
@@ -31,7 +32,49 @@ export default function Form() {
   //   setShowButtons(false);
   //   setShowSecondInput(true);
     
-  // }
+  // }  
+  const fname = localStorage.getItem("fname")
+  const mname = localStorage.getItem("mname")
+  const lname = localStorage.getItem("lname")
+  const snumber = localStorage.getItem("snumber")
+  const email = localStorage.getItem("email")
+
+  const[githubLink,setGithubLink] = useState('');
+  const[request, setRequest] = useState('')
+
+  function handleLink(e){
+    setGithubLink(e.target.value)
+  }
+
+  const createRequest = (e) => {
+  
+    const studentRequest = {fname,mname,lname,snumber,email,githubLink} 
+
+    fetch('http://localhost:3001/create-request',{
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(studentRequest)
+    })
+
+      .then(response=>response.json())
+      
+      alert('Clearance Request Submitted')
+  }
+
+  const getRequest = (e) => {
+    fetch('http://localhost:3001/get-my-request' )
+      .then(response=>response.json())
+      .then(body=>{
+        setRequest(body)
+      })
+  }
+
+  useEffect(()=>{
+    getRequest()
+  }, [snumber])
+
 
 
   return (
@@ -48,31 +91,32 @@ export default function Form() {
     <div className="form-container">
       <div class = "form-title"> 
         <span>Application</span>
+      
         <div className ='application-container'>
           <div className='application-wrapper'>
-
+            <form onSubmit={createRequest}>
             <div className='application-top'>
               <div class="application-input-field">
-                <input type="text"  value={'Juan'} />
+                <input type="text"  value={fname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={'Santos'} />
+                <input type="text" value={mname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={'Dela Cruz'} />
+                <input type="text" value={lname} />
               </div>
       
             </div>
             
             <div className='application-center'>
               <div class="application-input-field">
-                  <input type="text"  value={'2022-12345'} />
+                  <input type="text"  value={snumber} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={'jsdelacruz@up.edu.ph'} />
+                <input type="text" value={email} />
               </div>
               <div class="application-input-field">
-                <input type="text" placeholder= "Enter your github link" />
+                <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required/>
               </div>
             </div>
             
@@ -146,14 +190,14 @@ export default function Form() {
             } */}
 
             <div className='submit-application'>
-              <button >
+              <button disabled={request.status == 'Open'}>
                 <span>Submit</span>
               </button>
             </div>
             
-          
+            </form>
             </div>
-          
+            
 
 
           
