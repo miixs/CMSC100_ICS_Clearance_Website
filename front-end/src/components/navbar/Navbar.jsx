@@ -12,40 +12,40 @@ export default function Navbar() {
 
     useEffect(() => {
         if (!isLoggedIn) {
-          navigate("/")
+            navigate("/")
         }
-      }, [isLoggedIn, navigate])
-    
-      function logout() {
+    }, [isLoggedIn, navigate])
+
+    function logout() {
         const cookies = new Cookies();
         cookies.remove("authToken");
-    
+
         localStorage.removeItem("username");
-    
+
         setIsLoggedIn(false)
-      }
-  return (
-    <div className='navbar'>
-        <div className='navbar-wrapper'>
-            <div class="text-logo">
-                <span>CAS</span>
-            </div>
-            <div className='items'>
-                <div className='item'>
-                    <AccountCircleOutlined className='icon'/>
-                    <span>{username}</span>
+    }
+    return (
+        <div className='navbar'>
+            <div className='navbar-wrapper'>
+                <div className="text-logo">
+                    <span>CAS</span>
                 </div>
-                <div className='item'>
-                    <button onClick={logout}>
-                        <div>
-                            <LogoutOutlined/> 
-                            <span id>Logout</span>
-                        </div>
-                      
-                    </button>
+                <div className='items'>
+                    <div className='item'>
+                        <AccountCircleOutlined className='icon' />
+                        <span>{username}</span>
+                    </div>
+                    <div className='item'>
+                        <button onClick={logout}>
+                            <div>
+                                <LogoutOutlined />
+                                <span id>Logout</span>
+                            </div>
+
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-  )
+    )
 }

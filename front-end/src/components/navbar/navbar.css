@@ -5,7 +5,7 @@
     align-items: center;
     font-size: 14px;
     color: #787B99;
- 
+    justify-content: end;
 
     .navbar-wrapper{
         width: 100%;

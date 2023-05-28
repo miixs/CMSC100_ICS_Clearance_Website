@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-//await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
+// await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Approver = mongoose.model("Approver", {
   name: String,
@@ -54,7 +54,7 @@ const deleteApprover = async (req, res) => {
   }
 };
 
-export  {
+export {
   addApprover,
   deleteApprover,
   updateApprover,

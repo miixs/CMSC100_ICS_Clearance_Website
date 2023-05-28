@@ -10,7 +10,7 @@
     .clearance-form-container{
         
         position: relative;
-        max-width: 1900px;
+        max-width: 1800px;
         width: 100%;
         justify-content: center;
         
@@ -92,12 +92,29 @@
                     padding-left: 30px;
                    display: flex;
                    justify-content: start;
-                   align-items: center;
+                   align-items: start;
 
 
                    .application-input-field-radio{
                     padding-left: 30px;
                    }
+                   .github-input{
+                    padding-left: 20px;
+                   }
+
+                   .github-input input{
+                    background-color: #F2F2F2;
+                    height: 100%;
+                    
+                    width: 100%;
+                    padding: 0 ;
+                    border: none;
+                    outline: none;
+                    border-bottom: 2px solid #ccc;
+                    font-size: 16px;
+                    transition: all 0.2s ease;
+                   }
+
 
             
                     
@@ -106,7 +123,59 @@
                 .application-bottom span{
                     font-size: 16px;
                     font-weight: 550;
-                } 
+                }
+                
+                .graduating-choice{
+                    display: flex;
+                    justify-content: start;
+                    align-items: center;
+
+                    .application-input-field-radio{
+                        padding-left: 30px;
+                       }
+                }
+
+                .text-choice{
+                    padding-top: 10px;
+                    padding-left: 30px;
+                }
+
+                .text-choice input{
+                    background-color: #F2F2F2;
+                    height: 100%;
+                    width: 25%;
+                    padding: 0 ;
+                    border: none;
+                    outline: none;
+                    border-bottom: 2px solid #ccc;
+                    font-size: 16px;
+                    transition: all 0.2s ease;
+                }   
+
+                .submit-application{
+                    display: flex;
+                    justify-content: end;
+                    padding-right: 20px;
+                }
+
+                .submit-application button{
+                    cursor: pointer;
+                    background-color: #00ACED;
+                    border-radius: 10px;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                    padding-left: 40px;
+                    padding-right: 40px;
+                    border: none; 
+                    color: white;
+
+                }
+
+                
+                .submit-application span{
+                    font-size: 14px;
+                    font-weight: 400;
+                }
                   
             }
 
