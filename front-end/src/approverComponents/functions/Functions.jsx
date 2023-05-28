@@ -5,6 +5,13 @@ import './functions.css';
 
 export default function Functions() {
     const [search, setSearch] = useState("");
+    const [searchBy, setSearchBy] = useState("");
+    const [isOpen, setIsOpen] = useState(false);
+
+
+    const toggleMenu = () => {
+        setIsOpen(!isOpen);
+    };
 
     const sortByDate = () => {
 
@@ -20,6 +27,14 @@ export default function Functions() {
 
     const handleSubmit = () => {
         console.log(search);
+    };
+
+    const handleClick = () => {
+        if (searchBy === 'Name') {
+            setSearchBy('Student number');
+        } else {
+            setSearchBy('Name');
+        }
     };
 
     return (
@@ -40,6 +55,8 @@ export default function Functions() {
                 <IconButton onClick={handleSubmit}>
                     <FaSearch />
                 </IconButton>
+                <button onClick={handleClick}>{searchBy}</button>
+
             </div>
 
             <div className="filter-requests">
