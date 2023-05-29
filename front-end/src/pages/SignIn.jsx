@@ -47,12 +47,13 @@ export default function SignIn() {
               age: 60 * 60,
               sameSite: false
             });
-
-          localStorage.setItem("fname", body.fname);
-          localStorage.setItem("mname", body.mname);
-          localStorage.setItem("lname", body.lname);
-          localStorage.setItem("snumber", body.snumber);
-          localStorage.setItem("email", body.email);
+          
+          localStorage.setItem("userType", body.type);
+          localStorage.setItem("fname", body.moreInfo.fname);
+          localStorage.setItem("mname", body.moreInfo.mname);
+          localStorage.setItem("lname", body.moreInfo.lname);
+          localStorage.setItem("snumber", body.moreInfo.snumber);
+          localStorage.setItem("email", body.moreInfo.email);
 
         }
         else { alert("Log in failed") }

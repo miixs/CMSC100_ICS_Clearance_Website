@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import jwt from 'jsonwebtoken';
+import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
 
 // get models registered in Mongoose
 const User = mongoose.model("User");
@@ -8,7 +8,6 @@ const Approver = mongoose.model("Approver");
 const Admin = mongoose.model("Admin");
 
 const signUp = async (req, res) => {
-
   // checking for same email already existing in database
   const duplicate = await User.findOne({ email: req.body.email });
   if (duplicate) {
@@ -16,9 +15,8 @@ const signUp = async (req, res) => {
   }
 
   let newUserInfo;
-    
-  switch (req.body.type) {
 
+  switch (req.body.type) {
     case "student":
       newUserInfo = new Student({
         fname: req.body.fname,
@@ -32,11 +30,14 @@ const signUp = async (req, res) => {
     case "approver":
       try {
         // try to verify the token
-        const tokenPayload = jwt.verify(req.cookies.authToken, 'THIS_IS_A_SECRET_STRING');
-    
+        const tokenPayload = jwt.verify(
+          req.cookies.authToken,
+          "THIS_IS_A_SECRET_STRING"
+        );
+
         // check if the _id in the payload is an existing user id
-        const user = await User.findById(tokenPayload._id)
-    
+        const user = await User.findById(tokenPayload._id);
+
         if (user.type === "admin") {
           // SUCCESS Scenario - User has privilege
 
@@ -50,9 +51,8 @@ const signUp = async (req, res) => {
           break;
         }
 
-          // FAIL Scenario 2 - Token is valid but user id not found or has no privilege
-          return res.send({ success: false, err: "no-privilege" });
-
+        // FAIL Scenario 2 - Token is valid but user id not found or has no privilege
+        return res.send({ success: false, err: "no-privilege" });
       } catch {
         // FAIL Scenario 3 - Error in validating token / Token is not valid
         return res.send({ success: false, err: "no-privilege" });
@@ -79,27 +79,26 @@ const signUp = async (req, res) => {
   });
   const result = await newUser.save();
 
-
   // checking if saving failed
   if (!result) {
-    await Student.deleteOne({ _id: savedStudent._id })
+    await Student.deleteOne({ _id: savedStudent._id });
     return res.send({ success: false, err: "saving-fail" });
   }
 
   // else
   res.send({ success: true });
-}
+};
 
 const login = async (req, res) => {
   const email = req.body.email.trim();
   const password = req.body.password;
 
   // Check if email exists
-  const user = await User.findOne({ email })
+  const user = await User.findOne({ email });
 
   //  Scenario 1: FAIL - User doesn't exist
   if (!user) {
-    return res.send({ success: false })
+    return res.send({ success: false });
   }
 
   // Check if password is correct using the Schema method defined in User Schema
@@ -111,14 +110,14 @@ const login = async (req, res) => {
 
     // Scenario 3: SUCCESS - time to create a token
     const tokenPayload = {
-      _id: user._id
-    }
+      _id: user._id,
+    };
 
     const token = jwt.sign(tokenPayload, "THIS_IS_A_SECRET_STRING");
 
     // get moreInfo about user
     let moreInfo = undefined;
-    switch(user.type) {
+    switch (user.type) {
       case "student":
         moreInfo = await Student.findOne({ _id: user.moreInfo });
         break;
@@ -130,14 +129,16 @@ const login = async (req, res) => {
     }
 
     // return the token to the client
-    return res.send({ success: true, token, fname: (moreInfo? moreInfo.fname : ""), mname: (moreInfo? moreInfo.mname : ""), lname: (moreInfo? moreInfo.lname : ""), snumber: (moreInfo? moreInfo.snumber : ""), email: (moreInfo? moreInfo.email : "")});
-
-
-  })
-}
+    return res.send({
+      success: true,
+      token,
+      moreInfo: moreInfo ? moreInfo : {},
+      type: user.type,
+    });
+  });
+};
 
 const checkIfLoggedIn = async (req, res) => {
-
   if (!req.cookies || !req.cookies.authToken) {
     // FAIL Scenario 1 - No cookies / no authToken cookie sent
     return res.send({ isLoggedIn: false });
@@ -145,22 +146,25 @@ const checkIfLoggedIn = async (req, res) => {
 
   try {
     // try to verify the token
-    const tokenPayload = jwt.verify(req.cookies.authToken, 'THIS_IS_A_SECRET_STRING');
+    const tokenPayload = jwt.verify(
+      req.cookies.authToken,
+      "THIS_IS_A_SECRET_STRING"
+    );
 
     // check if the _id in the payload is an existing user id
-    const user = await User.findById(tokenPayload._id)
+    const user = await User.findById(tokenPayload._id);
 
     if (user) {
       // SUCCESS Scenario - User is found
-      return res.send({ isLoggedIn: true })
+      return res.send({ isLoggedIn: true });
     } else {
       // FAIL Scenario 2 - Token is valid but user id not found
-      return res.send({ isLoggedIn: false })
+      return res.send({ isLoggedIn: false });
     }
   } catch {
     // FAIL Scenario 3 - Error in validating token / Token is not valid
     return res.send({ isLoggedIn: false });
   }
-}
+};
 
-export { signUp, login, checkIfLoggedIn }
+export { signUp, login, checkIfLoggedIn };

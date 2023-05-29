@@ -1,63 +1,96 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { createBrowserRouter, RouterProvider, redirect } from 'react-router-dom'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  redirect,
+} from "react-router-dom";
 
-import SignIn from './pages/SignIn';
-import SignUp from './pages/SignUp';
-import MainPage from './pages/MainPage';
-import UserDashboard from './pages/UserDashboard';
-import ApproverDashboard from './pages/ApproverDashboard';
-import UserForms from './pages/UserForms';
-import UserSummary from './pages/UserSummary';
-import StudentRequests from './pages/StudentRequests';
+// pages
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
+import MainPage from "./pages/MainPage";
+import UserDashboard from "./pages/UserDashboard";
+import ApproverDashboard from "./pages/ApproverDashboard";
+import HomePage from "./pages/HomePage";
+
+// componets
+import Requests from "./components/requests/Requests";
+import Form from "./components/form/Form";
+import Summary from "./components/summary/Summary";
+import Dashboard from "./components/dashboard/Dashboard";
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
-  const res = await fetch("http://localhost:3001/checkifloggedin",
-    {
-      method: "POST",
-      credentials: "include"
-    });
+  const res = await fetch("http://localhost:3001/checkifloggedin", {
+    method: "POST",
+    credentials: "include",
+  });
 
   const payload = await res.json();
 
   if (payload.isLoggedIn) {
-    return redirect("/user-dashboard")
+    return redirect("/user-dashboard");
   } else {
-    return 0
+    return 0;
   }
-}
+};
 
 // Send a POST request to API to check if the user is logged in. Redirect the user back to / if not logged in
 const checkIfLoggedInOnDash = async () => {
-  const res = await fetch("http://localhost:3001/checkifloggedin",
-    {
-      method: "POST",
-      credentials: "include"
-    });
-
+  const res = await fetch("http://localhost:3001/checkifloggedin", {
+    method: "POST",
+    credentials: "include",
+  });
 
   const payload = await res.json();
   if (payload.isLoggedIn) {
-    return true
+    return true;
   } else {
-    return redirect("/sign-in")
+    return redirect("/sign-in");
   }
-}
+};
 
 const router = createBrowserRouter([
-  { path: '/', element: <MainPage />, loader: checkIfLoggedInOnHome },
-  { path: '/sign-in', element: <SignIn />, loader: checkIfLoggedInOnHome },
-  { path: '/signup', element: <SignUp /> },
-  { path: '/user-dashboard', element: <UserDashboard />, loader: checkIfLoggedInOnDash },
-  { path: '/approver-dashboard', element: <ApproverDashboard />},
-  { path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash },
-  { path: '/user-summary', element: <UserSummary />, loader: checkIfLoggedInOnDash },
-  { path: '/view-requests', element: <StudentRequests />, loader: checkIfLoggedInOnDash }
-
+  { path: "/", element: <MainPage />, loader: checkIfLoggedInOnHome },
+  { path: "/sign-in", element: <SignIn />, loader: checkIfLoggedInOnHome },
+  { path: "/signup", element: <SignUp /> },
+  {
+    path: "/home",
+    element: <HomePage />,
+    children: [
+      {
+        path: "/home",
+        element: <Dashboard />,
+      },
+      {
+        path: "clearance-form",
+        element: <Form />,
+      },
+      {
+        path: "summary",
+        element: <Summary />,
+      },
+      {
+        path: "requests",
+        element: <Requests />,
+      },
+    ],
+    loader: checkIfLoggedInOnDash,
+  },
+  {
+    path: "/user-dashboard",
+    element: <UserDashboard />,
+    loader: checkIfLoggedInOnDash,
+  },
+  {
+    path: "/approver-dashboard",
+    element: <ApproverDashboard />,
+    loader: checkIfLoggedInOnDash,
+  },
 ]);
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <RouterProvider router={router} />
@@ -67,4 +100,3 @@ root.render(
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-

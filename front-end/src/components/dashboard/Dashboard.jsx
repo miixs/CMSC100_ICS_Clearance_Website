@@ -2,6 +2,7 @@ import React from 'react'
 import './dashboard.css'
 
 export default function Dashboard() {
+    const userType = localStorage.getItem("userType");
     const fname = localStorage.getItem("fname")
     const lname = localStorage.getItem("lname")
     return (

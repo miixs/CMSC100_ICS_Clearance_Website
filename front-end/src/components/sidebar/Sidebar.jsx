@@ -4,7 +4,65 @@ import {GridViewOutlined, MailOutlineRounded, DescriptionOutlined, ArticleOutlin
 import {Link} from 'react-router-dom'
 
 export default function Sidebar() {
-  return (
+    const userType = localStorage.getItem("userType");
+
+    // will determine what user will see depending on userType
+    const switchRender = () => {
+        switch (userType) {
+
+            /* what student user sees */
+            case "student":
+                return (
+                    <>
+                        <li className='menu-list'>
+                            <MailOutlineRounded className='icon-menu'/>
+                            <span>Messages</span>
+                        </li>
+                        <Link to = {'clearance-form'} className='menu-link'>
+                            <li className='menu-list' >
+                            
+                                <ArticleOutlined className='icon-menu'/>
+                                <span>Clearance Form</span>
+                            
+                            </li>
+                        </Link>
+                        <Link to = {'summary'} className='menu-link'>
+                            <li className='menu-list'>
+                            
+                                <DescriptionOutlined className='icon-menu'/>
+                                <span>Status</span>
+                            </li>
+                        </Link>
+                    </>
+                );
+
+            /* what approver user sees */
+            case "approver":
+                return (
+                    <Link to={'view-requests'} className='menu-link'>
+                        <li className='menu-list' >
+
+                            <ArticleOutlined className='icon-menu' />
+                            <span>View Requests</span>
+
+                        </li>
+                    </Link>
+                );
+            
+            
+
+            /* what admin user sees */
+            case "admin":
+                return (
+                    <>placeholder</>
+                );
+            
+            default:
+                return (<>errorMessage</>);
+        }
+    };
+
+    return (
     <div className='sidebar'>
         <div className='top'>
             <div className='top-container'><img src ='/assets/images/ics.png' className='ics-logo'/>
@@ -18,33 +76,41 @@ export default function Sidebar() {
         {/* <hr/> */}
         <div className='center'>
             <ul className='menu'>
-                <Link to = {'/user-dashboard'} className='menu-link'>
-                <li className='menu-list'>  
+
+                <Link to = {'/home'} className='menu-link'>
+                    <li className='menu-list'>  
+                    
+                        <GridViewOutlined className='icon-menu'/>
+                        <span>Dashboard</span>
                 
-                    <GridViewOutlined className='icon-menu'/>
-                    <span>Dashboard</span>
-               
-                </li>
-                </Link>  
-                <li className='menu-list'>
-                    <MailOutlineRounded className='icon-menu'/>
-                    <span>Messages</span>
-                </li>
-                <Link to = {'/user-clearance-form'} className='menu-link'>
-                <li className='menu-list' >
-                
-                    <ArticleOutlined className='icon-menu'/>
-                    <span>Clearance Form</span>
-                
-                </li>
+                    </li>
                 </Link>
-                <Link to = {'/user-summary'} className='menu-link'>
-                <li className='menu-list'>
+
                 
-                    <DescriptionOutlined className='icon-menu'/>
-                    <span>Status</span>
-                </li>
-                </Link>
+                {switchRender()}  
+                
+                {/* original contents*/}
+                {/*
+                    <li className='menu-list'>
+                        <MailOutlineRounded className='icon-menu'/>
+                        <span>Messages</span>
+                    </li>
+                    <Link to = {'/user-clearance-form'} className='menu-link'>
+                    <li className='menu-list' >
+                    
+                        <ArticleOutlined className='icon-menu'/>
+                        <span>Clearance Form</span>
+                    
+                    </li>
+                    </Link>
+                    <Link to = {'/user-summary'} className='menu-link'>
+                    <li className='menu-list'>
+                    
+                        <DescriptionOutlined className='icon-menu'/>
+                        <span>Status</span>
+                    </li>
+                    </Link>
+                */}
             </ul>
         </div>
         

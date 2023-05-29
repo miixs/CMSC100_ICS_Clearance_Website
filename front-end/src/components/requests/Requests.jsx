@@ -24,7 +24,9 @@ export default function Requests() {
     }, [sortBy])
 
     const getSearchInput = (e) => {
-        setSearch(new RegExp(e.target.value));
+        let regex = new RegExp(e.target.value, "i");
+        console.log(regex.test("Sarah Williams"));
+        setSearch(new RegExp(e.target.value, "i"));
     };
 
     const handleSortByClick = () => {
