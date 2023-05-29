@@ -50,7 +50,7 @@ const router = createBrowserRouter([
   { path: '/sign-in', element: <SignIn />, loader: checkIfLoggedInOnHome },
   { path: '/signup', element: <SignUp /> },
   { path: '/user-dashboard', element: <UserDashboard />, loader: checkIfLoggedInOnDash },
-  { path: '/approver-dashboard', element: <ApproverDashboard />},
+  { path: '/approver-dashboard', element: <ApproverDashboard />, loader: checkIfLoggedInOnDash },
   { path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash },
   { path: '/user-summary', element: <UserSummary />, loader: checkIfLoggedInOnDash },
   { path: '/view-requests', element: <StudentRequests />, loader: checkIfLoggedInOnDash }
