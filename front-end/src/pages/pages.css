@@ -41,9 +41,6 @@
 
 }
 
-
-
-
 .signin-button-container {
     padding-top: 30px;
 }
@@ -214,4 +211,29 @@
 .homeContainer {
     background-color: #f2f2f2;
     flex: 5;
+}
+
+.detail {
+    margin-top: 50px;
+    background-color: #d8e8f8;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .detail-header {
+        align-items: center;
+        font-size: 40px;
+    }
+
+    .detail-body {
+        margin: 20px;
+        font-size: 20px;
+    }
+
+    .detail-buttons {
+        display: flex;
+        flex-direction: row;
+    }
 }
