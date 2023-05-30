@@ -13,6 +13,7 @@ import MainPage from "./pages/MainPage";
 import UserDashboard from "./pages/UserDashboard";
 import ApproverDashboard from "./pages/ApproverDashboard";
 import HomePage from "./pages/HomePage";
+import AdminRequests from "./pages/AdminRequests";
 
 import ApproverCreate from "./pages/ApproverCreate";
 
@@ -94,6 +95,7 @@ const router = createBrowserRouter([
     element: <ApproverDashboard />,
     loader: checkIfLoggedInOnDash,
   },
+  { path: "/admin-requests", element: <AdminRequests /> },
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
