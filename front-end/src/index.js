@@ -10,6 +10,7 @@ import ApproverDashboard from './pages/ApproverDashboard';
 import UserForms from './pages/UserForms';
 import UserSummary from './pages/UserSummary';
 import StudentRequests from './pages/StudentRequests';
+import AdminRequests from './pages/AdminRequests';
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
@@ -53,7 +54,8 @@ const router = createBrowserRouter([
   { path: '/approver-dashboard', element: <ApproverDashboard />},
   { path: '/user-clearance-form', element: <UserForms />, loader: checkIfLoggedInOnDash },
   { path: '/user-summary', element: <UserSummary />, loader: checkIfLoggedInOnDash },
-  { path: '/view-requests', element: <StudentRequests />, loader: checkIfLoggedInOnDash }
+  { path: '/view-requests', element: <StudentRequests />, loader: checkIfLoggedInOnDash },
+  { path: '/admin-requests', element: <AdminRequests/>}
 
 ]);
 
