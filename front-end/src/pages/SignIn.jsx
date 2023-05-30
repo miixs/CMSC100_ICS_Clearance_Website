@@ -13,7 +13,7 @@ export default function SignIn() {
   //redirect when login is successful
   useEffect(() => {
     if (isLoggedIn) {
-      navigate("/user-dashboard")
+      navigate("/home")
       //IF APPROVER USER
       //navigate("/approver-dashboard")
     }

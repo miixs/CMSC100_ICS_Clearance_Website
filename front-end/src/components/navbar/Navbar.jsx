@@ -20,10 +20,15 @@ export default function Navbar() {
     function logout() {
         const cookies = new Cookies();
         cookies.remove("authToken");
+          
+        localStorage.removeItem("userType");
+        localStorage.removeItem("fname");
+        localStorage.removeItem("mname");
+        localStorage.removeItem("lname");
+        localStorage.removeItem("snumber");
+        localStorage.removeItem("email");
 
-        localStorage.removeItem("username");
-
-        setIsLoggedIn(false)
+        setIsLoggedIn(false);
     }
     return (
         <div className='navbar'>

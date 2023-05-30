@@ -34,10 +34,10 @@ const signUp = async (req, res) => {
           req.cookies.authToken,
           "THIS_IS_A_SECRET_STRING"
         );
+        
 
         // check if the _id in the payload is an existing user id
         const user = await User.findById(tokenPayload._id);
-
         if (user.type === "admin") {
           // SUCCESS Scenario - User has privilege
 
@@ -53,8 +53,9 @@ const signUp = async (req, res) => {
 
         // FAIL Scenario 2 - Token is valid but user id not found or has no privilege
         return res.send({ success: false, err: "no-privilege" });
-      } catch {
+      } catch (e){
         // FAIL Scenario 3 - Error in validating token / Token is not valid
+        // console.log(e);
         return res.send({ success: false, err: "no-privilege" });
       }
 

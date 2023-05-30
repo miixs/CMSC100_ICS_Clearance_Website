@@ -54,7 +54,14 @@ export default function Sidebar() {
             /* what admin user sees */
             case "admin":
                 return (
-                    <>placeholder</>
+                    <Link to={'approver-create'} className='menu-link'>
+                        <li className='menu-list' >
+
+                            <ArticleOutlined className='icon-menu' />
+                            <span>Create New Approver Account</span>
+
+                        </li>
+                    </Link>
                 );
             
             default:

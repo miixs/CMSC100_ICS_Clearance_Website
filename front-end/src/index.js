@@ -14,6 +14,8 @@ import UserDashboard from "./pages/UserDashboard";
 import ApproverDashboard from "./pages/ApproverDashboard";
 import HomePage from "./pages/HomePage";
 
+import ApproverCreate from "./pages/ApproverCreate";
+
 // componets
 import Requests from "./components/requests/Requests";
 import Form from "./components/form/Form";
@@ -30,7 +32,7 @@ const checkIfLoggedInOnHome = async () => {
   const payload = await res.json();
 
   if (payload.isLoggedIn) {
-    return redirect("/user-dashboard");
+    return redirect("/home");
   } else {
     return 0;
   }
@@ -72,8 +74,12 @@ const router = createBrowserRouter([
         element: <Summary />,
       },
       {
-        path: "requests",
+        path: "view-requests",
         element: <Requests />,
+      },
+      {
+        path: "approver-create",
+        element: <ApproverCreate />,
       },
     ],
     loader: checkIfLoggedInOnDash,
