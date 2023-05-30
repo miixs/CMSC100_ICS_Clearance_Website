@@ -1,0 +1,43 @@
+[
+    {
+      "name": "John Doe",
+      "stdNum": "123456789",
+      "email": "john.doe@example.com",
+      "githubLink": "https://github.com/johndoe",
+      "advApproved": true,
+      "cloApproved": false,
+      "status": "Open",
+      "remark": ""
+    },
+    {
+      "name": "Jane Smith",
+      "stdNum": "987654321",
+      "email": "jane.smith@example.com",
+      "githubLink": "https://github.com/janesmith",
+      "advApproved": false,
+      "cloApproved": false,
+      "status": "Pending",
+      "remark": ""
+    },
+    {
+      "name": "Alice Johnson",
+      "stdNum": "456789123",
+      "email": "alice.johnson@example.com",
+      "githubLink": "https://github.com/alicejohnson",
+      "advApproved": true,
+      "cloApproved": true,
+      "status": "Closed",
+      "remark": "Completed"
+    },
+    {
+      "name": "Bob Williams",
+      "stdNum": "234567890",
+      "email": "bob.williams@example.com",
+      "githubLink": "https://github.com/bobwilliams",
+      "advApproved": true,
+      "cloApproved": true,
+      "status": "Closed",
+      "remark": "Completed"
+    }
+  ]
+  
