@@ -47,7 +47,7 @@ export default function Form() {
   }
 
   const createRequest = (e) => {
-  
+    e.preventDefault();
     const studentRequest = {fname,mname,lname,snumber,email,githubLink} 
 
     fetch('http://localhost:3001/create-request',{
@@ -59,25 +59,40 @@ export default function Form() {
     })
 
       .then(response=>response.json())
+      .then(()=>{
+        alert('Clearance Request Submitted');
+        localStorage.removeItem("fname");
+        localStorage.removeItem("mname");
+        localStorage.removeItem("lname");
+        localStorage.removeItem("snumber");
+        localStorage.removeItem("email");
+        localStorage.removeItem("githubLink");
+      })
       
-      alert('Clearance Request Submitted')
+      
+      
   }
 
-  const getRequest = (e) => {
+  const fetchRequest = (e) => {
     fetch('http://localhost:3001/get-my-request' )
-      .then(response=>response.json())
-      .then(body=>{
-        setRequest(body)
+      .then((response) =>response.json())
+      .then((data) =>{
+        setRequest(data);
+      })
+      .catch((error)=>{
+        console.error('Error fetching data', error);
       })
   }
 
   useEffect(()=>{
-    getRequest()
-  }, [snumber])
+    fetchRequest()
+  }, 
+  [snumber]
+  )
 
 
 
-  return (
+  return (  
   
     <div className='clearance-form'>
     <div className="clearance-form-container">
@@ -120,77 +135,10 @@ export default function Form() {
               </div>
             </div>
             
-{/* 
-            <div className='application-bottom'>  
-              <span>
-                Github Link:
-              </span>
-              <div className='github-input'>
-                <input type="text" placeholder= "Enter your github link" required/>
-              </div>
-            </div> */}
-            {/* <div className='application-bottom'>  
-              <span>
-                Reason for Clearance:
-              </span>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleGraduatingButtonClick} id="graduating" name= "reason" value="Graduating"/> 
-                
-                <label for ="graduating"> Graduating</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleFirstInput} id="shifting" name= "reason" value="Shifting"/>
-                <label for ="shifting"> Shifting/Transferring</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleGraduatingButtonUnClick} id="tor" name= "reason" value="Certificate"/>
-                <label for ="tor"> Certificate/Transcript of Records</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleSecondInput} id="others" name= "reason" value="Certificate"/>
-                <label for ="others"> Others</label>
-              </div>           
-            </div> */}
-            
-            
-            {/* {showButtons && ( 
-              <div className='graduating-choice'>
-                <div class="application-input-field-radio">
-                <input type="radio" id="first" name= "semester" value="Graduating"/> 
-                <label for = "first" > 1st Semester</label>
-                </div>
-                <div class="application-input-field-radio">
-                <input type="radio"  id="second" name= "semester" value="Graduating"/> 
-                <label for = "second" > 2nd Semester</label>
-                </div>
-                <div class="application-input-field-radio">
-                <input type="radio"  id="midyear" name= "semester" value="Graduating"/> 
-                <label for = "midyear" > Midyear</label>
-                </div>
-
-              </div>
-            )}
-
-              
-            {showFirstInput && (
-              <div className='text-choice'>
-                <input type="text" placeholder= "Please specify College/University" required/>
-              </div>
-            )
-              
-            }
-
-            
-            {showSecondInput && (
-              <div className='text-choice'>
-                <input type="text" placeholder= "Please specify" required/>
-              </div>
-            )
-              
-            } */}
-
             <div className='submit-application'>
-              <button disabled={request.status == 'Open'}>
+              <button 
+              disabled={request.status == 'Open'}
+              >
                 <span>Submit</span>
               </button>
             </div>
@@ -210,6 +158,7 @@ export default function Form() {
 
       
     </div>
+    
     
   
 
