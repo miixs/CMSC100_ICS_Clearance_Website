@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// import { checkUserPrivilege } from "./auth-controller.js";
+import { checkUserPrivilege } from "./auth-controller.js";
 
 await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
@@ -56,14 +56,15 @@ const createRequest = async (req, res) => {
 const updateRequestStatus = async (req, res) => {
 
   // check if user is approver
+    // if (!req.cookies || !req.cookies.authToken) return res.send({ success: false, err: "no-auth-token" });
+    // let priv = checkUserPrivilege(["approver"], req.cookies.authToken)
+    // if (!priv.success) res.send(priv);
 
 
   const { stdNum, advApproved, cloApproved } = req.body;
 
   const request = await Request.findOne({ stdNum });
-  if (!request) {
-    return res.send({ success: false });
-  }
+  if (!request) return res.send({ success: false });
 
   request.advApproved = advApproved;
   request.cloApproved = cloApproved;

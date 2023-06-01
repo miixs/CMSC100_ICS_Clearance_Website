@@ -55,7 +55,7 @@ const checkIfLoggedInOnDash = async () => {
     if (!payload.isLoggedIn) return redirect("/sign-in");
 
   // get path
-  const regex = new RegExp("(?<=\/home\/).+");
+  const regex = new RegExp("(?<=/home/).+");
   const subpath = regex.exec(window.location.pathname);
 
   // when path is in /home
@@ -65,15 +65,13 @@ const checkIfLoggedInOnDash = async () => {
   const type = localStorage.getItem("userType");
 
   switch (type) {
-    case "admin":
-      console.log("hello");
-      return adminCan.includes(subpath)? true: false;     // false works, dunno why
-    case "approver":
-      return approverCan.includes(subpath)? true: false;
-    case "student":
-      return studentCan.includes(subpath)? true: false;
-    default:
-      return "what";
+    case "admin":     return adminCan.includes(subpath)? true: false;     // false works, dunno why
+
+    case "approver":  return approverCan.includes(subpath)? true: false;
+
+    case "student":   return studentCan.includes(subpath)? true: false;
+    
+    default:          return "what";
   }
 };
 
