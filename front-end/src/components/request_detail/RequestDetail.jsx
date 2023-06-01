@@ -46,19 +46,20 @@ export default function RequestDetail() {
     };
 
     const writeRemark = () => {
-        <>
-            <Modal open={open} onClose={handleClose}>
-                <Box>
-                    <Typography id="modal-modal-title" variant="h6" component="h2">
-                        Text in a modal
-                    </Typography>
-                    <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-                        Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-                    </Typography>
-                </Box>
-                <button onClick={handleReturn}> Send Remarks</button>
-            </Modal>
-        </>
+        // <>
+        //     <Modal open={open} onClose={handleClose}>
+        //         <Box>
+        //             <Typography id="modal-modal-title" variant="h6" component="h2">
+        //                 Text in a modal
+        //             </Typography>
+        //             <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+        //                 Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+        //             </Typography>
+        //         </Box>
+        //         <button onClick={handleReturn}> Send Remarks</button>
+        //     </Modal>
+        // </>
+        console.log("Request returned");
     };
 
     const handleReturn = () => {

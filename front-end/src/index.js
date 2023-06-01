@@ -23,6 +23,7 @@ import Requests from "./components/requests/Requests";
 import Form from "./components/form/Form";
 import Summary from "./components/summary/Summary";
 import Dashboard from "./components/dashboard/Dashboard";
+import NewAccounts from "./components/new_accounts/NewAccounts";
 
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
@@ -67,6 +68,10 @@ const router = createBrowserRouter([
         path: "approver-create",
         element: <ApproverCreate />,
       },
+      {
+        path: "view-new-accounts",
+        element: <NewAccounts />
+      }
     ],
   },
   {

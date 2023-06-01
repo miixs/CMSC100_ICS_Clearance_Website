@@ -10,6 +10,14 @@ export default function Requests() {
     const [sortBy, setSortBy] = useState("Name");
     const [search, setSearch] = useState(new RegExp(""));
     const [searchBy, setSearchBy] = useState("Name");
+    const [filterBy, setFilterBy] = useState("");
+    const [filterByValue, setFilterByValue] = useState("");
+    const currentYear = new Date().getFullYear();
+    const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
+    const steps = Array.from({ length: 6 }, (_, index) => index + 1);
+    const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    const statuses = ["Approved", "Rejected", "Pending"];
+
 
     useEffect(() => {
         fetch('http://localhost:3001/get-requests')
@@ -21,7 +29,7 @@ export default function Requests() {
 
     useEffect(() => {
         handleSort(requests);
-    }, [sortBy])
+    }, [sortBy]);
 
     const getSearchInput = (e) => {
         setSearch(new RegExp(e.target.value, "i"));
@@ -58,6 +66,18 @@ export default function Requests() {
         }
     };
 
+    const handleFilterBy = (e) => {
+        setFilterBy(e.target.value);
+    };
+
+    const handleFilterByValue = (e) => {
+        setFilterByValue(e.target.value);
+    };
+
+    const handleFilterByValueOnChanged = (requests) => {
+
+    };
+
     return (
         <div className="approver-page-body">
             <div className='header'>
@@ -83,45 +103,261 @@ export default function Requests() {
 
                 <div className="filter-requests">
                     <h1>Filter</h1>
+                    <div className="filter-by">
+                        <select value={filterBy} onChange={handleFilterBy}>
+                            <option value="">No Filter</option>
+                            <option value="date">Date</option>
+                            <option value="adviser">Adviser</option>
+                            <option value="step">Step</option>
+                            <option value="status">Status</option>
+                        </select>
+                    </div>
+
+                    {(() => {
+                        switch (filterBy) {
+                            case 'date':
+                                return <div className="filter-by-date">
+                                    <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select year</option>
+                                        {years.map((year) => (
+                                            <option key={year} value={year}>
+                                                {year}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>;
+                            case 'adviser':
+                                return <div className="filter-by-adviser">
+                                    <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select initial</option>
+                                        {initials.map((initial) => (
+                                            <option key={initial} value={initial}>
+                                                {initial}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>;
+
+                            case 'step':
+                                return <div className="filter-by-step">
+                                    <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select step</option>
+                                        {steps.map((step) => (
+                                            <option key={step} value={step}>
+                                                {step}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>;
+                            case 'status':
+                                return <div className="filter-by-status">
+                                    <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select status</option>
+                                        {statuses.map((status) => (
+                                            <option key={status} value={status}>
+                                                {status}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>;
+                            default:
+                                return null;
+                        }
+                    })()}
+
                 </div>
             </div >
 
-            <div className="requests">
-                <ul>
-                    {
-                        requests.map((request, index) =>
-                            (searchBy === "Student number") ?
-                                (search.test(request.stdNum) ?
-                                    <div key={index} className="list-tile">
-                                        <div className="leading">
-                                            <FaUserAlt color="#006989" size="30px" />
-                                        </div>
-                                        <div className="content">
-                                            <div className="title">{request.name}</div>
-                                            <div className="subtitle">{request.date}</div>
-                                        </div>
-                                        <div className="trailing">
-                                            {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                        </div>
-                                    </div> :
-                                    <div></div>) :
-                                (search.test(request.name) ?
-                                    <div key={index} className="list-tile">
-                                        <div className="leading">
-                                            <FaUserAlt color="#006989" size="30px" />
-                                        </div>
-                                        <div className="content">
-                                            <div className="title">{request.name}</div>
-                                            <div className="subtitle">{request.date}</div>
-                                        </div>
-                                        <div className="trailing">
-                                            {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                        </div>
-                                    </div> : <div></div>)
-                        )
-                    }
-                </ul>
-            </div >
+            {(() => {
+                switch (filterBy) {
+                    case 'date':
+                        return <div className="requests">
+                            {
+                                requests.map((request, index) =>
+                                    (searchBy === "Student number") ?
+                                        (search.test(request.stdNum) && request.date.includes(`${filterByValue}-`) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> :
+                                            <div></div>) :
+                                        (search.test(request.name) && request.date.includes(`${filterByValue}-`) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> : <div></div>
+                                        )
+                                )
+                            }
+
+                        </div >
+                    case 'adviser':
+                        return <div className="requests">
+                            {
+                                requests.map((request, index) =>
+                                    (searchBy === "Student number") ?
+                                        (search.test(request.stdNum) && request.adviser.toUpperCase().startsWith(`${filterByValue}`) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> :
+                                            <div></div>) :
+                                        (search.test(request.name) && request.adviser.toUpperCase().startsWith(`${filterByValue}`) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> : <div></div>
+                                        )
+                                )
+                            }
+
+                        </div >
+
+                    case 'step':
+                        return <div className="requests">
+                            {
+                                requests.map((request, index) =>
+                                    (searchBy === "Student number") ?
+                                        (search.test(request.stdNum) && request.step == `${filterByValue}` ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> :
+                                            <div></div>) :
+                                        (search.test(request.name) && request.step == `${filterByValue}` ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> : <div></div>
+                                        )
+                                )
+                            }
+
+                        </div >
+                    case 'status':
+                        return <div className="requests">
+                            {
+                                requests.map((request, index) =>
+                                    (searchBy === "Student number") ?
+                                        (search.test(request.stdNum) && request.status == `${filterByValue}` ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> :
+                                            <div></div>) :
+                                        (search.test(request.name) && request.status == `${filterByValue}` ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> : <div></div>
+                                        )
+                                )
+                            }
+
+                        </div >
+                    default:
+                        return <div className="requests">
+                            {
+                                requests.map((request, index) =>
+                                    (searchBy === "Student number") ?
+                                        (search.test(request.stdNum) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> :
+                                            <div></div>) :
+                                        (search.test(request.name) ?
+                                            <div key={index} className="list-tile">
+                                                <div className="leading">
+                                                    <FaUserAlt color="#006989" size="30px" />
+                                                </div>
+                                                <div className="content">
+                                                    <div className="title">{request.name}</div>
+                                                    <div className="subtitle">{request.date}</div>
+                                                </div>
+                                                <div className="trailing">
+                                                    {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                </div>
+                                            </div> : <div></div>
+                                        )
+                                )
+                            }
+
+                        </div >;
+                }
+            })()}
         </div >
 
     );
