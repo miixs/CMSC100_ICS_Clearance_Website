@@ -118,6 +118,7 @@ export default function Requests() {
                             case 'date':
                                 return <div className="filter-by-date">
                                     <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select year</option>
                                         {years.map((year) => (
                                             <option key={year} value={year}>
                                                 {year}
@@ -128,6 +129,7 @@ export default function Requests() {
                             case 'adviser':
                                 return <div className="filter-by-adviser">
                                     <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select initial</option>
                                         {initials.map((initial) => (
                                             <option key={initial} value={initial}>
                                                 {initial}
@@ -139,6 +141,7 @@ export default function Requests() {
                             case 'step':
                                 return <div className="filter-by-step">
                                     <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select step</option>
                                         {steps.map((step) => (
                                             <option key={step} value={step}>
                                                 {step}
@@ -149,6 +152,7 @@ export default function Requests() {
                             case 'status':
                                 return <div className="filter-by-status">
                                     <select value={filterByValue} onChange={handleFilterByValue}>
+                                        <option key={"none"} value={""}>Select status</option>
                                         {statuses.map((status) => (
                                             <option key={status} value={status}>
                                                 {status}
