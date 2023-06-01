@@ -104,17 +104,14 @@ const router = createBrowserRouter([
         element: <ApproverCreate />,
       },
     ],
-    loader: checkIfLoggedInOnDash,
   },
   {
     path: "/user-dashboard",
     element: <UserDashboard />,
-    loader: checkIfLoggedInOnDash,
   },
   {
     path: "/approver-dashboard",
     element: <ApproverDashboard />,
-    loader: checkIfLoggedInOnDash,
   },
   { path: "/admin-requests", element: <AdminRequests /> },
 ]);
