@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+// import { checkUserPrivilege } from "./auth-controller.js";
+
 await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Student = mongoose.model("Student");
@@ -52,6 +54,10 @@ const createRequest = async (req, res) => {
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
+
+  // check if user is approver
+
+
   const { stdNum, advApproved, cloApproved } = req.body;
 
   const request = await Request.findOne({ stdNum });
@@ -70,13 +76,6 @@ const updateRequestStatus = async (req, res) => {
 const getRequestByStdNum = async (req, res) => {
   const myRequest = await Request.findOne({ stdNum: req.query.stdNum });
   res.send(myRequest);
-};
-
-const greetByPOST = async (req, res) => {
-  console.log(req.body.name);
-
-  const greeting = "Hello, " + req.body.name;
-  res.send(greeting);
 };
 
 // get student by code
