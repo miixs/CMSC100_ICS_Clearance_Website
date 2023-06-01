@@ -10,9 +10,7 @@ const Admin = mongoose.model("Admin");
 const signUp = async (req, res) => {
   // checking for same email already existing in database
   const duplicate = await User.findOne({ email: req.body.email });
-  if (duplicate) {
-    return res.send({ success: false, err: "exisiting" });
-  }
+  if (duplicate) return res.send({ success: false, err: "exisiting" });
 
   let newUserInfo;
 
@@ -36,10 +34,8 @@ const signUp = async (req, res) => {
         );
         
 
-        if (!req.cookies || !req.cookies.authToken) {
           // FAIL Scenario 1 - No cookies / no authToken cookie sent
-          return res.send({ success: false, err: "no-auth-token" });
-        }
+        if (!req.cookies || !req.cookies.authToken) return res.send({ success: false, err: "no-auth-token" });
 
         // check if user has privilege to make account
         let priv = await checkUserPrivilege(["admin"], req.cookies.authToken);
@@ -69,9 +65,7 @@ const signUp = async (req, res) => {
   const savedInfo = await newUserInfo.save();
 
   // checking if saving failed
-  if (!savedInfo) {
-    return res.send({ success: false, err: "saving-fail" });
-  }
+  if (!savedInfo) return res.send({ success: false, err: "saving-fail" });
 
   // saving login credentials of user in users collection
   const newUser = new User({
@@ -100,16 +94,12 @@ const login = async (req, res) => {
   const user = await User.findOne({ email });
 
   //  Scenario 1: FAIL - User doesn't exist
-  if (!user) {
-    return res.send({ success: false });
-  }
+  if (!user) return res.send({ success: false });
 
   // Check if password is correct using the Schema method defined in User Schema
   user.comparePassword(password, async (err, isMatch) => {
-    if (err || !isMatch) {
-      // Scenario 2: FAIL - Wrong password
-      return res.send({ success: false });
-    }
+    // Scenario 2: FAIL - Wrong password
+    if (err || !isMatch) return res.send({ success: false });
 
     // Scenario 3: SUCCESS - time to create a token
     const tokenPayload = {
@@ -152,9 +142,7 @@ const checkUserPrivilege = async (userTypes, token) => {
 
     // check if the _id in the payload is an existing user id
     const user = await User.findById(tokenPayload._id);
-    if (!user) {
-      return {success: false, err: "not-logged-in"};
-    }
+    if (!user) return {success: false, err: "not-logged-in"};
 
 
     // check if user has privilege, defined by userType array parameter
@@ -163,9 +151,7 @@ const checkUserPrivilege = async (userTypes, token) => {
       if (user.type === userTypes[i]) {noPrivilege = false; break;}
     }
 
-    if (noPrivilege) {
-      return {success: false, err: "no-privilege"};
-    }
+    if (noPrivilege) return {success: false, err: "no-privilege"};
 
     // else
     return {success: true};
@@ -179,10 +165,8 @@ const checkUserPrivilege = async (userTypes, token) => {
 }
 
 const checkIfLoggedIn = async (req, res) => {
-  if (!req.cookies || !req.cookies.authToken) {
-    // FAIL Scenario 1 - No cookies / no authToken cookie sent
-    return res.send({ isLoggedIn: false });
-  }
+  // FAIL Scenario 1 - No cookies / no authToken cookie sent
+  if (!req.cookies || !req.cookies.authToken) return res.send({ isLoggedIn: false });
 
   try {
     // try to verify the token
@@ -194,13 +178,12 @@ const checkIfLoggedIn = async (req, res) => {
     // check if the _id in the payload is an existing user id
     const user = await User.findById(tokenPayload._id);
 
-    if (user) {
-      // SUCCESS Scenario - User is found
-      return res.send({ isLoggedIn: true });
-    } else {
-      // FAIL Scenario 2 - Token is valid but user id not found
-      return res.send({ isLoggedIn: false });
-    }
+    // SUCCESS Scenario - User is found
+    if (user) return res.send({ isLoggedIn: true });
+
+    // FAIL Scenario 2 - Token is valid but user id not found
+    else return res.send({ isLoggedIn: false });
+    
   } catch {
     // FAIL Scenario 3 - Error in validating token / Token is not valid
     return res.send({ isLoggedIn: false });
