@@ -36,27 +36,29 @@ const signUp = async (req, res) => {
         );
         
 
-        // check if the _id in the payload is an existing user id
-        const user = await User.findById(tokenPayload._id);
-        if (user.type === "admin") {
-          // SUCCESS Scenario - User has privilege
-
-          newUserInfo = new Approver({
-            fname: req.body.fname,
-            mname: req.body.mname,
-            lname: req.body.lname,
-            email: req.body.email,
-            cOfficer: req.body.cOfficer,
-          });
-          break;
+        if (!req.cookies || !req.cookies.authToken) {
+          // FAIL Scenario 1 - No cookies / no authToken cookie sent
+          return res.send({ success: false, err: "no-auth-token" });
         }
 
-        // FAIL Scenario 2 - Token is valid but user id not found or has no privilege
-        return res.send({ success: false, err: "no-privilege" });
+        // check if user has privilege to make account
+        let priv = await checkUserPrivilege(["admin"], req.cookies.authToken);
+        if (!priv.success) return res.send(priv);
+
+        // SUCCESS Scenario - User has privilege
+        newUserInfo = new Approver({
+          fname: req.body.fname,
+          mname: req.body.mname,
+          lname: req.body.lname,
+          email: req.body.email,
+          cOfficer: req.body.cOfficer,
+        });
+        break;
+
       } catch (e){
-        // FAIL Scenario 3 - Error in validating token / Token is not valid
+        // FAIL Scenario 2 - Error in validating token / Token is not valid
         // console.log(e);
-        return res.send({ success: false, err: "no-privilege" });
+        return res.send({ success: false, err: "auth-token-invalid" });
       }
 
     default:
@@ -139,6 +141,43 @@ const login = async (req, res) => {
   });
 };
 
+const checkUserPrivilege = async (userTypes, token) => {
+  try {
+    // try to verify the token
+    const tokenPayload = jwt.verify(
+      token,
+      "THIS_IS_A_SECRET_STRING"
+    );
+    
+
+    // check if the _id in the payload is an existing user id
+    const user = await User.findById(tokenPayload._id);
+    if (!user) {
+      return {success: false, err: "not-logged-in"};
+    }
+
+
+    // check if user has privilege, defined by userType array parameter
+    let noPrivilege = true;
+    for (let i = 0; i < userTypes.length; i++) {
+      if (user.type === userTypes[i]) {noPrivilege = false; break;}
+    }
+
+    if (noPrivilege) {
+      return {success: false, err: "no-privilege"};
+    }
+
+    // else
+    return {success: true};
+    
+  } catch (e){
+    // FAIL Scenario 3 - Error in validating token / Token is not valid
+    // console.log(e);
+    return res.send({ success: false, err: "no-token" });
+  }
+
+}
+
 const checkIfLoggedIn = async (req, res) => {
   if (!req.cookies || !req.cookies.authToken) {
     // FAIL Scenario 1 - No cookies / no authToken cookie sent
@@ -168,4 +207,4 @@ const checkIfLoggedIn = async (req, res) => {
   }
 };
 
-export { signUp, login, checkIfLoggedIn };
+export { signUp, login, checkIfLoggedIn, checkUserPrivilege };
