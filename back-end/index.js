@@ -7,6 +7,7 @@ import "./models/user.js";
 import "./models/student.js"
 import "./models/approver.js"
 import "./models/admin.js"
+import "./models/request.js"
 import setUpRoutes from "./routes.js";
 
 // connect to Mongo DB

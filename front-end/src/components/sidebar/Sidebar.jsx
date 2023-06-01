@@ -1,7 +1,7 @@
 import React from 'react'
 import './sidebar.css'
-import {GridViewOutlined, MailOutlineRounded, DescriptionOutlined, ArticleOutlined} from '@mui/icons-material'
-import {Link} from 'react-router-dom'
+import { GridViewOutlined, MailOutlineRounded, DescriptionOutlined, ArticleOutlined } from '@mui/icons-material'
+import { Link } from 'react-router-dom'
 
 export default function Sidebar() {
     const userType = localStorage.getItem("userType");
@@ -15,21 +15,21 @@ export default function Sidebar() {
                 return (
                     <>
                         <li className='menu-list'>
-                            <MailOutlineRounded className='icon-menu'/>
+                            <MailOutlineRounded className='icon-menu' />
                             <span>Messages</span>
                         </li>
-                        <Link to = {'clearance-form'} className='menu-link'>
+                        <Link to={'clearance-form'} className='menu-link'>
                             <li className='menu-list' >
-                            
-                                <ArticleOutlined className='icon-menu'/>
+
+                                <ArticleOutlined className='icon-menu' />
                                 <span>Clearance Form</span>
-                            
+
                             </li>
                         </Link>
-                        <Link to = {'summary'} className='menu-link'>
+                        <Link to={'summary'} className='menu-link'>
                             <li className='menu-list'>
-                            
-                                <DescriptionOutlined className='icon-menu'/>
+
+                                <DescriptionOutlined className='icon-menu' />
                                 <span>Status</span>
                             </li>
                         </Link>
@@ -39,65 +39,77 @@ export default function Sidebar() {
             /* what approver user sees */
             case "approver":
                 return (
-                    <Link to={'view-requests'} className='menu-link'>
-                        <li className='menu-list' >
+                    <>
+                        <Link to={'view-requests'} className='menu-link'>
+                            <li className='menu-list' >
 
-                            <ArticleOutlined className='icon-menu' />
-                            <span>View Requests</span>
+                                <ArticleOutlined className='icon-menu' />
+                                <span>View Requests</span>
 
-                        </li>
-                    </Link>
+                            </li>
+                        </Link>
+
+                    </>
                 );
-            
-            
+
+
 
             /* what admin user sees */
             case "admin":
                 return (
-                    <Link to={'approver-create'} className='menu-link'>
-                        <li className='menu-list' >
+                    <>
+                        <Link to={'approver-create'} className='menu-link'>
+                            <li className='menu-list' >
+                                <ArticleOutlined className='icon-menu' />
+                                <span>Create New Approver Account</span>
+                            </li>
+                        </Link>
+                        <Link to={'view-requests'} className='menu-link'>
+                            <li className='menu-list' >
 
-                            <ArticleOutlined className='icon-menu' />
-                            <span>Create New Approver Account</span>
+                                <ArticleOutlined className='icon-menu' />
+                                <span>View Requests</span>
 
-                        </li>
-                    </Link>
+                            </li>
+                        </Link>
+                    </>
                 );
-            
+
+
             default:
                 return (<>errorMessage</>);
         }
     };
 
     return (
-    <div className='sidebar'>
-        <div className='top'>
-            <div className='top-container'><img src ='/assets/images/ics.png' className='ics-logo'/>
-            
-            <span className='logo'>
-                 Institute of 
-                <div className='logo-half'>Computer Science <span></span></div>
-            </span>
+        <div className='sidebar'>
+            <div className='top'>
+                <div className='top-container'><img src='/assets/images/ics.png' className='ics-logo' />
+
+                    <span className='logo'>
+                        Institute of
+                        <div className='logo-half'>Computer Science <span></span></div>
+                    </span>
+                </div>
             </div>
-        </div>
-        {/* <hr/> */}
-        <div className='center'>
-            <ul className='menu'>
+            {/* <hr/> */}
+            <div className='center'>
+                <ul className='menu'>
 
-                <Link to = {'/home'} className='menu-link'>
-                    <li className='menu-list'>  
-                    
-                        <GridViewOutlined className='icon-menu'/>
-                        <span>Dashboard</span>
-                
-                    </li>
-                </Link>
+                    <Link to={'/home'} className='menu-link'>
+                        <li className='menu-list'>
 
-                
-                {switchRender()}  
-                
-                {/* original contents*/}
-                {/*
+                            <GridViewOutlined className='icon-menu' />
+                            <span>Dashboard</span>
+
+                        </li>
+                    </Link>
+
+
+                    {switchRender()}
+
+                    {/* original contents*/}
+                    {/*
                     <li className='menu-list'>
                         <MailOutlineRounded className='icon-menu'/>
                         <span>Messages</span>
@@ -118,9 +130,9 @@ export default function Sidebar() {
                     </li>
                     </Link>
                 */}
-            </ul>
+                </ul>
+            </div>
+
         </div>
-        
-    </div>
-  )
+    )
 }
