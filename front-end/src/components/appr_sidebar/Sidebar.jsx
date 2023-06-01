@@ -30,7 +30,7 @@ export default function Sidebar() {
                         <MailOutlineRounded className='icon-menu' />
                         <span>History</span>
                     </li>
-                    <Link to={'/view-requests'} className='menu-link'>
+                    <Link to={'/approver-dashboard/view-requests'} className='menu-link'>
                         <li className='menu-list' >
 
                             <ArticleOutlined className='icon-menu' />
