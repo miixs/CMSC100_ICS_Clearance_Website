@@ -86,7 +86,6 @@ const router = createBrowserRouter([
       },
       { path: 'view-requests/:name', element: <RequestDetail /> },
     ],
-    loader: checkIfLoggedInOnDash,
   },
   { path: "/admin-requests", element: <AdminRequests /> },
 ]);
