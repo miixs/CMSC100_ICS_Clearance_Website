@@ -54,11 +54,7 @@ const createRequest = async (req, res) => {
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
-
-  // check if user is approver
-
-
-  const { stdNum, advApproved, cloApproved } = req.body;
+  const { stdNum, advApproved, cloApproved, remark } = req.body;
 
   const request = await Request.findOne({ stdNum });
   if (!request) {
@@ -67,6 +63,7 @@ const updateRequestStatus = async (req, res) => {
 
   request.advApproved = advApproved;
   request.cloApproved = cloApproved;
+  request.remark = remark;
 
   const updatedRequest = await request.save();
   res.send({ success: true, request: updatedRequest });
