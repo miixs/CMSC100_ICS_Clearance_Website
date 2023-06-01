@@ -14,7 +14,7 @@ import UserDashboard from "./pages/UserDashboard";
 import ApproverDashboard from "./pages/ApproverDashboard";
 import HomePage from "./pages/HomePage";
 import AdminRequests from "./pages/AdminRequests";
-import RequestDetail from './pages/RequestDetail';
+import RequestDetail from './components/request_detail/RequestDetail';
 
 import ApproverCreate from "./pages/ApproverCreate";
 
@@ -58,6 +58,8 @@ const checkIfLoggedInOnDash = async () => {
   // get path
   const regex = new RegExp("(?<=\/home\/).+");
   const subpath = regex.exec(window.location.pathname);
+  console.log("hello");
+  console.log(subpath);
 
   // when path is in /home
   if (!subpath) return true;
@@ -67,7 +69,6 @@ const checkIfLoggedInOnDash = async () => {
 
   switch (type) {
     case "admin":
-      console.log("hello");
       return adminCan.includes(subpath)? true: false;     // false works, dunno why
     case "approver":
       return approverCan.includes(subpath)? true: false;
@@ -102,6 +103,8 @@ const router = createBrowserRouter([
         path: "view-requests",
         element: <Requests />,
       },
+      { path: 'view-requests/:name', element: <RequestDetail /> },
+
       {
         path: "approver-create",
         element: <ApproverCreate />,
@@ -120,7 +123,6 @@ const router = createBrowserRouter([
     loader: checkIfLoggedInOnDash,
   },
   { path: "/admin-requests", element: <AdminRequests /> },
-  { path: '/view-requests/:name', element: <RequestDetail />, loader: checkIfLoggedInOnDash },
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));

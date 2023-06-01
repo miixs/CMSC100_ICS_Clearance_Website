@@ -1,8 +1,8 @@
 import { useParams, useLocation } from "react-router-dom";
 import { useState } from "react";
 
-import Sidebar from "../components/appr_sidebar/Sidebar";
-import Navbar from "../components/navbar/Navbar";
+import Sidebar from "../appr_sidebar/Sidebar";
+import Navbar from "../navbar/Navbar";
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -87,27 +87,21 @@ export default function RequestDetail() {
 
     return (
         <>
-            <div className='home-user'>
-                <Sidebar />
-                <div className="homeContainer">
-                    <Navbar />
-                    <div className="detail">
-                        <div className="detail-header">
-                            {name}
-                        </div>
-                        <div className="detail-body">
-                            Student number: {request.stdNum}<br />
-                            Email: {request.email}<br />
-                            Application submitted on: {request.date}<br />
-                            Github Link:{request.githubLink}<br />
-                            Adviser: {request.adviser}<br />
-                            Remark/s: {request.remark}<br />
-                        </div>
-                        <div className="detail-buttons">
-                            <button onClick={handleAccept}>Accept</button>
-                            <button onClick={writeRemark}>Return Submission</button>
-                        </div>
-                    </div>
+            <div className="detail">
+                <div className="detail-header">
+                    {name}
+                </div>
+                <div className="detail-body">
+                    Student number: {request.stdNum}<br />
+                    Email: {request.email}<br />
+                    Application submitted on: {request.date}<br />
+                    Github Link:{request.githubLink}<br />
+                    Adviser: {request.adviser}<br />
+                    Remark/s: {request.remark}<br />
+                </div>
+                <div className="detail-buttons">
+                    <button onClick={handleAccept}>Accept</button>
+                    <button onClick={writeRemark}>Return Submission</button>
                 </div>
             </div>
         </>
