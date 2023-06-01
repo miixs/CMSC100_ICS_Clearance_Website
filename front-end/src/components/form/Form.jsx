@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import './form.css'
+
 import { useState } from 'react'
 // import {useState} from 'react';
 
@@ -49,8 +50,9 @@ export default function Form() {
   }
 
   const createRequest = (e) => {
+    e.preventDefault();
   
-    const studentRequest = {fname,mname,lname,snumber,email,githubLink} 
+    const studentRequest = {...request,githubLink} 
 
     fetch('http://localhost:3001/create-request',{
       method: 'POST',
@@ -81,11 +83,16 @@ export default function Form() {
       .then(body=>{
         setRequest(body)
       })
+      .catch((error)=>{
+        console.error('Error fetching data', error);
+      })  
   }
 
   useEffect(()=>{
     getRequest()
-  }, [snumber])
+  }, 
+  // [snumber]
+  )
 
 
 

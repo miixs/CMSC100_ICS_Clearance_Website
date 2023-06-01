@@ -24,6 +24,7 @@ import Form from "./components/form/Form";
 import Summary from "./components/summary/Summary";
 import Dashboard from "./components/dashboard/Dashboard";
 
+
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
   const res = await fetch("http://localhost:3001/checkifloggedin", {
