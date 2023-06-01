@@ -47,13 +47,13 @@ const checkIfLoggedInOnDash = async () => {
   const approverCan = ["view-requests"];
 
   // check if user is logged in
-    const res = await fetch("http://localhost:3001/checkifloggedin", {
-      method: "POST",
-      credentials: "include",
-    });
+  const res = await fetch("http://localhost:3001/checkifloggedin", {
+    method: "POST",
+    credentials: "include",
+  });
 
-    const payload = await res.json();
-    if (!payload.isLoggedIn) return redirect("/sign-in");
+  const payload = await res.json();
+  if (!payload.isLoggedIn) return redirect("/sign-in");
 
   // get path
   const regex = new RegExp("(?<=\/home\/).+");
@@ -69,11 +69,11 @@ const checkIfLoggedInOnDash = async () => {
 
   switch (type) {
     case "admin":
-      return adminCan.includes(subpath)? true: false;     // false works, dunno why
+      return adminCan.includes(subpath) ? true : false;     // false works, dunno why
     case "approver":
-      return approverCan.includes(subpath)? true: false;
+      return approverCan.includes(subpath) ? true : false;
     case "student":
-      return studentCan.includes(subpath)? true: false;
+      return studentCan.includes(subpath) ? true : false;
     default:
       return "what";
   }
@@ -99,11 +99,7 @@ const router = createBrowserRouter([
         path: "summary",
         element: <Summary />,
       },
-      {
-        path: "view-requests",
-        element: <Requests />,
-      },
-      { path: 'view-requests/:name', element: <RequestDetail /> },
+
 
       {
         path: "approver-create",
@@ -120,6 +116,17 @@ const router = createBrowserRouter([
   {
     path: "/approver-dashboard",
     element: <ApproverDashboard />,
+    children: [
+      {
+        path: "/approver-dashboard",
+        element: <Dashboard />,
+      },
+      {
+        path: "view-requests",
+        element: <Requests />,
+      },
+      { path: 'view-requests/:name', element: <RequestDetail /> },
+    ],
     loader: checkIfLoggedInOnDash,
   },
   { path: "/admin-requests", element: <AdminRequests /> },

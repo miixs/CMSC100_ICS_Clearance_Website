@@ -1,8 +1,9 @@
 import React from 'react';
+import { Outlet } from 'react-router-dom';
 
 import Navbar from '../components/navbar/Navbar';
-import Dashboard from '../components/dashboard/Dashboard';
 import Sidebar from '../components/appr_sidebar/Sidebar';
+import Dashboard from '../components/dashboard/Dashboard';
 
 export default function ApproverDashboard() {
 
@@ -13,11 +14,9 @@ export default function ApproverDashboard() {
                 <Sidebar />
                 <div className="homeContainer">
                     <Navbar />
-                    <Dashboard />
+                    <Outlet />
                 </div>
             </div>
-
-
         </>
 
     )
