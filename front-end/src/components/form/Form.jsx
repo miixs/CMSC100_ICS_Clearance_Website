@@ -33,14 +33,16 @@ export default function Form() {
   //   setShowSecondInput(true);
     
   // }  
-  const fname = localStorage.getItem("fname")
-  const mname = localStorage.getItem("mname")
-  const lname = localStorage.getItem("lname")
-  const snumber = localStorage.getItem("snumber")
-  const email = localStorage.getItem("email")
 
   const[githubLink,setGithubLink] = useState('');
-  const[request, setRequest] = useState('')
+  const[request, setRequest] = useState({
+    fname: localStorage.getItem("fname"),
+    mname: localStorage.getItem("mname"),
+    lname: localStorage.getItem("lname"),
+    snumber: localStorage.getItem("snumber"),
+    email: localStorage.getItem("email"),
+
+  });
 
   function handleLink(e){
     setGithubLink(e.target.value)
@@ -59,8 +61,18 @@ export default function Form() {
     })
 
       .then(response=>response.json())
+      .then(()=>{
+        alert('Clearance Request Submitted');
+        localStorage.removeItem("fname");
+        localStorage.removeItem("mname");
+        localStorage.removeItem("lname");
+        localStorage.removeItem("snumber");
+        localStorage.removeItem("email");
+        localStorage.removeItem("githubLink");
+      })
       
-      alert('Clearance Request Submitted')
+      
+      
   }
 
   const getRequest = (e) => {
@@ -77,7 +89,7 @@ export default function Form() {
 
 
 
-  return (
+  return (  
   
     <div className='clearance-form'>
     <div className="clearance-form-container">
@@ -97,100 +109,33 @@ export default function Form() {
             <form onSubmit={createRequest}>
             <div className='application-top'>
               <div class="application-input-field">
-                <input type="text"  value={fname} />
+                <input type="text"  value={request.fname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={mname} />
+                <input type="text" value={request.mname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={lname} />
+                <input type="text" value={request.lname} />
               </div>
       
             </div>
             
             <div className='application-center'>
               <div class="application-input-field">
-                  <input type="text"  value={snumber} />
+                  <input type="text"  value={request.snumber} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={email} />
+                <input type="text" value={request.email} />
               </div>
               <div class="application-input-field">
                 <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required/>
               </div>
             </div>
             
-{/* 
-            <div className='application-bottom'>  
-              <span>
-                Github Link:
-              </span>
-              <div className='github-input'>
-                <input type="text" placeholder= "Enter your github link" required/>
-              </div>
-            </div> */}
-            {/* <div className='application-bottom'>  
-              <span>
-                Reason for Clearance:
-              </span>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleGraduatingButtonClick} id="graduating" name= "reason" value="Graduating"/> 
-                
-                <label for ="graduating"> Graduating</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleFirstInput} id="shifting" name= "reason" value="Shifting"/>
-                <label for ="shifting"> Shifting/Transferring</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleGraduatingButtonUnClick} id="tor" name= "reason" value="Certificate"/>
-                <label for ="tor"> Certificate/Transcript of Records</label>
-              </div>
-              <div class="application-input-field-radio">
-                <input type="radio" onClick={handleSecondInput} id="others" name= "reason" value="Certificate"/>
-                <label for ="others"> Others</label>
-              </div>           
-            </div> */}
-            
-            
-            {/* {showButtons && ( 
-              <div className='graduating-choice'>
-                <div class="application-input-field-radio">
-                <input type="radio" id="first" name= "semester" value="Graduating"/> 
-                <label for = "first" > 1st Semester</label>
-                </div>
-                <div class="application-input-field-radio">
-                <input type="radio"  id="second" name= "semester" value="Graduating"/> 
-                <label for = "second" > 2nd Semester</label>
-                </div>
-                <div class="application-input-field-radio">
-                <input type="radio"  id="midyear" name= "semester" value="Graduating"/> 
-                <label for = "midyear" > Midyear</label>
-                </div>
-
-              </div>
-            )}
-
-              
-            {showFirstInput && (
-              <div className='text-choice'>
-                <input type="text" placeholder= "Please specify College/University" required/>
-              </div>
-            )
-              
-            }
-
-            
-            {showSecondInput && (
-              <div className='text-choice'>
-                <input type="text" placeholder= "Please specify" required/>
-              </div>
-            )
-              
-            } */}
-
             <div className='submit-application'>
-              <button disabled={request.status == 'Open'}>
+              <button 
+              disabled={request.status == 'Open'}
+              >
                 <span>Submit</span>
               </button>
             </div>
@@ -210,6 +155,7 @@ export default function Form() {
 
       
     </div>
+    
     
   
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from "react";
-import { useNavigate, useLoaderData } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Cookies from "universal-cookie";
 import './navbar.css'
 import { AccountCircleOutlined, LogoutOutlined } from '@mui/icons-material'
@@ -8,14 +8,7 @@ import { AccountCircleOutlined, LogoutOutlined } from '@mui/icons-material'
 export default function Navbar() {
     const fname = localStorage.getItem("fname")
     
-    const [isLoggedIn, setIsLoggedIn] = useState(useLoaderData())
     const navigate = useNavigate()
-
-    useEffect(() => {
-        if (!isLoggedIn) {
-            navigate("/")
-        }
-    }, [isLoggedIn, navigate])
 
     function logout() {
         const cookies = new Cookies();
@@ -28,7 +21,8 @@ export default function Navbar() {
         localStorage.removeItem("snumber");
         localStorage.removeItem("email");
 
-        setIsLoggedIn(false);
+        navigate("/sign-in");
+
     }
     return (
         <div className='navbar'>

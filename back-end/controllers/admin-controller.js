@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+// import { checkUserPrivilege } from "./auth-controller.js";
+
 // await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Approver = mongoose.model("Approver");
@@ -20,6 +22,7 @@ const getAdvisers = async (req, res) => {
 
 // POST update-approver
 const updateApprover = async (req, res) => {
+
   const newApprover = new Approver({
     fname: req.body.fname,
     mname: req.body.mname,
@@ -42,11 +45,8 @@ const deleteApprover = async (req, res) => {
 
   const result = await Approver.deleteOne({ code });
 
-  if (result.deletedCount == 1) {
-    res.send({ success: true });
-  } else {
-    res.send({ success: false });
-  }
+  if (result.deletedCount == 1) res.send({ success: true });
+  else                          res.send({ success: false });
 };
 
 // GET new-accounts
