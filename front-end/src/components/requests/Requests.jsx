@@ -24,8 +24,6 @@ export default function Requests() {
     }, [sortBy])
 
     const getSearchInput = (e) => {
-        let regex = new RegExp(e.target.value, "i");
-        console.log(regex.test("Sarah Williams"));
         setSearch(new RegExp(e.target.value, "i"));
     };
 
@@ -93,7 +91,7 @@ export default function Requests() {
                     {
                         requests.map((request, index) =>
                             (searchBy === "Student number") ?
-                                (search.test(request.stdNum)?
+                                (search.test(request.stdNum) ?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
                                             <FaUserAlt color="#006989" size="30px" />
@@ -103,11 +101,11 @@ export default function Requests() {
                                             <div className="subtitle">{request.date}</div>
                                         </div>
                                         <div className="trailing">
-                                            {<Link to={`${request.stdNum}`}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                            {<Link to={request.stdNum} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                         </div>
                                     </div> :
                                     <div></div>) :
-                                (search.test(request.name)?
+                                (search.test(request.name) ?
                                     <div key={index} className="list-tile">
                                         <div className="leading">
                                             <FaUserAlt color="#006989" size="30px" />
@@ -117,14 +115,14 @@ export default function Requests() {
                                             <div className="subtitle">{request.date}</div>
                                         </div>
                                         <div className="trailing">
-                                            {<Link to={`${request.name}`}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                            {<Link to={request.name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                         </div>
                                     </div> : <div></div>)
                         )
                     }
                 </ul>
-            </div>
-        </div>
+            </div >
+        </div >
 
     );
 }

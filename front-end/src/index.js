@@ -14,6 +14,7 @@ import UserDashboard from "./pages/UserDashboard";
 import ApproverDashboard from "./pages/ApproverDashboard";
 import HomePage from "./pages/HomePage";
 import AdminRequests from "./pages/AdminRequests";
+import RequestDetail from './components/request_detail/RequestDetail';
 
 import ApproverCreate from "./pages/ApproverCreate";
 
@@ -22,6 +23,7 @@ import Requests from "./components/requests/Requests";
 import Form from "./components/form/Form";
 import Summary from "./components/summary/Summary";
 import Dashboard from "./components/dashboard/Dashboard";
+import NewAccounts from "./components/new_accounts/NewAccounts";
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
 const checkIfLoggedInOnHome = async () => {
@@ -57,6 +59,8 @@ const checkIfLoggedInOnDash = async () => {
   // get path
   const regex = new RegExp("(?<=\/home\/).+");
   const subpath = regex.exec(window.location.pathname);
+  console.log("hello");
+  console.log(subpath);
 
   // when path is in /home
   if (!subpath) return true;
@@ -66,7 +70,6 @@ const checkIfLoggedInOnDash = async () => {
 
   switch (type) {
     case "admin":
-      console.log("hello");
       return adminCan.includes(subpath)? true: false;     // false works, dunno why
     case "approver":
       return approverCan.includes(subpath)? true: false;
@@ -101,10 +104,16 @@ const router = createBrowserRouter([
         path: "view-requests",
         element: <Requests />,
       },
+      { path: 'view-requests/:name', element: <RequestDetail /> },
+
       {
         path: "approver-create",
         element: <ApproverCreate />,
       },
+      {
+        path: "view-new-accounts",
+        element: <NewAccounts />
+      }
     ],
     loader: checkIfLoggedInOnDash,
   },

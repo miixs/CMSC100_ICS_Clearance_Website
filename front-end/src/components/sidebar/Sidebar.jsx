@@ -72,6 +72,14 @@ export default function Sidebar() {
 
                             </li>
                         </Link>
+                        <Link to={'view-new-accounts'} className='menu-link'>
+                            <li className='menu-list' >
+
+                                <ArticleOutlined className='icon-menu' />
+                                <span>View New Accounts</span>
+
+                            </li>
+                        </Link>
                     </>
                 );
 

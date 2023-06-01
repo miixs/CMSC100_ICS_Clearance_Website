@@ -4,10 +4,18 @@ import mongoose from "mongoose";
 
 const Approver = mongoose.model("Approver");
 
+const NewAccount = mongoose.model("Student");
+
 // GET approvers
 const getApprovers = async (req, res) => {
   const approvers = await Approver.find({});
   res.send(approvers);
+};
+
+// GET advisers
+const getAdvisers = async (req, res) => {
+  const advisers = await Approver.find({cOfficer:false});
+  res.send(advisers);
 };
 
 // POST update-approver
@@ -22,7 +30,7 @@ const updateApprover = async (req, res) => {
   res.send({ success: true, request: updatedRequest });
 };
 
-// // GET find-approver-by-name
+// GET find-approver-by-name
 const findApproverByName = async (req, res) => {
   const myRequest = await Approver.findOne({ fname: req.query.fname });
   res.send(myRequest);
@@ -41,9 +49,20 @@ const deleteApprover = async (req, res) => {
   }
 };
 
+// GET new-accounts
+const getNewAccounts = async (req, res) => {
+  const newAccounts = await NewAccount.find({approved:false});
+  res.send(newAccounts);
+};
+
+// POST update adviser
+// const updateAdviser =
+
 export {
   deleteApprover,
   updateApprover,
   findApproverByName,
   getApprovers,
+  getNewAccounts,
+  getAdvisers
 };
