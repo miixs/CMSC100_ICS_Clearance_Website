@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// import { checkUserPrivilege } from "./auth-controller.js";
+import { checkUserPrivilege } from "./auth-controller.js";
 
 await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
@@ -57,9 +57,7 @@ const updateRequestStatus = async (req, res) => {
   const { stdNum, advApproved, cloApproved, remark } = req.body;
 
   const request = await Request.findOne({ stdNum });
-  if (!request) {
-    return res.send({ success: false });
-  }
+  if (!request) return res.send({ success: false });
 
   request.advApproved = advApproved;
   request.cloApproved = cloApproved;

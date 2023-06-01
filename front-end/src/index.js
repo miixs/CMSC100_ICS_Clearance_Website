@@ -56,7 +56,7 @@ const checkIfLoggedInOnDash = async () => {
     if (!payload.isLoggedIn) return redirect("/sign-in");
 
   // get path
-  const regex = new RegExp("(?<=\/home\/).+");
+  const regex = new RegExp("(?<=/home/).+");
   const subpath = regex.exec(window.location.pathname);
   console.log("hello");
   console.log(subpath);
@@ -68,6 +68,7 @@ const checkIfLoggedInOnDash = async () => {
   const type = localStorage.getItem("userType");
 
   switch (type) {
+<<<<<<< HEAD
     case "admin":
       return adminCan.includes(subpath)? true: false;     // false works, dunno why
     case "approver":
@@ -76,6 +77,15 @@ const checkIfLoggedInOnDash = async () => {
       return studentCan.includes(subpath)? true: false;
     default:
       return "what";
+=======
+    case "admin":     return adminCan.includes(subpath)? true: false;     // false works, dunno why
+
+    case "approver":  return approverCan.includes(subpath)? true: false;
+
+    case "student":   return studentCan.includes(subpath)? true: false;
+    
+    default:          return "what";
+>>>>>>> baldopena-test
   }
 };
 
@@ -110,17 +120,14 @@ const router = createBrowserRouter([
         element: <ApproverCreate />,
       },
     ],
-    loader: checkIfLoggedInOnDash,
   },
   {
     path: "/user-dashboard",
     element: <UserDashboard />,
-    loader: checkIfLoggedInOnDash,
   },
   {
     path: "/approver-dashboard",
     element: <ApproverDashboard />,
-    loader: checkIfLoggedInOnDash,
   },
   { path: "/admin-requests", element: <AdminRequests /> },
 ]);

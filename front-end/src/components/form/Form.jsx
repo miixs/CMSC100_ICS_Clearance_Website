@@ -33,14 +33,16 @@ export default function Form() {
   //   setShowSecondInput(true);
     
   // }  
-  const fname = localStorage.getItem("fname")
-  const mname = localStorage.getItem("mname")
-  const lname = localStorage.getItem("lname")
-  const snumber = localStorage.getItem("snumber")
-  const email = localStorage.getItem("email")
 
   const[githubLink,setGithubLink] = useState('');
-  const[request, setRequest] = useState('')
+  const[request, setRequest] = useState({
+    fname: localStorage.getItem("fname"),
+    mname: localStorage.getItem("mname"),
+    lname: localStorage.getItem("lname"),
+    snumber: localStorage.getItem("snumber"),
+    email: localStorage.getItem("email"),
+
+  });
 
   function handleLink(e){
     setGithubLink(e.target.value)
@@ -48,7 +50,7 @@ export default function Form() {
 
   const createRequest = (e) => {
   
-    const studentRequest = {fname,mname,lname,snumber,email,githubLink} 
+    const studentRequest = {...request, githubLink} 
 
     fetch('http://localhost:3001/create-request',{
       method: 'POST',
@@ -63,17 +65,15 @@ export default function Form() {
       alert('Clearance Request Submitted')
   }
 
-  const getRequest = (e) => {
-    fetch('http://localhost:3001/get-my-request' )
-      .then(response=>response.json())
-      .then(body=>{
-        setRequest(body)
-      })
+  const getRequest = async (e) => {
+    const result = await fetch('http://localhost:3001/get-my-request' );
+    // if (result.body) console.log(result.body);
+    
   }
 
   useEffect(()=>{
     getRequest()
-  }, [snumber])
+  }, [request.snumber])
 
 
 
@@ -97,23 +97,23 @@ export default function Form() {
             <form onSubmit={createRequest}>
             <div className='application-top'>
               <div class="application-input-field">
-                <input type="text"  value={fname} />
+                <input type="text"  value={request.fname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={mname} />
+                <input type="text" value={request.mname} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={lname} />
+                <input type="text" value={request.lname} />
               </div>
       
             </div>
             
             <div className='application-center'>
               <div class="application-input-field">
-                  <input type="text"  value={snumber} />
+                  <input type="text"  value={request.snumber} />
               </div>
               <div class="application-input-field">
-                <input type="text" value={email} />
+                <input type="text" value={request.email} />
               </div>
               <div class="application-input-field">
                 <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required/>
