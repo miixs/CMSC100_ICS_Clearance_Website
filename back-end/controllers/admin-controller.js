@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 // import { checkUserPrivilege } from "./auth-controller.js";
 
-// await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
+await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Approver = mongoose.model("Approver");
 
@@ -16,7 +16,7 @@ const getApprovers = async (req, res) => {
 
 // GET advisers
 const getAdvisers = async (req, res) => {
-  const advisers = await Approver.find({cOfficer:false});
+  const advisers = await Approver.find({ cOfficer: false });
   res.send(advisers);
 };
 
@@ -46,17 +46,48 @@ const deleteApprover = async (req, res) => {
   const result = await Approver.deleteOne({ code });
 
   if (result.deletedCount == 1) res.send({ success: true });
-  else                          res.send({ success: false });
+  else res.send({ success: false });
 };
 
 // GET new-accounts
 const getNewAccounts = async (req, res) => {
-  const newAccounts = await NewAccount.find({approved:false});
+  const newAccounts = await NewAccount.find({ approved: false });
   res.send(newAccounts);
 };
 
-// POST update adviser
-// const updateAdviser =
+// POST update-new-account
+const updateNewAccount = async (req, res) => {
+  const { accountId, adviserId } = req.body;
+
+  try {
+    const updatedAccount = await NewAccount.findByIdAndUpdate(
+      accountId,
+      { adviser: adviserId, approved: true },
+      { new: true }
+    );
+
+    res.send({ success: true, account: updatedAccount });
+  } catch (error) {
+    res.status(500).send({ success: false, error: error.message });
+  }
+};
+
+// POST delete-account
+const deleteAccount = async (req, res) => {
+  const { accountId } = req.body;
+
+  try {
+    const deletedAccount = await NewAccount.findByIdAndDelete(accountId);
+
+    if (deletedAccount) {
+      res.send({ success: true });
+    } else {
+      res.status(404).send({ success: false, message: "Account not found" });
+    }
+  } catch (error) {
+    res.status(500).send({ success: false, error: error.message });
+  }
+};
 
 export {
   deleteApprover,
@@ -64,5 +95,7 @@ export {
   findApproverByName,
   getApprovers,
   getNewAccounts,
-  getAdvisers
+  getAdvisers,
+  updateNewAccount,
+  deleteAccount
 };

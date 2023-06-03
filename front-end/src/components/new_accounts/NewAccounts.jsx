@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import './new_accounts.css';
+import "./new_accounts.css";
 
 function StudentDetail({ label, value }) {
     return (
@@ -13,72 +13,215 @@ function StudentDetail({ label, value }) {
 export default function NewAccounts() {
     const [newAccounts, setNewAccounts] = useState([]);
     const [advisers, setAdvisers] = useState([]);
-    const [adviser, setAdviser] = useState("Select adviser");
+    const [adviser, setAdviser] = useState("");
+    const [adviserListVisible, setAdviserListVisible] = useState(true);
+    const [searchAdviser, setSearchAdviser] = useState("");
     const [selectedAccount, setSelectedAccount] = useState(null);
+    const [assignAdviserClicked, setAssignAdviserClicked] = useState(false);
 
     useEffect(() => {
-        fetch('http://localhost:3001/get-new-accounts')
-            .then(response => response.json())
-            .then(body => {
+        fetch("http://localhost:3001/get-new-accounts")
+            .then((response) => response.json())
+            .then((body) => {
                 console.log(body);
                 setNewAccounts(body);
-            })
+            });
 
-        fetch('http://localhost:3001/get-advisers')
-            .then(response => response.json())
-            .then(body => {
+        fetch("http://localhost:3001/get-advisers")
+            .then((response) => response.json())
+            .then((body) => {
                 console.log(body);
                 setAdvisers(body);
-            })
+            });
     }, []);
 
     const viewDetail = (newAccount) => {
         setSelectedAccount(newAccount);
-    }
+    };
 
     const closeModal = () => {
         setSelectedAccount(null);
+        setAssignAdviserClicked(false);
+        setSearchAdviser("");
+        setAdviser("");
     };
 
-    const assignAdviser = (e) => {
-        setAdviser(e.target.value)
-    }
+    const assignAdviser = (selectedAdviser) => {
+        setSearchAdviser(`${selectedAdviser.fname} ${selectedAdviser.mname} ${selectedAdviser.lname}`);
+        setAdviser(selectedAdviser._id);
+        setAdviserListVisible(false);
+    };
+
+    const handleSearch = (e) => {
+        setSearchAdviser(e.target.value);
+    };
+
+    const handleAssignAdviserClick = () => {
+        setAssignAdviserClicked(true);
+        setAdviserListVisible(true);
+    };
+
+    const updateNewAccount = (accountId, adviserId) => {
+        fetch("http://localhost:3001/update-student-adviser", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ accountId, adviserId }),
+        })
+            .then((response) => {
+                if (response.ok) {
+                    console.log("New account updated successfully!");
+                    // Update the state or perform any necessary actions after successful update
+                } else {
+                    throw new Error("Failed to update new account");
+                }
+            })
+            .catch((error) => {
+                console.error("Failed to update new account:", error);
+            });
+    };
+
+
+    const handleSave = (accountId) => {
+        if (adviser) {
+            // assignAdviser(accountId);
+            updateNewAccount(accountId, adviser);
+            closeModal();
+            const updatedAccounts = newAccounts.filter(account => account._id !== accountId);
+            setNewAccounts(updatedAccounts);
+        }
+    };
+
+    const deleteAccount = (accountId) => {
+        fetch("http://localhost:3001/delete-new-account", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ accountId }),
+        })
+            .then((response) => {
+                if (response.ok) {
+                    console.log("Account deleted successfully!");
+                } else {
+                    throw new Error("Failed to delete account");
+                }
+            })
+            .catch((error) => {
+                console.error("Failed to delete account:", error);
+            });
+        closeModal();
+        const updatedAccounts = newAccounts.filter(account => account._id !== accountId);
+        setNewAccounts(updatedAccounts);
+
+    };
+
+    const clearSearch = () => {
+        setAdviser("");
+        setSearchAdviser("");
+        setAdviserListVisible(true);
+    };
+
 
     return (
         <>
-            {
-                newAccounts.map((newAccount) => (
-                    <tr key={newAccount.id}>
-                        <td>{newAccount.fname}</td>
-                        <td>{newAccount.email}</td>
-                        <td>{newAccount.snumber}</td>
-                        <td><button onClick={() => viewDetail(newAccount)}>Details</button></td>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Student Number</th>
+                        <th>Actions</th>
                     </tr>
-                ))
-            }
+                </thead>
+                <tbody>
+                    {newAccounts.map((newAccount) => (
+                        <tr key={newAccount.id}>
+                            <td>{newAccount.fname} {newAccount.mname} {newAccount.lname}</td>
+                            <td>{newAccount.email}</td>
+                            <td>{newAccount.snumber}</td>
+                            <td>
+                                <button onClick={() => viewDetail(newAccount)}>Details</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
             {selectedAccount && (
-                <div className="modal-overlay">
-                    <div className="modal">
+                <div className={`modal-overlay ${selectedAccount ? "active" : ""}`}>
+                    <div className={`modal ${selectedAccount ? "active" : ""}`}>
                         <h2>Student Details</h2>
+
                         <div className="details-container">
-                            <StudentDetail label="First Name" value={selectedAccount && selectedAccount.fname} />
-                            <StudentDetail label="Middle Name" value={selectedAccount && selectedAccount.mname} />
-                            <StudentDetail label="Last Name" value={selectedAccount && selectedAccount.lname} />
-                            <StudentDetail label="Student Number" value={selectedAccount && selectedAccount.snumber} />
-                            <StudentDetail label="Email" value={selectedAccount && selectedAccount.email} />
-                            <StudentDetail label="Adviser" value={selectedAccount && selectedAccount.adviser} />
-                            <select onChange={assignAdviser}>
-                                <option value="Select adviser">-- Select adviser --</option>
-                                {
-                                    advisers.map((adv) => (
-                                        <option value={adv._id}>{adv.fname} {adv.mname} {adv.lname}</option>
-                                    ))
-                                }
-                            </select>
-                            {/* Add additional details */}
+                            <StudentDetail label="First Name" value={selectedAccount.fname} />
+                            <StudentDetail label="Middle Name" value={selectedAccount.mname} />
+                            <StudentDetail label="Last Name" value={selectedAccount.lname} />
+                            <StudentDetail label="Student Number" value={selectedAccount.snumber} />
+                            <StudentDetail label="Email" value={selectedAccount.email} />
+                            {assignAdviserClicked && (
+                                <div className="adviser-list">
+                                    <h4>Adviser</h4>
+                                    <div className="search-bar">
+                                        <input
+                                            type="text"
+                                            placeholder="Search..."
+                                            value={searchAdviser}
+                                            onChange={handleSearch}
+                                            disabled={adviser !== ""}
+                                        />
+                                        {searchAdviser && (
+                                        <button className="clear-search" onClick={clearSearch}>
+                                            x
+                                        </button>
+                                    )}
+                                    </div>
+                                    {adviserListVisible && (
+                                        <div className="adviser-container">
+                                            <ul>
+                                                {advisers
+                                                    .filter(
+                                                        (adv) =>
+                                                            `${adv.fname} ${adv.mname} ${adv.lname}`.toLowerCase().includes(
+                                                                searchAdviser.toLowerCase()
+                                                            )
+                                                    )
+                                                    .map((adv) => (
+                                                        <li key={adv._id} onClick={() => assignAdviser(adv)}>
+                                                            {adv.fname} {adv.mname} {adv.lname}
+                                                            <span className="email">{adv.email}</span>
+                                                        </li>
+                                                    ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
-                        <button className="save" onClick={assignAdviser}> Save </button>
-                        <button className="close" onClick={closeModal}> Close </button>
+                        <div className="modal-buttons">
+                            {!assignAdviserClicked && (
+                                <button className="assign-adviser" onClick={handleAssignAdviserClick}>
+                                    Assign Adviser
+                                </button>
+                            )}
+                            {assignAdviserClicked && (
+                                <>
+                                    <button
+                                        className={`save ${adviser ? "" : "disabled"}`}
+                                        onClick={() => handleSave(selectedAccount._id)}
+                                        disabled={!adviser}
+                                    >
+                                        Approve Account
+                                    </button>
+                                    <button className="delete" onClick={() => deleteAccount(selectedAccount._id)}>Decline Account</button>
+                                    <button className="close" onClick={closeModal}>
+                                        Close
+                                    </button>
+                                </>
+                            )}
+                        </div>
+
+
                     </div>
                 </div>
             )}
