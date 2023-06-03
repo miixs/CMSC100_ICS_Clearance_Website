@@ -6,6 +6,7 @@ const UserSchema = new mongoose.Schema({
     lname: { type: String, required: true },
     snumber: { type: String, required: true },
     email: { type: String, required: true },
+    date: { type: String, required: true },
     githubLink: { type: String, required: true },
     advApproved: { type: Boolean, required: true },
     cloApproved: { type: Boolean, required: true },
