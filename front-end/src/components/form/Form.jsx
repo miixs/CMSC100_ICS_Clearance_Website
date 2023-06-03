@@ -1,7 +1,43 @@
 import React, { useEffect } from 'react'
 import './form.css'
 import { useState } from 'react'
-// import {useState} from 'react';
+
+import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
+
+// Create styles
+const styles = StyleSheet.create({
+  header: {
+    textAlign: 'center',
+    borderBottomColor: 'black',
+    borderBottomWidth: 1,
+    paddingBottom: 20,
+  },
+  title: {
+    fontSize: 25,
+    paddingBottom: 10,
+  },
+  subtitle: {
+    fontSize: 18,
+    paddingBottom: 10,
+  },
+  page: {
+    fontSize: 14,
+    flexDirection: 'row',
+    backgroundColor: '#E4E4E4',
+    paddingTop: 80,
+    padding: 50,
+  },
+  date: {
+    fontSize: 16,
+  },
+  section: {
+    margin: 10,
+    flexGrow: 1
+  },
+  body: {
+    paddingTop: 20,
+  }
+});
 
 export default function Form() {
   // const [showButtons, setShowButtons] = useState(false);
@@ -73,7 +109,30 @@ export default function Form() {
 
   useEffect(()=>{
     getRequest()
-  }, [request.snumber])
+  }, [request.snumber]);
+
+
+  const MyDoc = () => (<Document>
+    <Page size="A4" style={styles.page}>
+      <View style={styles.section}>
+        <View style={styles.header}>
+          <Text style={styles.title}>University of The Philippines Los Banos </Text>
+          <Text style={styles.subtitle}>College of Arts and Science </Text>
+          <Text style={styles.subtitle}>Institute of Computer Science </Text>
+        </View>
+        <View style={styles.body}>
+          <Text style={styles.date}> date {"\n\n\n"}</Text>
+          <Text>
+            This document certifies that {request.fname}({request.snumber}) has satisfied
+            the clearance requirements of the institute. {"\n\n\n"}
+          </Text>
+          <Text>Verified: {"\n\n"}</Text>
+          <Text>Academic Adviser: Name of Academic adviser {"\n\n"}</Text>
+          <Text>Clearance Officer: Name of clearance officer</Text>
+        </View>
+      </View>
+    </Page>
+  </Document>);
 
 
 
@@ -205,6 +264,15 @@ export default function Form() {
           </div>
           
         </div>
+    </div>
+
+    <PDFViewer>
+      <MyDoc />
+    </PDFViewer>
+    <div>
+      <PDFDownloadLink document={<MyDoc />} fileName="somename.pdf">
+        {({ blob, url, loading, error }) => (loading ? 'Loading document...' : 'Download now!')}
+      </PDFDownloadLink>
     </div>
     
 
