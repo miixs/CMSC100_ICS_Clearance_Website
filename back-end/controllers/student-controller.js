@@ -6,18 +6,7 @@ await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Student = mongoose.model("Student");
 
-const Request = mongoose.model("Request", {
-  fname: String,
-  mname: String,
-  lname: String,
-  snumber: String,
-  email: String,
-  githubLink: String,
-  advApproved: Boolean,
-  cloApproved: Boolean,
-  remark: String,
-  status: String
-});
+const Request = mongoose.model("Request");
 
 
 // get all students
@@ -91,6 +80,8 @@ const deleteStudent = async (req, res) => {
     res.send({ success: false });
   }
 };
+
+
 
 export {
   getStudents,
