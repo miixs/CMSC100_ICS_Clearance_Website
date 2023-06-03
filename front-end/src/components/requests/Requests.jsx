@@ -104,7 +104,7 @@ export default function Requests() {
                 </div>
 
                 <div className="filter-requests">
-                    <h1>Filter</h1>
+                    <h1>Filter: </h1>
                     <div className="filter-by">
                         <select value={filterBy} onChange={handleFilterBy}>
                             <option value="">No Filter</option>
@@ -187,7 +187,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.snumber} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> :
                                             <div></div>) :
@@ -201,7 +201,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.fname} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> : <div></div>
                                         )
@@ -224,7 +224,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.snumber} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> :
                                             <div></div>) :
@@ -238,7 +238,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.fname} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> : <div></div>
                                         )
@@ -262,7 +262,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.snumber} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> :
                                             <div></div>) :
@@ -276,7 +276,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.fname} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> : <div></div>
                                         )
@@ -299,7 +299,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.snumber} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> :
                                             <div></div>) :
@@ -313,7 +313,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.fname} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> : <div></div>
                                         )
@@ -336,7 +336,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.snumber} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> :
                                             <div></div>) :
@@ -350,7 +350,7 @@ export default function Requests() {
                                                     <div className="subtitle">{request.date}</div>
                                                 </div>
                                                 <div className="trailing">
-                                                    {<Link to={request.fname} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
                                                 </div>
                                             </div> : <div></div>
                                         )

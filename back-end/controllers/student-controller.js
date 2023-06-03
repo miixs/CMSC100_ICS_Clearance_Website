@@ -43,9 +43,9 @@ const createRequest = async (req, res) => {
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
-  const { stdNum, advApproved, cloApproved, remark } = req.body;
+  const { snumber, advApproved, cloApproved, remark } = req.body;
 
-  const request = await Request.findOne({ stdNum });
+  const request = await Request.findOne({ snumber });
   if (!request) return res.send({ success: false });
 
   request.advApproved = advApproved;
@@ -58,7 +58,7 @@ const updateRequestStatus = async (req, res) => {
 
 // GET request by using student number
 const getRequestByStdNum = async (req, res) => {
-  const myRequest = await Request.findOne({ stdNum: req.query.stdNum });
+  const myRequest = await Request.findOne({ snumber: req.query.snumber });
   res.send(myRequest);
 };
 

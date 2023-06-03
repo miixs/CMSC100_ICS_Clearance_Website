@@ -16,7 +16,7 @@ export default function RequestDetail() {
     console.log(location);
 
     const [open, setOpen] = useState(false);
-    const [in_remark, setIn_remark] = useState("");
+    const [in_remark, setIn_remark] = useState("a");
 
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
@@ -29,7 +29,7 @@ export default function RequestDetail() {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    stdNum: request.stdNum,
+                    snumber: request.snumber,
                     advApproved: request.advApproved,
                     cloApproved: true,
                     remark: in_remark,
@@ -45,46 +45,46 @@ export default function RequestDetail() {
 
     };
 
-    const writeRemark = () => {
-        // <>
-        //     <Modal open={open} onClose={handleClose}>
-        //         <Box>
-        //             <Typography id="modal-modal-title" variant="h6" component="h2">
-        //                 Text in a modal
-        //             </Typography>
-        //             <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-        //                 Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-        //             </Typography>
-        //         </Box>
-        //         <button onClick={handleReturn}> Send Remarks</button>
-        //     </Modal>
-        // </>
-        console.log("Request returned");
-    };
+    // const writeRemark = () => {
+    //     <>
+    //         <Modal open={open} onClose={handleClose}>
+    //             <Box>
+    //                 <Typography id="modal-modal-title" variant="h6" component="h2">
+    //                     Text in a modal
+    //                 </Typography>
+    //                 <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+    //                     Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+    //                 </Typography>
+    //             </Box>
+    //             <button onClick={handleReturn}> Send Remarks</button>
+    //         </Modal>
+    //     </>
+    //     console.log("Request returned");
+    // };
 
-    const handleReturn = () => {
-        fetch("http://localhost:3001/update-request",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    stdNum: request.stdNum,
-                    advApproved: request.advApproved,
-                    cloApproved: request.cloApproved,
-                    remark: request.in_remark,
-                })
-            })
-            .then(response => response.json())
-            .then(body => {
-                if (body.success) {
-                    alert("Approved")
-                }
-                else { alert("Error") }
-            })
+    // const handleReturn = () => {
+    //     fetch("http://localhost:3001/update-request",
+    //         {
+    //             method: "POST",
+    //             headers: {
+    //                 "Content-Type": "application/json",
+    //             },
+    //             body: JSON.stringify({
+    //                 snumber: request.snumber,
+    //                 advApproved: request.advApproved,
+    //                 cloApproved: request.cloApproved,
+    //                 remark: request.in_remark,
+    //             })
+    //         })
+    //         .then(response => response.json())
+    //         .then(body => {
+    //             if (body.success) {
+    //                 alert("Approved")
+    //             }
+    //             else { alert("Error") }
+    //         })
 
-    };
+    // };
 
     return (
         <>
@@ -93,7 +93,7 @@ export default function RequestDetail() {
                     {name}
                 </div>
                 <div className="detail-body">
-                    Student number: {request.stdNum}<br />
+                    Student number: {request.snumber}<br />
                     Email: {request.email}<br />
                     Application submitted on: {request.date}<br />
                     Github Link:{request.githubLink}<br />
@@ -102,7 +102,7 @@ export default function RequestDetail() {
                 </div>
                 <div className="detail-buttons">
                     <button onClick={handleAccept}>Accept</button>
-                    <button onClick={writeRemark}>Return Submission</button>
+                    {/* <button onClick={writeRemark}>Return Submission</button> */}
                 </div>
             </div>
         </>
