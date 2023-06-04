@@ -3,6 +3,8 @@ import { Outlet, useNavigate } from 'react-router-dom';
 
 import Navbar from '../components/navbar/Navbar';
 import Sidebar from '../components/sidebar/Sidebar';
+import './pages.css'
+
 
 export default function HomePage() {
 

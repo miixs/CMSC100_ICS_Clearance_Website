@@ -210,7 +210,7 @@ export default function Form() {
                   </button>
                 </>
                 :<button 
-                disabled={request.status == 'Open'}
+                disabled={request.status === 'Open'}
                 >
                   <span>Submit</span>
                 </button>

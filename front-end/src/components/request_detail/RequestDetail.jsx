@@ -1,13 +1,13 @@
 import { useParams, useLocation } from "react-router-dom";
 import { useState } from "react";
 
-import Sidebar from "../appr_sidebar/Sidebar";
-import Navbar from "../navbar/Navbar";
+// import Sidebar from "../appr_sidebar/Sidebar";
+// import Navbar from "../navbar/Navbar";
 
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
+// import Box from '@mui/material/Box';
+// import Button from '@mui/material/Button';
+// import Typography from '@mui/material/Typography';
+// import Modal from '@mui/material/Modal';
 
 export default function RequestDetail() {
     let { name } = useParams();
