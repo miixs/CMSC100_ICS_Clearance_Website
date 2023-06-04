@@ -15,8 +15,8 @@ export default function Requests() {
     const [filterByValue, setFilterByValue] = useState("");
     const currentYear = new Date().getFullYear();
     const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
-    const steps = Array.from({ length: 6 }, (_, index) => index + 1);
     const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    const steps = Array.from({ length: 6 }, (_, index) => index + 1);
     const statuses = ["Approved", "Rejected", "Pending"];
 
 
@@ -116,251 +116,103 @@ export default function Requests() {
                     </div>
 
                     {(() => {
+                        let array = [];
                         switch (filterBy) {
                             case 'date':
-                                return <div className="filter-by-date">
-                                    <select value={filterByValue} onChange={handleFilterByValue}>
-                                        <option key={"none"} value={""}>Select year</option>
-                                        {years.map((year) => (
-                                            <option key={year} value={year}>
-                                                {year}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>;
+                                array = years;
+                                break;
+
                             case 'adviser':
-                                return <div className="filter-by-adviser">
-                                    <select value={filterByValue} onChange={handleFilterByValue}>
-                                        <option key={"none"} value={""}>Select initial</option>
-                                        {initials.map((initial) => (
-                                            <option key={initial} value={initial}>
-                                                {initial}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>;
+                                array = initials;
+                                break;
 
                             case 'step':
-                                return <div className="filter-by-step">
-                                    <select value={filterByValue} onChange={handleFilterByValue}>
-                                        <option key={"none"} value={""}>Select step</option>
-                                        {steps.map((step) => (
-                                            <option key={step} value={step}>
-                                                {step}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>;
+                                array = steps;
+                                break;
+
                             case 'status':
-                                return <div className="filter-by-status">
-                                    <select value={filterByValue} onChange={handleFilterByValue}>
-                                        <option key={"none"} value={""}>Select status</option>
-                                        {statuses.map((status) => (
-                                            <option key={status} value={status}>
-                                                {status}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>;
+                                array = statuses;
+                                break;
+
                             default:
                                 return null;
                         }
-                    })()}
+                        return <div className={`filter-by-${filterBy}`}>
+                            <select value={filterByValue} onChange={handleFilterByValue}>
+                                <option key={"none"} value={""}>Select {filterBy}</option>
+                                {array.map((element) => (
+                                    <option key={element} value={element}>
+                                        {element}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>;
 
+                    })()}
                 </div>
             </div >
 
-            {(() => {
-                switch (filterBy) {
-                    case 'date':
-                        return <div className="requests">
-                            {
-                                requests.map((request, index) =>
-                                    (searchBy === "Student number") ?
-                                        (search.test(request.snumber) && request.date.includes(`${filterByValue}-`) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> :
-                                            <div></div>) :
-                                        (search.test(`${request.fname} ${request.mname} ${request.lname}`) && request.date.includes(`${filterByValue}-`) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> : <div></div>
-                                        )
-                                )
-                            }
+            <div className="requests">
+                {(() => {
+                    let additional_bool = true;
+                    let name = "";
 
-                        </div >
-                    case 'adviser':
-                        return <div className="requests">
-                            {
-                                requests.map((request, index) =>
-                                    (searchBy === "Student number") ?
-                                        (search.test(request.snumber) && request.adviser.toUpperCase().startsWith(`${filterByValue}`) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> :
-                                            <div></div>) :
-                                        (search.test(`${request.fname} ${request.mname} ${request.lname}`) && request.adviser.toUpperCase().startsWith(`${filterByValue}`) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> : <div></div>
-                                        )
-                                )
-                            }
+                    return requests.map((request, index) => {
+                        name = `${request.fname} ${request.mname} ${request.lname}`;
+                        switch (filterBy) {
+                            case 'date':
+                                additional_bool = request.date.includes(`${filterByValue}-`);
+                                break;
 
-                        </div >
+                            case 'adviser':
+                                additional_bool = request.adviser.toUpperCase().startsWith(`${filterByValue}`);
+                                break;
 
-                    case 'step':
-                        return <div className="requests">
-                            {
-                                requests.map((request, index) =>
-                                    (searchBy === "Student number") ?
-                                        (search.test(request.snumber) && request.step == `${filterByValue}` ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> :
-                                            <div></div>) :
-                                        (search.test(`${request.fname} ${request.mname} ${request.lname}`) && request.step == `${filterByValue}` ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> : <div></div>
-                                        )
-                                )
-                            }
+                            case 'step':
+                                additional_bool = request.step == `${filterByValue}`;
+                                break;
 
-                        </div >
-                    case 'status':
-                        return <div className="requests">
-                            {
-                                requests.map((request, index) =>
-                                    (searchBy === "Student number") ?
-                                        (search.test(request.snumber) && request.status == `${filterByValue}` ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> :
-                                            <div></div>) :
-                                        (search.test(`${request.fname} ${request.mname} ${request.lname}`) && request.status == `${filterByValue}` ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> : <div></div>
-                                        )
-                                )
-                            }
+                            case 'status':
+                                additional_bool = request.status == `${filterByValue}`;
+                                break;
 
-                        </div >
-                    default:
-                        return <div className="requests">
-                            {
-                                requests.map((request, index) =>
-                                    (searchBy === "Student number") ?
-                                        (search.test(request.snumber) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> :
-                                            <div></div>) :
-                                        (search.test(`${request.fname} ${request.mname} ${request.lname}`) ?
-                                            <div key={index} className="list-tile">
-                                                <div className="leading">
-                                                    <FaUserAlt color="#006989" size="30px" />
-                                                </div>
-                                                <div className="content">
-                                                    <div className="title">{request.fname + " " + request.mname + " " + request.lname}</div>
-                                                    <div className="subtitle">{request.date}</div>
-                                                </div>
-                                                <div className="trailing">
-                                                    {<Link to={`${request.fname} ${request.mname} ${request.lname}`} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
-                                                </div>
-                                            </div> : <div></div>
-                                        )
-                                )
-                            }
+                            default:
+                                additional_bool = true;
+                        }
 
-                        </div >;
-                }
-            })()}
+                        return ((searchBy === "Student number") ?
+                            (search.test(request.snumber) && additional_bool ?
+                                <div key={index} className="list-tile">
+                                    <div className="leading">
+                                        <FaUserAlt color="#006989" size="30px" />
+                                    </div>
+                                    <div className="content">
+                                        <div className="title">{name}</div>
+                                        <div className="subtitle">{request.date}</div>
+                                    </div>
+                                    <div className="trailing">
+                                        {<Link to={name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                    </div>
+                                </div> :
+                                <div></div>) :
+                            (search.test(name) && additional_bool ?
+                                <div key={index} className="list-tile">
+                                    <div className="leading">
+                                        <FaUserAlt color="#006989" size="30px" />
+                                    </div>
+                                    <div className="content">
+                                        <div className="title">{name}</div>
+                                        <div className="subtitle">{request.date}</div>
+                                    </div>
+                                    <div className="trailing">
+                                        {<Link to={name} state={{ request: request }}><IconButton><CgNotes color="#006989" size="30px" /></IconButton></Link>}
+                                    </div>
+                                </div> : <div></div>
+                            ));
+                    });
+                })()}
+            </div>
+
         </div >
-
     );
 }

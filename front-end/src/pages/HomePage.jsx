@@ -1,16 +1,19 @@
 import { React, useEffect } from 'react';
-import { Outlet, redirect } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 
 import Navbar from '../components/navbar/Navbar';
 import Sidebar from '../components/sidebar/Sidebar';
 
 export default function HomePage() {
 
+  const navigate = useNavigate();
+
     // Send a POST request to API to check if the user is logged in. Redirect the user back to / if not logged in
     const checkIfRedirect = async () => {
       const adminCan = ["approver-create"];
       const studentCan = ["summary", "clearance-form"];
       const approverCan = ["view-requests"];
+
     
       // check if user is logged in
         const res = await fetch("http://localhost:3001/checkifloggedin", {
@@ -19,30 +22,46 @@ export default function HomePage() {
         });
     
         const payload = await res.json();
-        if (!payload.isLoggedIn) return redirect("/sign-in");
-    
+        if (!payload.isLoggedIn) return 1;
+
+        if (!localStorage.getItem("fname")) return 1;
+   
+
       // get path
-      const regex = new RegExp("(?<=/home/).+");
+      const regex = new RegExp("(?<=/home/).+(?=/.+)");
       const subpath = regex.exec(window.location.pathname);
-    
+
       // when path is in /home
-      if (!subpath) return;
+      if (!subpath) return 0;
     
       // check if user should be in page defined by path
       const type = localStorage.getItem("userType");
+
     
       switch (type) {
-        case "admin":     if (!adminCan.includes(subpath)) redirect("/home");break;
+        case "admin":     return !adminCan.includes(subpath[0])? 2: 0;
     
-        case "approver":  if(!approverCan.includes(subpath)) redirect("/home");break;
+        case "approver":  return !approverCan.includes(subpath[0])? 2: 0;
     
-        case "student":   if(!studentCan.includes(subpath)) redirect("/home");break;
+        case "student":   return !studentCan.includes(subpath[0])? 2: 0;
         
         // default:          return "what";
       }
+
+      return 0;
     };
 
-    useEffect(() => {checkIfRedirect()}, [window.location.pathname]);
+    useEffect(() => {
+      checkIfRedirect()
+        .then(val => {
+          console.log(val);
+          switch (val) {
+            case 0: break;
+            case 1: navigate("/sign-in"); break;
+            case 2: navigate("/home"); break;
+          }
+        });
+    }, [window.location.pathname]);
 
     return (
         <>
