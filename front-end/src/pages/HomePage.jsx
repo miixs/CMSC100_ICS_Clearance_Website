@@ -28,9 +28,9 @@ export default function HomePage() {
    
 
       // get path
-      const regex = new RegExp("(?<=/home/).+");
+      const regex = new RegExp("(?<=/home/).+(?=/.+)");
       const subpath = regex.exec(window.location.pathname);
-    
+
       // when path is in /home
       if (!subpath) return 0;
     

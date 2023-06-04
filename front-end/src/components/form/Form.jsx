@@ -71,6 +71,8 @@ export default function Form() {
     
   // }  
 
+
+  const [modalState, setModalState] = useState('hide');
   const[githubLink,setGithubLink] = useState('');
   const[request, setRequest] = useState({
     fname: localStorage.getItem("fname"),
@@ -82,7 +84,7 @@ export default function Form() {
   });
 
   function handleLink(e){
-    setGithubLink(e.target.value)
+    setGithubLink(e.target.value);
   }
 
   const createRequest = (e) => {
@@ -101,12 +103,6 @@ export default function Form() {
       .then(response=>response.json())
       .then(()=>{
         alert('Clearance Request Submitted');
-        localStorage.removeItem("fname");
-        localStorage.removeItem("mname");
-        localStorage.removeItem("lname");
-        localStorage.removeItem("snumber");
-        localStorage.removeItem("email");
-        localStorage.removeItem("githubLink");
       })
       
       
@@ -114,10 +110,10 @@ export default function Form() {
   }
 
   const getRequest = (e) => {
-    fetch('http://localhost:3001/get-my-request' )
+    fetch(`http://localhost:3001/get-my-request?snumber=${request.snumber}` )
       .then(response=>response.json())
       .then(body=>{
-        setRequest(body)
+        setRequest(body);
       })
       .catch((error)=>{
         console.error('Error fetching data', error);
@@ -140,7 +136,7 @@ export default function Form() {
         <View style={styles.body}>
           <Text style={styles.date}> date {"\n\n\n"}</Text>
           <Text>
-            This document certifies that {request.fname}({request.snumber}) has satisfied
+            This document certifies that {`${request.fname} ${request.mname} ${request.lname}`}({request.snumber}) has satisfied
             the clearance requirements of the institute. {"\n\n\n"}
           </Text>
           <Text>Verified: {"\n\n"}</Text>
@@ -196,11 +192,29 @@ export default function Form() {
             </div>
             
             <div className='submit-application'>
-              <button 
-              disabled={request.status == 'Open'}
-              >
-                <span>Submit</span>
-              </button>
+
+              { request.cloApproved
+                ?<> 
+                  <button className='download-button' type='button'>
+                    <PDFDownloadLink document={<MyDoc />} fileName={`${request.lname? request.lname : "your"}-clearance.pdf`} className='download'>
+                      {({ blob, url, loading, error }) => (loading ? 'Loading document...' : 'Download PDF')}
+                    </PDFDownloadLink>
+                  </button>
+                  
+                  <button className='download-button' 
+                    type='button'
+                    onClick={() => {
+                      setModalState("show");
+                    }}>
+                      View PDF
+                  </button>
+                </>
+                :<button 
+                disabled={request.status == 'Open'}
+                >
+                  <span>Submit</span>
+                </button>
+              }
             </div>
             
             </form>
@@ -214,14 +228,16 @@ export default function Form() {
           
         </div>
     </div>
-
-    <PDFViewer>
-      <MyDoc />
-    </PDFViewer>
-    <div>
-      <PDFDownloadLink document={<MyDoc />} fileName="somename.pdf">
-        {({ blob, url, loading, error }) => (loading ? 'Loading document...' : 'Download now!')}
-      </PDFDownloadLink>
+    <div className={`mod ${modalState}`} 
+      onClick={(e) => {
+        e.stopPropagation();
+        setModalState("hide");
+      }}>
+        <div className="modal-body">
+          <PDFViewer className='pdfview'>
+            <MyDoc />
+          </PDFViewer>
+        </div>
     </div>
     
 
