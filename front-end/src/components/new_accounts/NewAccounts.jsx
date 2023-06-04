@@ -126,7 +126,15 @@ export default function NewAccounts() {
 
     return (
         <>
-            <table>
+        <div className="new-account">  
+        <div className="new-account-title">
+        <span>New Accounts</span>
+        </div>
+        <div className="new-account-container">    
+            <div className="new-account-wrapper">
+                <div className="new-account-table">
+
+        <table>
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -147,7 +155,12 @@ export default function NewAccounts() {
                         </tr>
                     ))}
                 </tbody>
-            </table>
+        </table>
+                </div>
+            </div>
+        </div>      
+        </div>
+
             {selectedAccount && (
                 <div className={`modal-overlay ${selectedAccount ? "active" : ""}`}>
                     <div className={`modal ${selectedAccount ? "active" : ""}`}>

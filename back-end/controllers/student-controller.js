@@ -58,11 +58,27 @@ const getRequestByStdNum = async (req, res) => {
   res.send(myRequest);
 };
 
+// close request by usimg student number
+const closeRequest = async (req, res) => {
+  const { snumber } = req.body;
+
+
+  const closedRequest = await Request.deleteOne({snumber});
+
+  if (closedRequest.deletedCount == 1) {
+    res.send({ success: true })
+  } else { 
+    res.send({ success: false })
+  }
+
+};
+
 // get student by code
 const getStudentByCode = async (req, res) => {
   const student = await Student.findOne({ code: req.query.code });
   res.send(student);
 };
+
 
 // delete
 const deleteStudent = async (req, res) => {
@@ -86,4 +102,5 @@ export {
   updateRequestStatus,
   getRequestByStdNum,
   createRequest,
+  closeRequest
 };

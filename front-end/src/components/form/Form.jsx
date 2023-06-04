@@ -72,8 +72,11 @@ export default function Form() {
   // }  
 
   const moreInfo = JSON.parse(localStorage.getItem("moreInfo"));
-
-  const [modalState, setModalState] = useState('hide');
+  
+  // const [date, setDate] = useState('');
+  // const [remarks, setRemarks] = useState('');
+  // const [status, setStatus] = useState('');
+  const [modalState, setModalState] = useState('hide'); 
   const[githubLink,setGithubLink] = useState('');
   const[request, setRequest] = useState({
     fname: moreInfo.fname,
@@ -87,15 +90,36 @@ export default function Form() {
   function handleLink(e){
     setGithubLink(e.target.value);
   }
+  
+  const handleClose = (snumber) => {
 
-  const createRequest = (e) => {
-    e.preventDefault();
 
-    // get current date
+    fetch("http://localhost:3001/close-request", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      }, 
+      body: JSON.stringify({snumber: snumber}),
+    })
+    .then(response=>response.json())
+    .then(body => {
+      if(body.success) alert("Clearance Request Closed");
+      else alert("No existing application");
+      
+    })
+    .then(()=>{
+      getRequest();
+    })
+  
+
+  }
+
+  const createRequest = () => {
+      // get current date
     const dateObject = new Date();
     const date = `${dateObject.getFullYear()}-${String(dateObject.getMonth()+1).padStart(2,"0")}-${String(dateObject.getDate()).padStart(2,"0")}`;
   
-    const studentRequest = {...request, date,githubLink} 
+    const studentRequest = {...request, date, githubLink} 
 
     fetch('http://localhost:3001/create-request',{
       method: 'POST',
@@ -107,7 +131,12 @@ export default function Form() {
 
       .then(response=>response.json())
       .then(body=>{
-        if(body.success) alert('Clearance Request Submitted');
+        if(body.success) {
+          alert('Clearance Request Submitted');
+         
+          
+        }
+        
         else alert(`Error: ${body.err}`);
       })
       
@@ -115,7 +144,7 @@ export default function Form() {
       
   }
 
-  const getRequest = (e) => {
+  const getRequest = () => {
     fetch(`http://localhost:3001/get-my-request?snumber=${request.snumber}` )
       .then(response=>response.json())
       .then(body=>{
@@ -126,9 +155,28 @@ export default function Form() {
       })  
   }
 
+
+  // const closeRequest = (snumber) => {
+    
+  //   fetch("http://localhost:3001/close-request", {
+  //     method: "POST",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     }, 
+  //     body: JSON.stringify({snumber: snumber}),
+  //   })
+  //   .then(() => {
+        
+  //       getRequest();
+     
+  // })
+
+  // }
+
+
   useEffect(()=>{
     getRequest()
-  },);
+  },[]);
 
 
   const MyDoc = () => (<Document>
@@ -152,6 +200,11 @@ export default function Form() {
       </View>
     </Page>
   </Document>);
+
+// const dummyData = [
+//   {id:1, upmail: "jsdelacruz@up.edu.ph", date: "28 MAY 2023", remarks: "None",  action: "Requested", status: "Pending"},
+// ]
+
 
 
   return (  
@@ -195,11 +248,11 @@ export default function Form() {
               <div className="application-input-field">
                 <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required readOnly={request.cloApproved} />
               </div>
-            </div>
+            </div> 
             
             <div className='submit-application'>
 
-              { request.cloApproved
+              { true
                 ?<> 
                   <button className='download-button' type='button'>
                     <PDFDownloadLink document={<MyDoc />} fileName={`${request.lname? request.lname : "your"}-clearance.pdf`} className='download'>
@@ -221,6 +274,7 @@ export default function Form() {
                   <span>Submit</span>
                 </button>
               }
+              
             </div>
             
             </form>
@@ -233,7 +287,57 @@ export default function Form() {
           </div>
           
         </div>
-    </div>
+    </div> 
+    <hr/>
+    <div className="summary">
+      <div className='container'>
+        <div className='summary-title'>
+          <span>
+            Summary
+          </span>
+        <div className = "summary-container">
+          <div className="summary-wrapper">
+            <div className='table-container'>
+              <table>
+                <thead>
+                  <tr>
+                      <th>Date Created</th>
+                      <th>Remarks</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                      <th></th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  
+                <tr>
+                    <td>{request.date}</td>
+                    <td>{request.remark}</td>
+                    <td>{request.status}</td>
+                    {request.snumber !== moreInfo.snumber?
+                    <td><button disabled className='close' >Close</button></td>
+                    :
+                    <td><button onClick={()=>handleClose(request.snumber)} className='close' >Close</button></td>
+                    }
+                   </tr> 
+                </tbody>
+                
+            </table>
+            </div>
+
+            </div>
+        </div>
+
+        </div>
+        </div>
+
+        </div>
+        
+
+        
+
+
     <div className={`mod ${modalState}`} 
       onClick={(e) => {
         e.stopPropagation();

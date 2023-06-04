@@ -26,13 +26,13 @@ export default function Sidebar() {
 
                             </li>
                         </Link>
-                        <Link to={'summary'} className='menu-link'>
+                        {/* <Link to={'summary'} className='menu-link'>
                             <li className='menu-list'>
 
                                 <DescriptionOutlined className='icon-menu' />
                                 <span>Status</span>
                             </li>
-                        </Link>
+                        </Link> */}
                     </>
                 );
 

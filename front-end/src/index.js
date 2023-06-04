@@ -79,10 +79,10 @@ const router = createBrowserRouter([
         path: "clearance-form",
         element: <Form />,
       },
-      {
-        path: "summary",
-        element: <Summary />,
-      },
+      // {
+      //   path: "summary",
+      //   element: <Summary />,
+      // },
 
 
       {

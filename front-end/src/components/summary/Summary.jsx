@@ -9,9 +9,9 @@ export default function Summary() {
         {id:2, upmail: "approver@up.edu.ph", date: "28 MAY 2023", remarks: "None", action: "Approved", status: "Pending" },
         {id:3, upmail: "approver@up.edu.ph", date: "28 MAY 2023", remarks: "None", action: "Requested", status: "Pending" },  
         {id:4, upmail: "cofficer@up.edu.ph", date: "28 MAY 2023", remarks: "None", action: "Approved", status: "Cleared" },
-     
-
     ]
+
+    
     return (
         <div className="summary">
         <div className='container'>
@@ -29,6 +29,7 @@ export default function Summary() {
                     <th>Remarks</th>
                     <th>Commited by</th>
                     <th>Status</th>
+                    <th></th>
                 </tr>
                 {
                 dummyData.reverse().map((item)=>(
@@ -38,6 +39,7 @@ export default function Summary() {
                         <td>{item.remarks}</td>
                         <td>{item.upmail}</td>
                         <td>{item.status}</td>
+                        <td><button className='close'>Close</button></td>
                     </tr>
                 ))}
                 
