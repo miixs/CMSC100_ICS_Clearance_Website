@@ -378,3 +378,8 @@
         flex-direction: row;
     }
 }
+
+.error-message {
+    color: red;
+    text-align: center;
+}
