@@ -24,7 +24,7 @@ export default function HomePage() {
         const payload = await res.json();
         if (!payload.isLoggedIn) return 1;
 
-        if (!localStorage.getItem("fname")) return 1;
+        if (!localStorage.getItem("moreInfo")) return 1;
    
 
       // get path

@@ -71,16 +71,17 @@ export default function Form() {
     
   // }  
 
+  const moreInfo = JSON.parse(localStorage.getItem("moreInfo"));
 
   const [modalState, setModalState] = useState('hide');
   const[githubLink,setGithubLink] = useState('');
   const[request, setRequest] = useState({
-    fname: localStorage.getItem("fname"),
-    mname: localStorage.getItem("mname"),
-    lname: localStorage.getItem("lname"),
-    snumber: localStorage.getItem("snumber"),
-    email: localStorage.getItem("email"),
-
+    fname: moreInfo.fname,
+    mname: moreInfo.mname,
+    lname: moreInfo.lname,
+    snumber: moreInfo.snumber,
+    email: moreInfo.email,
+    adviser: moreInfo.adviser,
   });
 
   function handleLink(e){
@@ -89,8 +90,12 @@ export default function Form() {
 
   const createRequest = (e) => {
     e.preventDefault();
+
+    // get current date
+    const dateObject = new Date();
+    const date = `${dateObject.getFullYear()}-${String(dateObject.getMonth()+1).padStart(2,"0")}-${String(dateObject.getDate()).padStart(2,"0")}`;
   
-    const studentRequest = {...request,githubLink} 
+    const studentRequest = {...request, date,githubLink} 
 
     fetch('http://localhost:3001/create-request',{
       method: 'POST',
@@ -101,8 +106,9 @@ export default function Form() {
     })
 
       .then(response=>response.json())
-      .then(()=>{
-        alert('Clearance Request Submitted');
+      .then(body=>{
+        if(body.success) alert('Clearance Request Submitted');
+        else alert(`Error: ${body.err}`);
       })
       
       
@@ -121,7 +127,7 @@ export default function Form() {
   }
 
   useEffect(()=>{
-    getRequest()
+    getRequest();
   }, [request.snumber]);
 
 
@@ -168,26 +174,26 @@ export default function Form() {
             <form onSubmit={createRequest}>
             <div className='application-top'>
               <div class="application-input-field">
-                <input type="text"  value={request.fname} />
+                <input type="text"  value={request.fname} readOnly/>
               </div>
               <div class="application-input-field">
-                <input type="text" value={request.mname} />
+                <input type="text" value={request.mname} readOnly/>
               </div>
               <div class="application-input-field">
-                <input type="text" value={request.lname} />
+                <input type="text" value={request.lname} readOnly/>
               </div>
       
             </div>
             
             <div className='application-center'>
               <div class="application-input-field">
-                  <input type="text"  value={request.snumber} />
+                  <input type="text"  value={request.snumber} readOnly/>
               </div>
               <div class="application-input-field">
-                <input type="text" value={request.email} />
+                <input type="text" value={request.email} readOnly/>
               </div>
               <div class="application-input-field">
-                <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required/>
+                <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required readOnly={request.cloApproved} />
               </div>
             </div>
             
@@ -210,7 +216,7 @@ export default function Form() {
                   </button>
                 </>
                 :<button 
-                disabled={request.status == 'Open'}
+                disabled={request.status === 'Open'}
                 >
                   <span>Submit</span>
                 </button>

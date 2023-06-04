@@ -1,12 +1,11 @@
 import React from 'react'
-import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import Cookies from "universal-cookie";
 import './navbar.css'
 import { AccountCircleOutlined, LogoutOutlined } from '@mui/icons-material'
 
 export default function Navbar() {
-    const fname = localStorage.getItem("fname")
+    const moreInfo = JSON.parse(localStorage.getItem("moreInfo"));
     
     const navigate = useNavigate()
 
@@ -15,11 +14,7 @@ export default function Navbar() {
         cookies.remove("authToken");
           
         localStorage.removeItem("userType");
-        localStorage.removeItem("fname");
-        localStorage.removeItem("mname");
-        localStorage.removeItem("lname");
-        localStorage.removeItem("snumber");
-        localStorage.removeItem("email");
+        localStorage.removeItem("moreInfo");
 
         navigate("/sign-in");
 
@@ -33,7 +28,7 @@ export default function Navbar() {
                 <div className='items'>
                     <div className='item'>
                         <AccountCircleOutlined className='icon' />
-                        <span>{fname}</span>
+                        <span>{moreInfo? moreInfo.fname: ""}</span>
                     </div>
                     <div className='item'>
                         <button onClick={logout}>

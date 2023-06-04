@@ -35,7 +35,7 @@ const checkIfLoggedInOnHome = async () => {
 
   const payload = await res.json();
 
-  if (!localStorage.getItem("fname")) return 0;
+  if (!localStorage.getItem("moreInfo")) return 0;
 
   if (payload.isLoggedIn) {
     return redirect("/home");

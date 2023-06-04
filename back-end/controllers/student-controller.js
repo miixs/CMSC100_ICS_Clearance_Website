@@ -23,22 +23,16 @@ const getRequests = async (req, res) => {
 
 // POST create-request
 const createRequest = async (req, res) => {
-  const { fname, mname, lname, snumber, email, githubLink } = req.body;
-  const newRequest = new Request({
-    fname,
-    mname,
-    lname,
-    snumber,
-    email,
-    githubLink,
-    advApproved: false,
-    cloApproved: false,
-    remark: "",
-    status: "Open"
-  });
-
-  const result = await newRequest.save();
-  res.send(result);
+  try {
+    const newRequest = new Request({
+      ...req.body,
+    });
+    const result = await newRequest.save();
+    res.send({success: true});
+  } catch (e) {
+    console.log(e);
+    res.send({success: false, err: e._message})
+  }
 };
 
 // POST update-request (update status)

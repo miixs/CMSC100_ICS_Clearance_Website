@@ -9,11 +9,11 @@ const UserSchema = new mongoose.Schema({
     date: { type: String, required: true },
     adviser: { type: String, required: true },
     githubLink: { type: String, required: true },
-    advApproved: { type: Boolean, required: true },
-    cloApproved: { type: Boolean, required: true },
-    remark: { type: String, required: false },
-    status: { type: String, required: true },
-    step: { type: Number, required: true }
+    advApproved: { type: Boolean, required: true, default: false },
+    cloApproved: { type: Boolean, required: true, default: false },
+    remark: { type: String, required: true, default: "Open" },
+    status: { type: String, required: true, default: "Open"},
+    step: { type: Number, required: true, default: 0 }
 });
 
 mongoose.model("Request", UserSchema);
