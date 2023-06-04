@@ -13,13 +13,7 @@ export default function RequestDetail() {
     let { name } = useParams();
     const location = useLocation();
     const request = location.state.request;
-    console.log(location);
-
-    const [open, setOpen] = useState(false);
     const [in_remark, setIn_remark] = useState("");
-
-    const handleOpen = () => setOpen(true);
-    const handleClose = () => setOpen(false);
 
     const handleAccept = () => {
         fetch("http://localhost:3001/update-request",
@@ -29,10 +23,11 @@ export default function RequestDetail() {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    stdNum: request.stdNum,
+                    snumber: request.snumber,
                     advApproved: request.advApproved,
                     cloApproved: true,
                     remark: in_remark,
+                    step: 6
                 })
             })
             .then(response => response.json())
@@ -43,23 +38,6 @@ export default function RequestDetail() {
                 else { alert("Error") }
             })
 
-    };
-
-    const writeRemark = () => {
-        // <>
-        //     <Modal open={open} onClose={handleClose}>
-        //         <Box>
-        //             <Typography id="modal-modal-title" variant="h6" component="h2">
-        //                 Text in a modal
-        //             </Typography>
-        //             <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-        //                 Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-        //             </Typography>
-        //         </Box>
-        //         <button onClick={handleReturn}> Send Remarks</button>
-        //     </Modal>
-        // </>
-        console.log("Request returned");
     };
 
     const handleReturn = () => {
@@ -70,20 +48,25 @@ export default function RequestDetail() {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    stdNum: request.stdNum,
+                    snumber: request.snumber,
                     advApproved: request.advApproved,
-                    cloApproved: request.cloApproved,
-                    remark: request.in_remark,
+                    cloApproved: false,
+                    remark: in_remark,
+                    step: 5,
                 })
             })
             .then(response => response.json())
             .then(body => {
                 if (body.success) {
-                    alert("Approved")
+                    alert("Returned with remarks")
                 }
                 else { alert("Error") }
             })
 
+    };
+
+    const handleRemarkField = (e) => {
+        setIn_remark(e.target.value);
     };
 
     return (
@@ -93,7 +76,7 @@ export default function RequestDetail() {
                     {name}
                 </div>
                 <div className="detail-body">
-                    Student number: {request.stdNum}<br />
+                    Student number: {request.snumber}<br />
                     Email: {request.email}<br />
                     Application submitted on: {request.date}<br />
                     Github Link:{request.githubLink}<br />
@@ -102,7 +85,8 @@ export default function RequestDetail() {
                 </div>
                 <div className="detail-buttons">
                     <button onClick={handleAccept}>Accept</button>
-                    <button onClick={writeRemark}>Return Submission</button>
+                    <input type="text" name="remark" id="remark" onChange={handleRemarkField} />
+                    <button onClick={handleReturn}>Return Submission</button>
                 </div>
             </div>
         </>
