@@ -1,4 +1,5 @@
-import { getStudents, getRequests, updateRequestStatus, getRequestByStdNum, createRequest } from "./controllers/student-controller.js";
+import { getStudents } from "./controllers/student-controller.js";
+import { getRequests, updateRequestStatus, getRequestByStdNum, createRequest } from "./controllers/request-controller.js"
 import { deleteApprover, updateApprover, findApproverByName, getApprovers, getNewAccounts, getAdvisers, updateNewAccount, deleteAccount } from "./controllers/admin-controller.js";
 import { signUp, login, checkIfLoggedIn } from "./controllers/auth-controller.js";
 
