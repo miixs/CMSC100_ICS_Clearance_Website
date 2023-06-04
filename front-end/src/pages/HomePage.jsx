@@ -24,9 +24,6 @@ export default function HomePage() {
         const payload = await res.json();
         if (!payload.isLoggedIn) return 1;
 
-        console.log("hello");
-
-        console.log(!localStorage.getItem("fname"));
         if (!localStorage.getItem("fname")) return 1;
    
 
@@ -35,27 +32,29 @@ export default function HomePage() {
       const subpath = regex.exec(window.location.pathname);
     
       // when path is in /home
-      if (!subpath) return false;
+      if (!subpath) return 0;
     
       // check if user should be in page defined by path
       const type = localStorage.getItem("userType");
+
     
       switch (type) {
-        case "admin":     return !adminCan.includes(subpath)? 2: 0;
+        case "admin":     return !adminCan.includes(subpath[0])? 2: 0;
     
-        case "approver":  return !approverCan.includes(subpath)? 2: 0;
+        case "approver":  return !approverCan.includes(subpath[0])? 2: 0;
     
-        case "student":   return !studentCan.includes(subpath)? 2: 0;
+        case "student":   return !studentCan.includes(subpath[0])? 2: 0;
         
         // default:          return "what";
       }
 
-      return false;
+      return 0;
     };
 
     useEffect(() => {
       checkIfRedirect()
         .then(val => {
+          console.log(val);
           switch (val) {
             case 0: break;
             case 1: navigate("/sign-in"); break;
