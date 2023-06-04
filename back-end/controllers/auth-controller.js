@@ -119,6 +119,8 @@ const login = async (req, res) => {
         break;
       case "admin":
         moreInfo = await Admin.findOne({ _id: user.moreInfo });
+        break;
+      default:
     }
 
     // return the token to the client

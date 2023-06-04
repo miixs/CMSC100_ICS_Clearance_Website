@@ -1,4 +1,5 @@
 import React from "react";
+
 import ReactDOM from "react-dom/client";
 import {
   createBrowserRouter,
@@ -44,6 +45,24 @@ const checkIfLoggedInOnHome = async () => {
   }
 };
 
+// Send a POST request to API to check if the user is logged in. Redirect the user back to / if not logged in
+const checkIfLoggedInOnDash = async () => {
+  const res = await fetch("http://localhost:3001/checkifloggedin",
+    {
+      method: "POST",
+      credentials: "include" 
+    });
+
+
+  const payload = await res.json();
+    if (payload.isLoggedIn) {
+      return true
+    } else {
+      return redirect("/sign-in")
+    }
+}
+
+
 const router = createBrowserRouter([
   { path: "/", element: <MainPage />, loader: checkIfLoggedInOnHome },
   { path: "/sign-in", element: <SignIn />, loader: checkIfLoggedInOnHome },
@@ -75,6 +94,7 @@ const router = createBrowserRouter([
         element: <NewAccounts />
       }
     ],
+    loader: checkIfLoggedInOnDash
   },
   {
     path: "/user-dashboard",

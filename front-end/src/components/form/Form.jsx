@@ -127,8 +127,8 @@ export default function Form() {
   }
 
   useEffect(()=>{
-    getRequest();
-  }, [request.snumber]);
+    getRequest()
+  },);
 
 
   const MyDoc = () => (<Document>
@@ -166,33 +166,33 @@ export default function Form() {
     </div>
     <hr/>
     <div className="form-container">
-      <div class = "form-title"> 
+      <div className = "form-title"> 
         <span>Application</span>
       
         <div className ='application-container'>
           <div className='application-wrapper'>
             <form onSubmit={createRequest}>
             <div className='application-top'>
-              <div class="application-input-field">
+              <div className="application-input-field">
                 <input type="text"  value={request.fname} readOnly/>
               </div>
-              <div class="application-input-field">
+              <div className="application-input-field">
                 <input type="text" value={request.mname} readOnly/>
               </div>
-              <div class="application-input-field">
+              <div className="application-input-field">
                 <input type="text" value={request.lname} readOnly/>
               </div>
       
             </div>
             
             <div className='application-center'>
-              <div class="application-input-field">
+              <div className="application-input-field">
                   <input type="text"  value={request.snumber} readOnly/>
               </div>
-              <div class="application-input-field">
+              <div className="application-input-field">
                 <input type="text" value={request.email} readOnly/>
               </div>
-              <div class="application-input-field">
+              <div className="application-input-field">
                 <input type="text"  placeholder= "Enter your github link"  onChange={handleLink} required readOnly={request.cloApproved} />
               </div>
             </div>

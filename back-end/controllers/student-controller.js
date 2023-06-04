@@ -28,6 +28,7 @@ const createRequest = async (req, res) => {
       ...req.body,
     });
     const result = await newRequest.save();
+    if (!result) return res.send({success: false, err: "fail to save"});
     res.send({success: true});
   } catch (e) {
     console.log(e);

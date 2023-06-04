@@ -3,23 +3,27 @@
     src: url(../fonts/Poppins-Black.ttf) format('ttf');
 }
 
+*{
+    margin: 0;
+    font-family: Poppins  ;
+}
+
 .home-user{
-    font-family: Poppins    ;
+  
     display: flex;
     width: 100%;
     
-    
-    
 }
+
 .homeContainer {
     background-color: #f2f2f2;
     flex: 5;
-    height: auto;
+
 }
 
 
 .main-page-container {
-    /* height: 100vh; */
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;

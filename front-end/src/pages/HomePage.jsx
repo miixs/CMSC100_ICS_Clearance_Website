@@ -3,6 +3,8 @@ import { Outlet, useNavigate } from 'react-router-dom';
 
 import Navbar from '../components/navbar/Navbar';
 import Sidebar from '../components/sidebar/Sidebar';
+import './pages.css'
+
 
 export default function HomePage() {
 
@@ -45,7 +47,7 @@ export default function HomePage() {
     
         case "student":   return !studentCan.includes(subpath[0])? 2: 0;
         
-        // default:          return "what";
+        default:          return 0;     // what
       }
 
       return 0;
@@ -59,6 +61,7 @@ export default function HomePage() {
             case 0: break;
             case 1: navigate("/sign-in"); break;
             case 2: navigate("/home"); break;
+            default: // what
           }
         });
     }, [window.location.pathname]);

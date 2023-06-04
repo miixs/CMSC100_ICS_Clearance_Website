@@ -1,5 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
+import './pages.css'
 
 import Navbar from '../components/navbar/Navbar';
 import Sidebar from '../components/appr_sidebar/Sidebar';
