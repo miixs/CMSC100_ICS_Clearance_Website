@@ -52,7 +52,8 @@ const updateRequestStatus = async (req, res) => {
 
 // GET request by using student number
 const getRequestByStdNum = async (req, res) => {
-  const myRequest = await Request.findOne({ snumber: req.query.snumber });
+  const myRequest = await Request.findOne ({ snumber: req.query.snumber });
+  if(!myRequest) return res.send({ success: false, err: "no request yet!" });
   res.send(myRequest);
 };
 
