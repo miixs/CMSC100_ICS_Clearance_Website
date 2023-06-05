@@ -7,8 +7,8 @@ const Request = mongoose.model("Request");
 
 // GET get-request
 const getRequests = async (req, res) => {
-  const requests = await Request.find({});
-  res.send(requests);
+    const requests = await Request.find({});
+    res.send(requests);
 };
 
 // POST create-request
@@ -18,11 +18,11 @@ const createRequest = async (req, res) => {
       ...req.body,
     });
     const result = await newRequest.save();
-    if (!result) return res.send({ success: false, err: "fail to save" });
-    res.send({ success: true });
+    if (!result) return res.send({success: false, err: "fail to save"});
+    res.send({success: true});
   } catch (e) {
     console.log(e);
-    res.send({ success: false, err: e._message })
+    res.send({success: false, err: e._message})
   }
 };
 

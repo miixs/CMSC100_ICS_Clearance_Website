@@ -19,6 +19,7 @@ export default function Requests() {
     const steps = [1, 2];
     const statuses = ["Approved", "Rejected", "Pending"];
 
+
     useEffect(() => {
         fetch('http://localhost:3001/get-requests')
             .then(response => response.json())
@@ -155,7 +156,6 @@ export default function Requests() {
                 {(() => {
                     let additional_bool = true;
                     let name = "";
-                    let isClo = JSON.parse(localStorage.getItem("moreInfo")).cOfficer;
 
                     return requests.map((request, index) => {
                         name = `${request.fname} ${request.mname} ${request.lname}`;
@@ -181,7 +181,7 @@ export default function Requests() {
                         }
 
                         return ((searchBy === "Student number") ?
-                            (search.test(request.snumber) && additional_bool && (isClo ? true : request.step == 1) ?
+                            (search.test(request.snumber) && additional_bool ?
                                 <div key={index} className="list-tile">
                                     <div className="leading">
                                         <FaUserAlt color="#006989" size="30px" />
@@ -195,7 +195,7 @@ export default function Requests() {
                                     </div>
                                 </div> :
                                 <div></div>) :
-                            (search.test(name) && additional_bool && (isClo ? true : request.step == 1) ?
+                            (search.test(name) && additional_bool ?
                                 <div key={index} className="list-tile">
                                     <div className="leading">
                                         <FaUserAlt color="#006989" size="30px" />

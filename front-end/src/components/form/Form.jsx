@@ -233,7 +233,7 @@ export default function Form() {
             
             <div className='submit-application'>
 
-              { true
+              { request.cloApproved
                 ?<> 
                   <button className='download-button' type='button'>
                     <PDFDownloadLink document={<MyDoc />} fileName={`${request.lname? request.lname : "your"}-clearance.pdf`} className='download'>

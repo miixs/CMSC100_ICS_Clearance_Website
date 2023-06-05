@@ -14,15 +14,6 @@ export default function Sidebar() {
             case "student":
                 return (
                     <>
-                        <Link to={'/home'} className='menu-link'>
-                            <li className='menu-list'>
-
-                                <GridViewOutlined className='icon-menu' />
-                                <span>Dashboard</span>
-
-                            </li>
-                        </Link>
-
                         <li className='menu-list'>
                             <MailOutlineRounded className='icon-menu' />
                             <span>Messages</span>
@@ -49,15 +40,6 @@ export default function Sidebar() {
             case "approver":
                 return (
                     <>
-                        <Link to={'/approver-dashboard'} className='menu-link'>
-                            <li className='menu-list'>
-
-                                <GridViewOutlined className='icon-menu' />
-                                <span>Dashboard</span>
-
-                            </li>
-                        </Link>
-
                         <Link to={'view-requests'} className='menu-link'>
                             <li className='menu-list' >
 
@@ -129,6 +111,15 @@ export default function Sidebar() {
             {/* <hr/> */}
             <div className='center'>
                 <ul className='menu'>
+
+                    <Link to={'/home'} className='menu-link'>
+                        <li className='menu-list'>
+
+                            <GridViewOutlined className='icon-menu' />
+                            <span>Dashboard</span>
+
+                        </li>
+                    </Link>
 
 
                     {switchRender()}

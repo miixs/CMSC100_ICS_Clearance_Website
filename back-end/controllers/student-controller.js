@@ -6,6 +6,8 @@ await mongoose.connect("mongodb://127.0.0.1:27017/Clearance");
 
 const Student = mongoose.model("Student");
 
+const Request = mongoose.model("Request");
+
 
 // get all students
 const getStudents = async (req, res) => {
