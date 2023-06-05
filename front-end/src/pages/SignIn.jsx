@@ -16,7 +16,7 @@ export default function SignIn() {
     if (isLoggedIn) {
       navigate("/home")
 
-      if (JSON.parse(localStorage.getItem("moreInfo")).cOfficer != null) {
+      if (localStorage.getItem("userType") == "approver") {
         navigate("/approver-dashboard");
       }
     }
