@@ -14,8 +14,9 @@ export default function RequestDetail() {
     const location = useLocation();
     const request = location.state.request;
     const [in_remark, setIn_remark] = useState("");
+    const isClo = JSON.parse(localStorage.getItem("moreInfo")).cOfficer;
 
-    const handleAccept = () => {
+    const handleAcceptClo = () => {
         fetch("http://localhost:3001/update-request",
             {
                 method: "POST",
@@ -26,8 +27,8 @@ export default function RequestDetail() {
                     snumber: request.snumber,
                     advApproved: request.advApproved,
                     cloApproved: true,
-                    remark: in_remark,
-                    step: 6
+                    remark: request.remark,
+                    step: 3
                 })
             })
             .then(response => response.json())
@@ -40,7 +41,7 @@ export default function RequestDetail() {
 
     };
 
-    const handleReturn = () => {
+    const handleAcceptAdv = () => {
         fetch("http://localhost:3001/update-request",
             {
                 method: "POST",
@@ -49,10 +50,60 @@ export default function RequestDetail() {
                 },
                 body: JSON.stringify({
                     snumber: request.snumber,
-                    advApproved: request.advApproved,
+                    advApproved: true,
+                    cloApproved: request.cloApproved,
+                    remark: request.remark,
+                    step: 2
+                })
+            })
+            .then(response => response.json())
+            .then(body => {
+                if (body.success) {
+                    alert("Approved")
+                }
+                else { alert("Error") }
+            })
+
+    };
+
+    const handleReturnClo = () => {
+        fetch("http://localhost:3001/update-request",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    snumber: request.snumber,
+                    advApproved: false,
                     cloApproved: false,
                     remark: in_remark,
-                    step: 5,
+                    step: 1,
+                })
+            })
+            .then(response => response.json())
+            .then(body => {
+                if (body.success) {
+                    alert("Returned with remarks")
+                }
+                else { alert("Error") }
+            })
+
+    };
+
+    const handleReturnAdv = () => {
+        fetch("http://localhost:3001/update-request",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    snumber: request.snumber,
+                    advApproved: false,
+                    cloApproved: false,
+                    remark: in_remark,
+                    step: 1,
                 })
             })
             .then(response => response.json())
@@ -83,11 +134,13 @@ export default function RequestDetail() {
                     Adviser: {request.adviser}<br />
                     Remark/s: {request.remark}<br />
                 </div>
-                <div className="detail-buttons">
-                    <button onClick={handleAccept}>Accept</button>
-                    <input type="text" name="remark" id="remark" onChange={handleRemarkField} />
-                    <button onClick={handleReturn}>Return Submission</button>
-                </div>
+                {request.step == 2 ?
+                    <div className="detail-buttons">
+                        <button onClick={isClo ? handleAcceptClo : handleAcceptAdv}>Accept</button>
+                        <input type="text" name="remark" id="remark" onChange={handleRemarkField} />
+                        <button onClick={isClo ? handleReturnClo : handleReturnAdv}>Return Submission</button>
+                    </div> : <div></div>
+                }
             </div>
         </>
     )

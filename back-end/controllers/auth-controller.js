@@ -94,12 +94,12 @@ const login = async (req, res) => {
   const user = await User.findOne({ email });
 
   //  Scenario 1: FAIL - User doesn't exist
-  if (!user) return res.send({ success: false });
+  if (!user) return res.send({ success: false, err: "not exist" });
 
   // Check if password is correct using the Schema method defined in User Schema
   user.comparePassword(password, async (err, isMatch) => {
     // Scenario 2: FAIL - Wrong password
-    if (err || !isMatch) return res.send({ success: false });
+    if (err || !isMatch) return res.send({ success: false, err: "password wrong" });
 
     // Scenario 3: SUCCESS - time to create a token
     const tokenPayload = {
@@ -113,6 +113,8 @@ const login = async (req, res) => {
     switch (user.type) {
       case "student":
         moreInfo = await Student.findOne({ _id: user.moreInfo });
+        // Scenario 4: FAIL - the student user is not yet approved by admin
+        if (!moreInfo.approved) return res.send({success:false, err: "not yet approved"});
         break;
       case "approver":
         moreInfo = await Approver.findOne({ _id: user.moreInfo });

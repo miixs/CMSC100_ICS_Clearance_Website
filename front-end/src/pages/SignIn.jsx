@@ -8,14 +8,17 @@ import Cookies from 'universal-cookie';
 
 export default function SignIn() {
   const navigate = useNavigate();
+  const [err, setErr] = useState(<></>);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   //redirect when login is successful
   useEffect(() => {
     if (isLoggedIn) {
       navigate("/home")
-      //IF APPROVER USER
-      //navigate("/approver-dashboard")
+
+      if (localStorage.getItem("userType") == "approver") {
+        navigate("/approver-dashboard");
+      }
     }
   }, [isLoggedIn, navigate])
 
@@ -36,6 +39,7 @@ export default function SignIn() {
       .then(response => response.json())
       .then(body => {
         if (body.success) {
+          setErr(<></>);
           setIsLoggedIn(true)
           // successful log in. store the token as a cookie
           const cookies = new Cookies()
@@ -51,9 +55,38 @@ export default function SignIn() {
           localStorage.setItem("userType", body.type);
           localStorage.setItem("moreInfo", JSON.stringify(body.moreInfo));
 
+
+        } else {
+          setErr(() => {
+            switch (body.err) {
+              case "not exist":
+                return (
+                  <div className="error-message">
+                    The account you are trying to acces does not exist
+                  </div>
+                );
+              case "password wrong":
+                return (
+                  <div className="error-message">
+                    The password given is incorrect. Please check if the email or password is correct
+                  </div>
+                );
+              case "not yet approved":
+                return (
+                  <div className="error-message">
+                    The account you are trying to access is not yet approved by the admins
+                  </div>
+                );
+              default:      // what
+                return (
+                  <div className="error-message">
+                    what
+                  </div>
+                );
+            }
+          });
         }
-        else { alert("Log in failed") }
-      })
+      });
 
   }
 
@@ -65,6 +98,7 @@ export default function SignIn() {
             <div class="form-login">
               <span class="title">Sign In</span>
               <form >
+                {err}
                 <div class="input-field">
                   <input type="email" id="l-email" placeholder='Enter your email' required />
                   {/* <i class="uil uil-envelope icon"></i> */}

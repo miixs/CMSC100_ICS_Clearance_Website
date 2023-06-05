@@ -144,7 +144,7 @@ export default function Form() {
       
   }
 
-  const getRequest = () => {
+  const getRequest = (e) => {
     fetch(`http://localhost:3001/get-my-request?snumber=${request.snumber}` )
       .then(response=>response.json())
       .then(body=>{
@@ -155,28 +155,9 @@ export default function Form() {
       })  
   }
 
-
-  // const closeRequest = (snumber) => {
-    
-  //   fetch("http://localhost:3001/close-request", {
-  //     method: "POST",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     }, 
-  //     body: JSON.stringify({snumber: snumber}),
-  //   })
-  //   .then(() => {
-        
-  //       getRequest();
-     
-  // })
-
-  // }
-
-
   useEffect(()=>{
     getRequest()
-  },[]);
+  },);
 
 
   const MyDoc = () => (<Document>
@@ -188,13 +169,13 @@ export default function Form() {
           <Text style={styles.subtitle}>Institute of Computer Science </Text>
         </View>
         <View style={styles.body}>
-          <Text style={styles.date}> date {"\n\n\n"}</Text>
+          <Text style={styles.date}> {request.date} {"\n\n\n"}</Text>
           <Text>
             This document certifies that {`${request.fname} ${request.mname} ${request.lname}`}({request.snumber}) has satisfied
             the clearance requirements of the institute. {"\n\n\n"}
           </Text>
           <Text>Verified: {"\n\n"}</Text>
-          <Text>Academic Adviser: Name of Academic adviser {"\n\n"}</Text>
+          <Text>Academic Adviser: {request.adviser} {"\n\n"}</Text>
           <Text>Clearance Officer: Name of clearance officer</Text>
         </View>
       </View>
