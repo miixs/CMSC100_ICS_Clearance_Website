@@ -2,17 +2,22 @@ import React from 'react'
 import './dashboard.css'
 
 export default function Dashboard() {
-    const moreInfo = JSON.parse(localStorage.getItem("moreInfo"));
+    const userType = localStorage.getItem("userType");
+    const fname = localStorage.getItem("fname")
+    const lname = localStorage.getItem("lname")
     return (
         <div className="dashboard">
             <div className='dashboard-container'>
                 <div className='wrapper'>
                     <div className='greeting'>
-                        <span>Good day, </span><span className='name'>{moreInfo.fname} {moreInfo.lname}!</span>
+                        <span>Good day, </span><span className='name'>{fname} {lname}!</span>
                     </div>
                     <div className='description-container'>
                         <span className="description">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            Welcome to the new Clearance Approval System of Institute of Computer Science! This system is a group project and will remain under development until further notice. To help us improve this, kindly report us if you encounter any problems such as errors and bugs.
+                            <br />
+                            <br />
+                            This system is currently being created by Jean Baldopeña, Darwin Calub, Marcel Luneza, and Aljon Novelo with the coordination of ICS.
                         </span>
                     </div>
 

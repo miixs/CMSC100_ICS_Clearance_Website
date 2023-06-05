@@ -101,17 +101,17 @@ export default function SignIn() {
                 {err}
                 <div class="input-field">
                   <input type="email" id="l-email" placeholder='Enter your email' required />
-                  <i class="uil uil-envelope icon"></i>
+                  {/* <i class="uil uil-envelope icon"></i> */}
                 </div>
                 <div class="input-field">
                   <input type="password" id="l-password" placeholder='Enter your password' required />
-
+{/* 
                   <i class="uil uil-lock icon" ></i>
-                  <i class="uil uil-eye-slash showHidePw"></i>
+                  <i class="uil uil-eye-slash showHidePw"></i> */}
                 </div>
-                <div className='forgot-password'>
+                {/* <div className='forgot-password'>
                   <a href='' className='forgot'>Forgot password?</a>
-                </div>
+                </div> */}
                 <div className='submit-button'>
                   <button onClick={logIn} className='submit'>Log In</button>
                 </div>

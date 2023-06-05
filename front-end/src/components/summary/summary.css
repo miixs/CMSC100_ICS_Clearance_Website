@@ -1,4 +1,4 @@
-.summary{
+/* .summary{
     justify-content: start;
     align-items: center;
     text-align: start;
@@ -12,7 +12,7 @@
 
     .summary-container{
         position: relative;
-        max-width: 1000px;
+        
         width: 100%;
         border-radius: 10px;
         justify-content: center;
@@ -37,10 +37,18 @@
         .table-container table{
             width: 100%;
             height: 100px;
+            
+        }
+
+        .table-container th{
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
         }
         
         .table-container td{
             text-align: center;
+            border: none;
 
             .close-button{
                 display: flex;
@@ -61,7 +69,17 @@
 
         }
         
-    
+        .close{
+            cursor: pointer;
+            background-color: #ed2400;
+            border-radius: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-left: 20px;
+            padding-right: 20px;
+            border: none; 
+            color: white;
+        }
     }
     
-}
+} */

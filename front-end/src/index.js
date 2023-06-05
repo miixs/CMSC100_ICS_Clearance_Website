@@ -25,6 +25,7 @@ import Form from "./components/form/Form";
 import Summary from "./components/summary/Summary";
 import Dashboard from "./components/dashboard/Dashboard";
 import NewAccounts from "./components/new_accounts/NewAccounts";
+import Approvers from "./approvers/Approvers";
 
 
 // Send a POST request to API to check if the user is logged in. Redirect the user to /dashboard if already logged in
@@ -79,10 +80,10 @@ const router = createBrowserRouter([
         path: "clearance-form",
         element: <Form />,
       },
-      {
-        path: "summary",
-        element: <Summary />,
-      },
+      // {
+      //   path: "summary",
+      //   element: <Summary />,
+      // },
 
 
       {
@@ -92,6 +93,10 @@ const router = createBrowserRouter([
       {
         path: "view-new-accounts",
         element: <NewAccounts />
+      },
+      {
+        path: "view-approver-accounts",
+        element: <Approvers />
       }
     ],
     loader: checkIfLoggedInOnDash

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./new_accounts.css";
+import {CloseOutlined} from '@mui/icons-material'
 
 function StudentDetail({ label, value }) {
     return (
@@ -126,7 +127,15 @@ export default function NewAccounts() {
 
     return (
         <>
-            <table>
+        <div className="new-account">  
+        <div className="new-account-title">
+        <span>New Accounts</span>
+        </div>
+        <div className="new-account-container">    
+            <div className="new-account-wrapper">
+                <div className="new-account-table">
+
+        <table>
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -142,16 +151,30 @@ export default function NewAccounts() {
                             <td>{newAccount.email}</td>
                             <td>{newAccount.snumber}</td>
                             <td>
-                                <button onClick={() => viewDetail(newAccount)}>Details</button>
+                                <button className = "details-button" onClick={() => viewDetail(newAccount)}>Details</button>
                             </td>
                         </tr>
                     ))}
                 </tbody>
-            </table>
+        </table>
+                </div>
+            </div>
+        </div>      
+        </div>
+
             {selectedAccount && (
                 <div className={`modal-overlay ${selectedAccount ? "active" : ""}`}>
                     <div className={`modal ${selectedAccount ? "active" : ""}`}>
+                    <div className='top-modal'>
+                    <div>
                         <h2>Student Details</h2>
+                      </div>
+                      
+                      <div>
+                        <CloseOutlined className='close-button' onClick={closeModal}/>
+                        
+                      </div>
+                  </div>
 
                         <div className="details-container">
                             <StudentDetail label="First Name" value={selectedAccount.fname} />
@@ -200,7 +223,7 @@ export default function NewAccounts() {
                         </div>
                         <div className="modal-buttons">
                             {!assignAdviserClicked && (
-                                <button className="assign-adviser" onClick={handleAssignAdviserClick}>
+                                <button className="assign-adviser" id = "assign-adviser" onClick={handleAssignAdviserClick}>
                                     Assign Adviser
                                 </button>
                             )}
@@ -214,9 +237,7 @@ export default function NewAccounts() {
                                         Approve Account
                                     </button>
                                     <button className="delete" onClick={() => deleteAccount(selectedAccount._id)}>Decline Account</button>
-                                    <button className="close" onClick={closeModal}>
-                                        Close
-                                    </button>
+                        
                                 </>
                             )}
                         </div>
