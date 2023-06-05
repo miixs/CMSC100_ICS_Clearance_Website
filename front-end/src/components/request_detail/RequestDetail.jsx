@@ -28,7 +28,6 @@ export default function RequestDetail() {
                     advApproved: request.advApproved,
                     cloApproved: true,
                     remark: request.remark,
-                    status: "Cleared",
                     step: 3
                 })
             })
@@ -36,7 +35,7 @@ export default function RequestDetail() {
             .then(body => {
                 if (body.success) {
                     alert("Approved");
-                    navigate("/approver-dashboard/view-requests")
+                    navigate("/approver-dashboard/view-requests");
                 }
                 else { alert("Error") }
             })
@@ -55,9 +54,7 @@ export default function RequestDetail() {
                     advApproved: true,
                     cloApproved: request.cloApproved,
                     remark: request.remark,
-                    step: 2,
-                    status: request.status,
-
+                    step: 2
                 })
             })
             .then(response => response.json())
@@ -85,7 +82,6 @@ export default function RequestDetail() {
                     cloApproved: false,
                     remark: in_remark,
                     step: 1,
-                    status: request.status
                 })
             })
             .then(response => response.json())
@@ -112,7 +108,6 @@ export default function RequestDetail() {
                     cloApproved: false,
                     remark: in_remark,
                     step: 1,
-                    status: request.status
                 })
             })
             .then(response => response.json())
