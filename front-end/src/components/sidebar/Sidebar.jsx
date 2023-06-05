@@ -64,14 +64,7 @@ export default function Sidebar() {
                                 <span>Create New Approver Account</span>
                             </li>
                         </Link>
-                        <Link to={'view-requests'} className='menu-link'>
-                            <li className='menu-list' >
 
-                                <ArticleOutlined className='icon-menu' />
-                                <span>View Requests</span>
-
-                            </li>
-                        </Link>
                         <Link to={'view-new-accounts'} className='menu-link'>
                             <li className='menu-list' >
 

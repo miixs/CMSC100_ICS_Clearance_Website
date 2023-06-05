@@ -19,6 +19,27 @@ export default function NewAccounts() {
     const [searchAdviser, setSearchAdviser] = useState("");
     const [selectedAccount, setSelectedAccount] = useState(null);
     const [assignAdviserClicked, setAssignAdviserClicked] = useState(false);
+    const [order, setOrder] = useState("ASC");
+    const [isSortByA, setSortByA] = useState(false);
+    
+    const sorting=(col)=>{
+        if(order === "ASC"){
+            const sorted = [...newAccounts].sort((a,b)=>
+                a[col].toLowerCase() > b[col].toLowerCase()? 1: -1
+            );
+            setNewAccounts(sorted);
+            setOrder("DSC");
+            setSortByA(true);
+        }
+        if(order === "DSC"){
+            const sorted = [...newAccounts].sort((a,b)=>
+                a[col].toLowerCase() < b[col].toLowerCase()? 1: -1
+            );
+            setNewAccounts(sorted);
+            setOrder("ASC");
+            setSortByA(false);
+        }
+    }
 
     useEffect(() => {
         fetch("http://localhost:3001/get-new-accounts")
@@ -129,18 +150,27 @@ export default function NewAccounts() {
         <>
         <div className="new-account">  
         <div className="new-account-title">
-        <span>New Accounts</span>
+            <div className="container">
+                <div>
+                    <span>New Accounts</span>
+                </div>
+                <div >
+                    <span className="sort-by" onClick={()=>sorting("lname")}>Sort by {isSortByA? "Descending" : "Ascending"}</span>
+                </div>
+                
+            </div>
+        
         </div>
         <div className="new-account-container">    
             <div className="new-account-wrapper">
                 <div className="new-account-table">
-
+     
         <table>
                 <thead>
                     <tr>
                         <th>Name</th>
-                        <th>Email</th>
-                        <th>Student Number</th>
+                        <th >Email</th>
+                        <th >Student Number</th>
                         <th>Actions</th>
                     </tr>
                 </thead>

@@ -133,6 +133,19 @@ td {
     margin: 10px 0px;
 }
 
+.approver-account-title .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+
+    .sort-by{
+        font-size: 14px;
+        font-weight:500;
+        cursor: pointer;
+    }
+}
+
 .approver-account-title span{
     padding-bottom: 10px;
     font-size: 25px;
@@ -241,4 +254,5 @@ td {
 .top-modal .close-button{
     cursor: pointer;
 }
+
 

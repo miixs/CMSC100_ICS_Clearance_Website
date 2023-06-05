@@ -20,12 +20,33 @@ export default function Approvers() {
   const [fname, setFname]  = useState('');
   const [mname, setMname]  = useState('');
   const [lname, setLname]  = useState('');
+  const [order, setOrder] = useState("ASC");
+  const [isSortByA, setSortByA] = useState(false);
   // const [updateApprover, setUpdateApprover] = useState({
   //   fname: moreInfo.fname,
   //   mname: moreInfo.mname,
   //   lname: moreInfo.lname,
   //   cOfficer: moreInfo.cOfficer
   // });
+
+  const sorting=(col)=>{
+    if(order === "ASC"){
+        const sorted = [...approvers].sort((a,b)=>
+            a[col].toLowerCase() > b[col].toLowerCase()? 1: -1
+        );
+        setApprovers(sorted);
+        setOrder("DSC");
+        setSortByA(true);
+    }
+    if(order === "DSC"){
+        const sorted = [...approvers].sort((a,b)=>
+            a[col].toLowerCase() < b[col].toLowerCase()? 1: -1
+        );
+        setApprovers(sorted);
+        setOrder("ASC");
+        setSortByA(false);
+    }
+}
 
   const handleFname = (e)=>{
     if(e.target.value === undefined){
@@ -134,9 +155,15 @@ export default function Approvers() {
      <div className="view-approvers">
       <div className='apporver-account'>
         <div className='approver-account-title'>
-          <span>
-            Approver Accounts
-          </span>
+              <div className="container">
+                <div>
+                    <span>Approver Accounts</span>
+                </div>
+                <div>
+                    <span className="sort-by" onClick={()=>sorting("lname")}>Sort by {isSortByA? "Descending" : "Ascending"}</span>
+                </div>
+                
+            </div>
         <div className = "approver-account-container">
           <div className="approver-account-wrapper">
             <div className='table-container'>

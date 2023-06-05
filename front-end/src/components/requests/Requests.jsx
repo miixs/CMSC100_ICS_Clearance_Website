@@ -18,6 +18,7 @@ export default function Requests() {
     const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     const steps = [1, 2];
     const statuses = ["Approved", "Rejected", "Pending"];
+    
 
 
     useEffect(() => {
