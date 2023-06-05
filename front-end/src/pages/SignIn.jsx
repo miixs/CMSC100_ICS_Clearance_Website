@@ -8,15 +8,17 @@ import Cookies from 'universal-cookie';
 
 export default function SignIn() {
   const navigate = useNavigate();
-  const [err,setErr] = useState(<></>);
+  const [err, setErr] = useState(<></>);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   //redirect when login is successful
   useEffect(() => {
     if (isLoggedIn) {
       navigate("/home")
-      //IF APPROVER USER
-      //navigate("/approver-dashboard")
+
+      if (JSON.parse(localStorage.getItem("moreInfo")).cOfficer != null) {
+        navigate("/approver-dashboard");
+      }
     }
   }, [isLoggedIn, navigate])
 
@@ -53,9 +55,10 @@ export default function SignIn() {
           localStorage.setItem("userType", body.type);
           localStorage.setItem("moreInfo", JSON.stringify(body.moreInfo));
 
+
         } else {
-           setErr(()=>{
-            switch(body.err) {
+          setErr(() => {
+            switch (body.err) {
               case "not exist":
                 return (
                   <div className="error-message">
@@ -75,13 +78,13 @@ export default function SignIn() {
                   </div>
                 );
               default:      // what
-              return (
-                <div className="error-message">
-                  what
-                </div>
-              );
+                return (
+                  <div className="error-message">
+                    what
+                  </div>
+                );
             }
-           });
+          });
         }
       });
 
