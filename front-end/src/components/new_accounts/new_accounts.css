@@ -169,3 +169,27 @@ td {
     text-align: center;
     border: none;
 }
+
+.details-button{
+    cursor: pointer;
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    border: none; 
+    color: white;
+}
+
+.modal-buttons button{
+    cursor: pointer;
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    border: none; 
+    color: white;
+}

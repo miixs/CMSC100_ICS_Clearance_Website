@@ -59,28 +59,28 @@ export default function SignUp() {
           <form id="sign-up">
             <div class="input-field">
               <input type="text" id= "s-fname" placeholder='Enter your first name' />
-              <i class = "uil uil-user icon"></i>
+              {/* <i class = "uil uil-user icon"></i> */}
             </div>
             <div class="input-field">
               <input type="text" id= "s-mname" placeholder='Enter your middle name' required/>
-              <i class = "uil uil-user icon"></i>
+              {/* <i class = "uil uil-user icon"></i> */}
             </div>
             <div class="input-field">
               <input type="text" id= "s-lname" placeholder='Enter your last name' required/>
-              <i class = "uil uil-user icon"></i>
+              {/* <i class = "uil uil-user icon"></i> */}
             </div>
             <div class="input-field">
               <input type="text" id= "s-snumber" placeholder='Enter your student no.' required/>
-              <i class = "uil uil-user-square icon"></i>
+              {/* <i class = "uil uil-user-square icon"></i> */}
             </div>
             <div class="input-field">
               <input type="email" id= "s-email" placeholder='Enter your email' required/>
-              <i class = "uil uil-envelope icon"></i>
+              {/* <i class = "uil uil-envelope icon"></i> */}
             </div>
             <div class = "input-field">
               <input type="password" id = "s-password" placeholder = 'Create a password'required/>
-              <i class = "uil uil-lock icon" ></i>
-              <i class = "uil uil-eye-slash showHidePw"></i>
+              {/* <i class = "uil uil-lock icon" ></i> */}
+              {/* <i class = "uil uil-eye-slash showHidePw"></i> */}
             </div>
         
             <div className='register-button'>

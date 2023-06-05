@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import "./approver.css"
-
+import {CloseOutlined} from '@mui/icons-material'
 
 // function ApproverDetail({ label, value }) {
 //   return (
@@ -115,6 +115,10 @@ export default function Approvers() {
   };
 
 
+  const closeModal = () => {
+    setOpen(false);
+  }
+
 
   const viewDetail = (approver) => {
     setSelectedAccount(approver);
@@ -141,6 +145,7 @@ export default function Approvers() {
                   <tr>
                       <th>Name</th>
                       <th>Email</th>
+                      <th>Role</th>
                       <th>Actions</th>
                       <th></th>
                   </tr>
@@ -151,7 +156,7 @@ export default function Approvers() {
                       <tr key={approver.id}>
                           <td>{approver.fname} {approver.mname} {approver.lname}</td>
                           <td>{approver.email}</td>
-                          
+                          <td>{approver.cOfficer? "Clearance Officer" : "Adviser"} </td>
                           <td>
                             <div className='button-container'>
                               <div>
@@ -179,11 +184,22 @@ export default function Approvers() {
 
         </div>
         
-        {selectedAccount && (
+        {isOpen && (selectedAccount && (
     
                 <div className={`modal-overlay ${selectedAccount ? "active" : ""}`}>
                 <div className={`modal ${selectedAccount ? "active" : ""}`}>
-                    <h2>Edit Approver</h2>
+                  <div className='top-modal'>
+                    <div>
+                        <h2>Edit Approver</h2>
+                      </div>
+                      
+                      <div>
+                        <CloseOutlined className='close-button' onClick={closeModal}/>
+                        
+                      </div>
+                  </div>
+          
+                    
 
 
                     <form onSubmit={updateApprover}>
@@ -214,7 +230,7 @@ export default function Approvers() {
                     <div className="modal-buttons">
                           <button  className="edit-approver"  >
                               Edit Approver
-                          </button>
+                      </button>
           
 
                     </div>
@@ -226,7 +242,7 @@ export default function Approvers() {
             
         )
 
-        }
+        )}
       {/* <div className='view-approvers'>
       <div className="approver-account"> 
      

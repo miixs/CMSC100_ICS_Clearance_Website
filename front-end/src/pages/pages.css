@@ -130,6 +130,7 @@
     padding: 0 35px;
     border: none;
     outline: none;
+    background-color: rgba(255, 255, 255, 0);
     border-bottom: 2px solid #ccc;
     font-size: 16px;
     transition: all 0.2s ease;
@@ -379,3 +380,11 @@
     }
 }
 
+.change-role-button{
+    cursor: pointer;
+    color: #00ACED
+}
+
+.container-approver-registration{
+
+}

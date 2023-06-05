@@ -208,7 +208,7 @@ td {
 .input-field input {
     position: absolute;
     height: 60%;
-    width: 80%;
+    width: 95%;
     padding: 0 10px;
     border: none;
     outline: none;
@@ -220,3 +220,25 @@ td {
 .input-field input:is(:focus, :valid) {
     border-bottom-color: #00ACED;
 }
+
+.edit-approver{
+    cursor: pointer;
+    background-color: #00ACED;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    border: none; 
+    color: white;
+}
+
+.top-modal{
+    display: flex;
+    justify-content: space-between;
+}
+
+.top-modal .close-button{
+    cursor: pointer;
+}
+
