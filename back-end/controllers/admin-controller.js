@@ -21,35 +21,17 @@ const getAdvisers = async (req, res) => {
 };
 
 // POST update-approver
-// const updateApprover = async (req, res) => {
-
-//   const {fname, mname, lname, email} = req.body;
-
-//   const account = await Approver.findOne({email});
-//   if(!account) return res.send({success:false});
-  
-//     account.fname = fname;
-//     account.mname = mname;
-//     account.lname =  lname;
-   
-//   const updated = await account.save();
-//   res.send({ success: true, account: updated });
-// };
 const updateApprover = async (req, res) => {
-  const {fname, mname, lname, email} = req.body;
 
-  const account = await Approver.findOne({email});
-  if(!account) return res.send({success: false});
-
-  account.fname = fname;
-  account.mname = mname; 
-  account.lname = lname;
-
-  const updatedAccount = await account.save();
-  res.send({success: true, request: updatedAccount})
+  const newApprover = new Approver({
+    fname: req.body.fname,
+    mname: req.body.mname,
+    lname: req.body.lname,
+    cOfficer: req.body.cOfficer,
+  });
+  const result = await newApprover.save();
+  res.send({ success: true, request: updatedRequest });
 };
-
-
 
 // GET find-approver-by-name
 const findApproverByName = async (req, res) => {
@@ -59,9 +41,9 @@ const findApproverByName = async (req, res) => {
 
 // POST delete-approver
 const deleteApprover = async (req, res) => {
-  const { email } = req.body;
+  const { code } = req.body;
 
-  const result = await Approver.deleteOne({ email });
+  const result = await Approver.deleteOne({ code });
 
   if (result.deletedCount == 1) res.send({ success: true });
   else res.send({ success: false });

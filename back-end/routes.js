@@ -12,7 +12,6 @@ const setUpRoutes = (app) => {
   app.post("/close-request", closeRequest);
   app.post("/delete-approver", deleteApprover);
   app.post("/update-approver", updateApprover);
-
   app.get("find-approver-by-name", findApproverByName);
   app.get("/approvers", getApprovers);
   app.get("/get-new-accounts", getNewAccounts);
