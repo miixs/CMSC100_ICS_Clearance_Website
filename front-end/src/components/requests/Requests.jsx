@@ -16,7 +16,7 @@ export default function Requests() {
     const currentYear = new Date().getFullYear();
     const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
     const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-    const steps = Array.from({ length: 6 }, (_, index) => index + 1);
+    const steps = [1, 2];
     const statuses = ["Approved", "Rejected", "Pending"];
 
     useEffect(() => {
