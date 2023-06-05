@@ -80,6 +80,14 @@ export default function Sidebar() {
 
                             </li>
                         </Link>
+                        <Link to={'view-approver-accounts'} className='menu-link'>
+                            <li className='menu-list' >
+
+                                <ArticleOutlined className='icon-menu' />
+                                <span>View Approver Accounts</span>
+
+                            </li>
+                        </Link>
                     </>
                 );
 

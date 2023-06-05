@@ -154,17 +154,18 @@ td {
     justify-content: start;
     align-items: center;
 
-    .new-account-table table{
-        width: 100%;
-        height: 100px;
-            
-    }
+
 
  
             
 }
-.thead th{
-    font-size: 10px;
-    font-weight: 600;
+
+.new-account-table table{
+    width: 100%;
+    height: 100px;
+        
+}
+.new-account-table td{
+    text-align: center;
     border: none;
 }
