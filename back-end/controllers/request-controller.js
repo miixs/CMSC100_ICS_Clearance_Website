@@ -28,7 +28,7 @@ const createRequest = async (req, res) => {
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
-  const { snumber, advApproved, cloApproved, remark, step } = req.body;
+  const { snumber, advApproved, cloApproved, remark, step, status } = req.body;
 
   const request = await Request.findOne({ snumber });
   if (!request) return res.send({ success: false });
@@ -37,9 +37,20 @@ const updateRequestStatus = async (req, res) => {
   request.cloApproved = cloApproved;
   request.remark = remark;
   request.step = step;
+  request.status = status;
 
   const updatedRequest = await request.save();
   res.send({ success: true, request: updatedRequest });
+};
+
+//POST delete-request
+const closeRequest = async (req, res) => {
+  const { snumber } = req.body;
+
+  const result = await Request.deleteOne({ snumber });
+
+  if (result.deletedCount == 1) res.send({ success: true });
+  else res.send({ success: false });
 };
 
 // GET request by using student number
@@ -51,6 +62,7 @@ const getRequestByStdNum = async (req, res) => {
 export {
   getRequests,
   updateRequestStatus,
+  closeRequest,
   getRequestByStdNum,
   createRequest,
 };
