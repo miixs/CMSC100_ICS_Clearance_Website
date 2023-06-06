@@ -13,9 +13,10 @@ export default function Requests() {
     const [searchBy, setSearchBy] = useState("Name");
     const [filterBy, setFilterBy] = useState("");
     const [filterByValue, setFilterByValue] = useState("");
+    // const [approverName, setApproverName] = useState("");
     const currentYear = new Date().getFullYear();
     const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
-    const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    const initials = Array.from("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     const steps = [1, 2];
     const statuses = ["Open", "Pending"];
 
@@ -117,6 +118,7 @@ export default function Requests() {
                     </div>
 
                     {(() => {
+
                         let array = [];
                         switch (filterBy) {
                             case 'date':
@@ -159,16 +161,32 @@ export default function Requests() {
                     let name = "";
                     let isClo = JSON.parse(localStorage.getItem("moreInfo")).cOfficer;
 
-
                     return requests.map((request, index) => {
+                        // console.log(typeof (request.adviser));
+                        // async function getApproverName() {
+                        //     try {
+                        //         await fetch(`http://localhost:3001//find-approver-by-id?id=${request.adviser}`)
+                        //             .then(response => response.json())
+                        //             .then(body => {
+                        //                 setApproverName(body)
+                        //             });
+                        //     }
+                        //     catch (err) {
+                        //         return ('Error', err);
+                        //     }
+                        // };
+
+                        // let approverName = getApproverName();
                         name = `${request.fname} ${request.mname} ${request.lname}`;
+                        // console.log(name);
+                        // console.log(approverName);
                         switch (filterBy) {
                             case 'date':
                                 additional_bool = request.date.includes(`${filterByValue}-`);
                                 break;
 
                             case 'adviser':
-                                additional_bool = request.adviser.toUpperCase().startsWith(`${filterByValue}`);
+                                additional_bool = request.adviser.startsWith(`${filterByValue.toUpperCase()}`);
                                 break;
 
                             case 'step':

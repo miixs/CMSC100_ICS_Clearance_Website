@@ -18,8 +18,8 @@ const setUpRoutes = (app) => {
   app.get("/approvers", getApprovers);
   app.get("/get-new-accounts", getNewAccounts);
   app.post("/update-student-adviser", updateNewAccount);
-  app.post("/delete-new-account", deleteAccount)
-  app.get("/get-advisers", getAdvisers)
+  app.post("/delete-new-account", deleteAccount);
+  app.get("/get-advisers", getAdvisers);
   app.post("/signup", signUp);
   app.post("/login", login);
   app.post("/checkifloggedin", checkIfLoggedIn);
