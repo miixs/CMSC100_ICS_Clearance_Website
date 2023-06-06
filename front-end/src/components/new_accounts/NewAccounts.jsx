@@ -214,7 +214,7 @@ export default function NewAccounts() {
                             <StudentDetail label="Email" value={selectedAccount.email} />
                             {assignAdviserClicked && (
                                 <div className="adviser-list">
-                                    <h4>Adviser</h4>
+                                    <h4>Select Adviser</h4>
                                     <div className="search-bar">
                                         <input
                                             type="text"

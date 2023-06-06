@@ -69,7 +69,7 @@ export default function Sidebar() {
                             <li className='menu-list' >
 
                                 <ArticleOutlined className='icon-menu' />
-                                <span>View New Accounts</span>
+                                <span>View New Student Accounts</span>
 
                             </li>
                         </Link>

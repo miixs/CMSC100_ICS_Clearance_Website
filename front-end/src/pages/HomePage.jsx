@@ -12,7 +12,7 @@ export default function HomePage() {
 
     // Send a POST request to API to check if the user is logged in. Redirect the user back to / if not logged in
     const checkIfRedirect = async () => {
-      const adminCan = ["approver-create"];
+      const adminCan = ["approver-create", "view-new-accounts", "view-approver-accounts"];
       const studentCan = ["summary", "clearance-form"];
       const approverCan = ["view-requests"];
 

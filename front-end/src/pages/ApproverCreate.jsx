@@ -48,7 +48,7 @@ export default function AppproverCreate() {
           <div className='auth-form-container-wrapper'>
             <div className='auth-form-container-form'>
               <div class="form-login">
-                <span class="title">Sign Up</span>
+                <span class="title">Create Approver Account</span>
                 <form id="sign-up">
                   <div class="input-field">
                     <input type="text" id="s-fname" placeholder='Enter your first name' />
