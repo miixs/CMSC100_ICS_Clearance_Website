@@ -11,11 +11,8 @@ export default function Navbar() {
 
     function logout() {
         const cookies = new Cookies();
-        cookies.remove("authToken");
-          
-        localStorage.removeItem("userType");
+        cookies.remove("authToken");    
         localStorage.removeItem("moreInfo");
-
         navigate("/sign-in");
 
     }
@@ -28,7 +25,7 @@ export default function Navbar() {
                 <div className='items'>
                     <div className='item'>
                         <AccountCircleOutlined className='icon' />
-                        <span>{moreInfo? moreInfo.fname: ""}</span>
+                        <span>{moreInfo? moreInfo.fname : null}</span>
                     </div>
                     <div className='item'>
                         <button onClick={logout}>

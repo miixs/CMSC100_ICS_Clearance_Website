@@ -41,41 +41,10 @@ const styles = StyleSheet.create({
 });
 
 export default function Form() {
-  // const [showButtons, setShowButtons] = useState(false);
-  // const [showFirstInput, setShowFirstInput] = useState(false);
-  // const [showSecondInput, setShowSecondInput] = useState(false);
 
-  // const handleGraduatingButtonClick = () =>{
-  //   setShowButtons(true);
-  //   setShowFirstInput(false);
-  //   setShowSecondInput(false);
-  // }
-
-  // const handleGraduatingButtonUnClick = () =>{
-  //   setShowButtons(false);
-  //   setShowSecondInput(false);
-  //   setShowFirstInput(false);
-  // }
-
-  // const handleFirstInput = () =>{
-  //   setShowFirstInput(true);
-  //   setShowButtons(false);
-  //   setShowSecondInput(false);
-    
-  // }
-
-  // const handleSecondInput = () =>{
-  //   setShowFirstInput(false);
-  //   setShowButtons(false);
-  //   setShowSecondInput(true);
-    
-  // }  
 
   const moreInfo = JSON.parse(localStorage.getItem("moreInfo"));
   
-  // const [date, setDate] = useState('');
-  // const [remarks, setRemarks] = useState('');
-  // const [status, setStatus] = useState('');
   const[close, setClose] = useState(false);
 
   const [modalState, setModalState] = useState('hide'); 
