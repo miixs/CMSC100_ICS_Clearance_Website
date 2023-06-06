@@ -8,6 +8,8 @@ export default function Navbar() {
   const moreInfo = JSON.parse(localStorage.getItem('moreInfo'));
   const navigate = useNavigate();
 
+
+  console.log('moreInfo:', moreInfo);
   function logout() {
     const cookies = new Cookies();
     cookies.remove('authToken');
@@ -22,12 +24,12 @@ export default function Navbar() {
           <span>CAS</span>
         </div>
         <div className="items">
-          {moreInfo && (
+          {moreInfo !== null && moreInfo.fname != null? (
             <div className="item">
               <AccountCircleOutlined className="icon" />
               <span>{moreInfo.fname}</span>
             </div>
-          )}
+          ) : null}
           <div className="item">
             <button onClick={logout}>
               <div>
