@@ -59,7 +59,7 @@ const findApproverByName = async (req, res) => {
 
 const findApproverById = async (req, res) => {
   const approver = await Approver.findOne({ id: req.query.id });
-  res.send(approver);
+  res.send(approver.fname);
 };
 
 // POST delete-approver
