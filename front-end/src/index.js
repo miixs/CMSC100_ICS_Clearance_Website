@@ -51,16 +51,16 @@ const checkIfLoggedInOnDash = async () => {
   const res = await fetch("http://localhost:3001/checkifloggedin",
     {
       method: "POST",
-      credentials: "include" 
+      credentials: "include"
     });
 
 
   const payload = await res.json();
-    if (payload.isLoggedIn) {
-      return true
-    } else {
-      return redirect("/sign-in")
-    }
+  if (payload.isLoggedIn) {
+    return true
+  } else {
+    return redirect("/sign-in")
+  }
 }
 
 

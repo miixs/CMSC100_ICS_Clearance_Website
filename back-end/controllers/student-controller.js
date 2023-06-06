@@ -17,7 +17,7 @@ const getStudents = async (req, res) => {
 
 // GET get-request
 const getRequests = async (req, res) => {
-  const requests = await Request.find({});
+  const requests = await Request.find({ step: { $lte: 2 } });
   res.send(requests);
 };
 
