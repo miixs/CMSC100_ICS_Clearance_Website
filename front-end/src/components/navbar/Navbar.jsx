@@ -25,7 +25,7 @@ export default function Navbar() {
           {moreInfo && (
             <div className="item">
               <AccountCircleOutlined className="icon" />
-              <span>{moreInfo.fname}</span>
+              <span>{moreInfo? moreInfo.fname: ''}</span>
             </div>
           )}
           <div className="item">
