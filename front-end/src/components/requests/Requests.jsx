@@ -17,8 +17,8 @@ export default function Requests() {
     const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
     const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     const steps = [1, 2];
-    const statuses = ["Approved", "Rejected", "Pending"];
-    
+    const statuses = ["Open", "Pending"];
+
 
 
     useEffect(() => {
@@ -157,6 +157,8 @@ export default function Requests() {
                 {(() => {
                     let additional_bool = true;
                     let name = "";
+                    let isClo = JSON.parse(localStorage.getItem("moreInfo")).cOfficer;
+
 
                     return requests.map((request, index) => {
                         name = `${request.fname} ${request.mname} ${request.lname}`;
@@ -182,7 +184,7 @@ export default function Requests() {
                         }
 
                         return ((searchBy === "Student number") ?
-                            (search.test(request.snumber) && additional_bool ?
+                            (search.test(request.snumber) && additional_bool && (isClo ? true : request.step == 1) ?
                                 <div key={index} className="list-tile">
                                     <div className="leading">
                                         <FaUserAlt color="#006989" size="30px" />
@@ -196,7 +198,7 @@ export default function Requests() {
                                     </div>
                                 </div> :
                                 <div></div>) :
-                            (search.test(name) && additional_bool ?
+                            (search.test(name) && additional_bool && (isClo ? true : request.step == 1) ?
                                 <div key={index} className="list-tile">
                                     <div className="leading">
                                         <FaUserAlt color="#006989" size="30px" />

@@ -17,7 +17,7 @@ const getStudents = async (req, res) => {
 
 // GET get-request
 const getRequests = async (req, res) => {
-  const requests = await Request.find({});
+  const requests = await Request.find({ step: { $lte: 2 } });
   res.send(requests);
 };
 
@@ -38,7 +38,7 @@ const createRequest = async (req, res) => {
 
 // POST update-request (update status)
 const updateRequestStatus = async (req, res) => {
-  const { snumber, advApproved, cloApproved, remark, step } = req.body;
+  const { snumber, advApproved, cloApproved, remark, step, status } = req.body;
 
   const request = await Request.findOne({ snumber });
   if (!request) return res.send({ success: false });
@@ -47,6 +47,7 @@ const updateRequestStatus = async (req, res) => {
   request.cloApproved = cloApproved;
   request.remark = remark;
   request.step = step;
+  request.status = status;
 
   const updatedRequest = await request.save();
   res.send({ success: true, request: updatedRequest });

@@ -13,7 +13,7 @@ export default function RequestDetail() {
     let { name } = useParams();
     const location = useLocation();
     const request = location.state.request;
-    const [in_remark, setIn_remark] = useState("");
+    const [in_remark, setIn_remark] = useState("None");
     const navigate = useNavigate();
 
     const handleAcceptClo = () => {
@@ -56,7 +56,7 @@ export default function RequestDetail() {
                     cloApproved: request.cloApproved,
                     remark: request.remark,
                     step: 2,
-                    status: request.status,
+                    status: "Pending",
 
                 })
             })
@@ -85,7 +85,7 @@ export default function RequestDetail() {
                     cloApproved: false,
                     remark: in_remark,
                     step: 1,
-                    status: request.status
+                    status: "Open"
                 })
             })
             .then(response => response.json())
@@ -112,7 +112,7 @@ export default function RequestDetail() {
                     cloApproved: false,
                     remark: in_remark,
                     step: 1,
-                    status: request.status
+                    status: "Open"
                 })
             })
             .then(response => response.json())

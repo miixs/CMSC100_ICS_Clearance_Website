@@ -27,26 +27,26 @@ const getAdvisers = async (req, res) => {
 
 //   const account = await Approver.findOne({email});
 //   if(!account) return res.send({success:false});
-  
+
 //     account.fname = fname;
 //     account.mname = mname;
 //     account.lname =  lname;
-   
+
 //   const updated = await account.save();
 //   res.send({ success: true, account: updated });
 // };
 const updateApprover = async (req, res) => {
-  const {fname, mname, lname, email} = req.body;
+  const { fname, mname, lname, email } = req.body;
 
-  const account = await Approver.findOne({email});
-  if(!account) return res.send({success: false});
+  const account = await Approver.findOne({ email });
+  if (!account) return res.send({ success: false });
 
   account.fname = fname;
-  account.mname = mname; 
+  account.mname = mname;
   account.lname = lname;
 
   const updatedAccount = await account.save();
-  res.send({success: true, request: updatedAccount})
+  res.send({ success: true, request: updatedAccount })
 };
 
 
@@ -55,6 +55,11 @@ const updateApprover = async (req, res) => {
 const findApproverByName = async (req, res) => {
   const myRequest = await Approver.findOne({ fname: req.query.fname });
   res.send(myRequest);
+};
+
+const findApproverById = async (req, res) => {
+  const approver = await Approver.findOne({ id: req.query.id });
+  res.send(approver.fname);
 };
 
 // POST delete-approver
@@ -111,6 +116,7 @@ export {
   deleteApprover,
   updateApprover,
   findApproverByName,
+  findApproverById,
   getApprovers,
   getNewAccounts,
   getAdvisers,
