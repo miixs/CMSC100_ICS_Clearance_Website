@@ -49,7 +49,7 @@ export default function Form() {
 
   const [modalState, setModalState] = useState('hide');
   const [githubLink, setGithubLink] = useState('');
-  const [request, setRequest] = useState({
+  const [request, setRequest] = useState(moreInfo? {
     fname: moreInfo.fname,
     mname: moreInfo.mname,
     lname: moreInfo.lname,
@@ -57,7 +57,7 @@ export default function Form() {
     email: moreInfo.email,
     adviser: moreInfo.adviser,
     step: 1
-  });
+  }: {});
 
   function handleLink(e) {
     setGithubLink(e.target.value);
