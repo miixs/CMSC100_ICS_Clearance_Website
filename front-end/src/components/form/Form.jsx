@@ -296,14 +296,16 @@ export default function Form() {
                 <tbody>
                   
                 
-                  {close? null :
+                  {close? null:
                     <tr>
-                            <td>{request.date}</td>
-                            <td>{request.remark}</td>
-                            <td>{request.status}</td>
-                        
-                            <td><button onClick={()=>handleClose(request.snumber)} className='close' >Close</button></td>
-                            
+                      {request.date == undefined? null: 
+                      <>
+                        <td>{request.date}</td>
+                        <td>{request.remark}</td>
+                        <td>{request.status}</td>
+                        <td><button onClick={()=>handleClose(request.snumber)} className='close' >Close</button></td>
+                      </>
+                    }
                      </tr> 
                   }
             
