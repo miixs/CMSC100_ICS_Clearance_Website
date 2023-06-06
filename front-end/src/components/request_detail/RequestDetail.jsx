@@ -13,7 +13,7 @@ export default function RequestDetail() {
     let { name } = useParams();
     const location = useLocation();
     const request = location.state.request;
-    const [in_remark, setIn_remark] = useState("");
+    const [in_remark, setIn_remark] = useState("None");
     const navigate = useNavigate();
 
     const handleAcceptClo = () => {
