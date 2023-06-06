@@ -76,6 +76,8 @@ export default function Form() {
   // const [date, setDate] = useState('');
   // const [remarks, setRemarks] = useState('');
   // const [status, setStatus] = useState('');
+  const[close, setClose] = useState(false);
+
   const [modalState, setModalState] = useState('hide'); 
   const[githubLink,setGithubLink] = useState('');
   const[request, setRequest] = useState({
@@ -110,7 +112,8 @@ export default function Form() {
     .then(()=>{
       getRequest();
     })
-  
+    
+    setClose(true);
 
   }
 
@@ -140,7 +143,7 @@ export default function Form() {
         else alert(`Error: ${body.err}`);
       })
       
-      
+ 
       
   }
 
@@ -292,16 +295,19 @@ export default function Form() {
 
                 <tbody>
                   
-                <tr>
-                    <td>{request.date}</td>
-                    <td>{request.remark}</td>
-                    <td>{request.status}</td>
-                    {request.snumber !== moreInfo.snumber?
-                    <td><button disabled className='close' >Close</button></td>
-                    :
-                    <td><button onClick={()=>handleClose(request.snumber)} className='close' >Close</button></td>
-                    }
-                   </tr> 
+                
+                  {close? null :
+                    <tr>
+                            <td>{request.date}</td>
+                            <td>{request.remark}</td>
+                            <td>{request.status}</td>
+                        
+                            <td><button onClick={()=>handleClose(request.snumber)} className='close' >Close</button></td>
+                            
+                     </tr> 
+                  }
+            
+                  
                 </tbody>
                 
             </table>
