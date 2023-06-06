@@ -5,12 +5,41 @@ import './pages.css'
 
 export default function AppproverCreate() {
   const [cOfficer, setCOfficer] = useState(false);
+  const [fnameError, setFnameError] = useState('');
+  const [lnameError, setLnameError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+  function handleInputChange(event) {
+    const { id, value } = event.target;
+
+    switch (id) {
+      case 's-fname':
+        setFnameError(value ? '' : 'First name is required');
+        break;
+      case 's-lname':
+        setLnameError(value ? '' : 'Last name is required');
+        break;
+      case 's-email':
+        setEmailError(
+          value ? (value.endsWith('@up.edu.ph') ? '' : 'Invalid email format') : 'Email is required'
+        );
+        break;
+      case 's-password':
+        setPasswordError(value ? '' : 'Password is required');
+        break;
+      default:
+        break;
+    }
+  }
 
   function signUp(e) {
     e.preventDefault();
 
 
-    // form validation goes here 
+    if (!validateFields()) {
+      return;
+    } 
 
     fetch("http://localhost:3001/signup",
       {
@@ -34,11 +63,23 @@ export default function AppproverCreate() {
         if (body.success) {
           alert("Successfully sign up!")
         }
-        else { alert("fail: " + body.err) }
+        else { alert("Sign up failed" ) }
       })
 
   }
+  function validateFields() {
+    const fname = document.getElementById('s-fname').value;
+    const lname = document.getElementById('s-lname').value;
+    const email = document.getElementById('s-email').value;
+    const password = document.getElementById('s-password').value;
 
+    setFnameError(fname ? '' : 'First name is required');
+    setLnameError(lname ? '' : 'Last name is required');
+    setEmailError(email ? (email.endsWith('@up.edu.ph') ? '' : 'Invalid email format') : 'Email is required');
+    setPasswordError(password ? '' : 'Password is required');
+
+    return fname && lname && email && password && email.endsWith('@up.edu.ph');
+  }
 
 
   return (
@@ -51,26 +92,36 @@ export default function AppproverCreate() {
                 <span class="title">Sign Up</span>
                 <form id="sign-up">
                   <div class="input-field">
-                    <input type="text" id="s-fname" placeholder='Enter your first name' />
-                    {/* <i class = "uil uil-user icon"></i> */}
+                    <input type="text" id="s-fname" placeholder='Enter your first name' onChange={handleInputChange} required/>
+                 
+                  </div>
+                  <div className='validator'>
+                    {fnameError && <span className="input-error">{fnameError}</span>}
                   </div>
                   <div class="input-field">
-                    <input type="text" id="s-mname" placeholder='Enter your middle name' required />
-                    {/* <i class = "uil uil-user icon"></i> */}
+                    <input type="text" id="s-mname" placeholder='Enter your middle name'  onChange={handleInputChange} required />
                   </div>
                   <div class="input-field">
-                    <input type="text" id="s-lname" placeholder='Enter your last name' required />
-                    {/* <i class = "uil uil-user icon"></i> */}
+                    <input type="text" id="s-lname" placeholder='Enter your last name'  onChange={handleInputChange} required />
+
+                  </div>
+                  <div className="validator">
+                    {lnameError && <span className="input-error">{lnameError}</span>}
                   </div>
                   <div class="input-field">
-                    <input type="email" id="s-email" placeholder='Enter your email' required />
-                    {/* <i class = "uil uil-envelope icon"></i> */}
+                    <input type="email" id="s-email" placeholder='Enter your email'  onChange={handleInputChange} required />
+                  </div>
+                  <div className="validator">
+                    {emailError && <span className="input-error">{emailError}</span>}
                   </div>
                   <div class="input-field">
-                    <input type="password" id="s-password" placeholder='Create a password' required />
-                    {/* <i class = "uil uil-lock icon" ></i>
-              <i class = "uil uil-eye-slash showHidePw"></i> */}
+                    <input type="password" id="s-password" placeholder='Create a password' onChange={handleInputChange} required />
+
                   </div>
+                <div className="validator">
+                  {passwordError && <span className="input-error">{passwordError}</span>}
+                </div>
+
                   <div className="change-role-button" onClick={() => setCOfficer(() => {
                     let prevValue = cOfficer;
                     return !prevValue;
