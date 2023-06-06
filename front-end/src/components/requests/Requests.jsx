@@ -17,7 +17,7 @@ export default function Requests() {
     const years = Array.from({ length: 100 }, (_, index) => currentYear - 50 + index);
     const initials = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     const steps = [1, 2];
-    const statuses = ["Approved", "Rejected", "Pending"];
+    const statuses = ["Open", "Pending"];
 
 
 

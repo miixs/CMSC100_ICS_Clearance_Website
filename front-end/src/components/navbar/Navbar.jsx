@@ -27,7 +27,7 @@ export default function Navbar() {
           {moreInfo !== null && moreInfo.fname != null? (
             <div className="item">
               <AccountCircleOutlined className="icon" />
-              <span>{moreInfo.fname}</span>
+              <span>{moreInfo? moreInfo.fname: ''}</span>
             </div>
           ) : null}
           <div className="item">
